@@ -25,14 +25,14 @@ export interface EndlessImageWallProps {
 }
 
 const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=1" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=1" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=1" },
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/photography.webp" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=1" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=1" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=1" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=1" },
 ];
 
 const EndlessImageWall = ({
