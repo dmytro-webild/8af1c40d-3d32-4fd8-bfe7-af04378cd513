@@ -87,7 +87,7 @@ export default function HomePage() {
           ]}
           textarea={{ name: "message", placeholder: "Project details & timelines...", rows: 5, required: true }}
           buttonText="Send Inquiry"
-          imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=2"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437034527-ougysf6m.jpg"
         />
       </div>
 
