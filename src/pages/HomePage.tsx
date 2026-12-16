@@ -37,36 +37,6 @@ export default function HomePage() {
         titleHighlight="commands attention."
         description="Design engineered for performance, not just aesthetics."
         descriptionMuted="I craft every visual touchpoint your brand needs to capture attention and convert it into revenue."
-        primaryButton={{
-          text: "Book a call with me",
-          href: "#contact",
-          avatarSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp",
-          avatarLabel: "You",
-        }}
-        sectionTag="Selected Work"
-        sectionTitle="Projects That Speak for Themselves"
-        sectionDescription="A curated selection of design work that drove real business results for ambitious brands."
-        items={[
-          {
-            title: "HydroFlow Product Launch",
-            description: "Beverage brand shoot. Every frame engineered to sell.",
-            imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=3",
-            tag: "Product Shot",
-          },
-          {
-            title: "Webild Athlete Campaign",
-            description: "Sports tech shoot. Wearables captured in raw motion.",
-            imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=3",
-            tag: "Photography",
-          },
-          {
-            title: "Maru Residence",
-            description: "Architectural interior shoot. Minimal compositions.",
-            imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=3",
-            tag: "Interior Design",
-          },
-        ]}
-        secondaryButton={{ text: "View all my projects", href: "#carousel" }}
       />
 
       <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
@@ -91,13 +61,8 @@ export default function HomePage() {
             { title: "Product Design", description: "User-centered interfaces for apps and SaaS products. From wireframe to pixel-perfect UI.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3" },
             { title: "Website", description: "Conversion-focused websites that look sharp and perform. Responsive design that turns traffic into revenue.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3" },
             { title: "Videos", description: "Brand films and product videos engineered for engagement. Story-driven visuals that convert viewers.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3" },
+            { title: "Brand Identity", description: "Cohesive visual identity systems, typography, and assets engineered to leave a lasting impression.", imageSrc: "photo://brand identity design" },
           ]}
-          ctaButton={{
-            text: "Book a call with me",
-            href: "#contact",
-            avatarSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp",
-            avatarLabel: "You",
-          }}
         />
       </div>
 
