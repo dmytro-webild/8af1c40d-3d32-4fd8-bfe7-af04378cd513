@@ -178,7 +178,11 @@ const HeroWorkScrollStack = ({
                 <WeightShiftHeading
                   lines={[displayTitle]}
                   as="h1"
-                  className="text-[clamp(1.35rem,6.6vw,8.5rem)] font-semibold tracking-tight text-center uppercase text-foreground leading-none whitespace-nowrap select-none max-w-full"
+                  min={100}
+                  max={900}
+                  reach={2.5}
+                  speed={1}
+                  className="text-[clamp(1.35rem,6.6vw,8.5rem)] tracking-tight text-center uppercase text-foreground leading-none whitespace-nowrap select-none max-w-full"
                 />
 
                 {displaySlogan && (
