@@ -69,7 +69,7 @@ export default function CreativePortfolioTemplate() {
               { title: "Product Design", description: "User-centered interfaces for apps and SaaS products. From wireframe to pixel-perfect UI — intuitive experiences that keep users coming back.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp" },
               { title: "Website", description: "Conversion-focused websites that look sharp and perform. Clean layouts, strategic CTAs, and responsive design that turns traffic into revenue.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp" },
               { title: "Videos", description: "Brand films and product videos engineered for engagement. Story-driven visuals that convert viewers into customers.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp" },
-              { title: "Brand Identity", description: "Cohesive visual identity systems, typography, and assets engineered to leave a lasting impression.", imageSrc: "photo://brand identity design" },
+              { title: "Brand Identity", description: "Cohesive visual identity systems, typography, and assets engineered to leave a lasting impression.", imageSrc: "https://img.b2bpic.net/free-photo/minimalist-business-card-high-view_23-2148500476.jpg" },
             ]}
           />
         </div>
