@@ -176,9 +176,11 @@ const DotRepelText = ({
     };
 
     let lastW = 0;
+    let lastH = 0;
     const ro = new ResizeObserver(() => {
-      if (section.clientWidth === lastW && dots.length) return;
+      if (section.clientWidth === lastW && section.clientHeight === lastH && dots.length) return;
       lastW = section.clientWidth;
+      lastH = section.clientHeight;
       build();
     });
     const io = new IntersectionObserver(([entry]) => {
@@ -191,6 +193,7 @@ const DotRepelText = ({
       if (!alive) return;
       build();
       lastW = section.clientWidth;
+      lastH = section.clientHeight;
       ro.observe(section);
       io.observe(section);
       if (reduced) return;
@@ -218,7 +221,7 @@ const DotRepelText = ({
     <section
       ref={sectionRef}
       aria-label={ariaLabel ?? lines.join(" ")}
-      className={`relative h-[60vh] min-h-[400px] w-full touch-pan-y overflow-hidden bg-background text-foreground ${className}`}
+      className={`relative h-screen min-h-[600px] w-full touch-pan-y overflow-hidden bg-background text-foreground ${className}`}
     >
       <h2 className="sr-only">{lines.join(" ")}</h2>
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
