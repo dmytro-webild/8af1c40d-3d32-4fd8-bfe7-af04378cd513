@@ -15,6 +15,8 @@ import WeightShiftHeading from "@/components/showcase/WeightShiftHeading";
 interface HeroWorkScrollStackProps {
   tag?: string;
   title?: string;
+  slogan?: string;
+  location?: string;
   titleHighlight?: string;
   description?: string;
   descriptionMuted?: string;
@@ -33,11 +35,9 @@ interface HeroWorkScrollStackProps {
 const HeroWorkScrollStack = ({
   tag,
   title,
+  slogan,
+  location,
   titleHighlight,
-  description,
-  descriptionMuted,
-  firstLine,
-  secondLine,
   primaryButton,
   sectionTag,
   sectionTitle,
@@ -55,10 +55,13 @@ const HeroWorkScrollStack = ({
   const handlePrimaryClick = useButtonClick(primaryButton?.href || "#");
   const handleSecondaryClick = useButtonClick(secondaryButton?.href || "#");
 
-  const defaultTitle = "Team A Productions";
-  const defaultHighlight = "based in paris & milan";
+  const defaultTitle = "TEAM A PRODUCTIONS";
+  const defaultSlogan = "A MEANS MORE THAN ONE MEANING.";
+  const defaultLocation = "BASED IN PARIS AND MILAN";
+
   const displayTitle = title || defaultTitle;
-  const displayHighlight = titleHighlight || defaultHighlight;
+  const displaySlogan = slogan !== undefined ? slogan : defaultSlogan;
+  const displayLocation = location || titleHighlight || defaultLocation;
 
   useEffect(() => {
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
@@ -163,10 +166,10 @@ const HeroWorkScrollStack = ({
                 initial={{ y: 10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay ?? 0 }}
-                className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-4"
+                className="w-full max-w-7xl mx-auto flex flex-col items-center text-center px-2 sm:px-4"
               >
                 {tag && (
-                  <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded">
+                  <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded mb-2 sm:mb-4">
                     <span className="size-2 rounded-full bg-green-500 animate-pulsate [--accent:#22c55e]" />
                     <p className="text-sm leading-snug font-medium text-foreground">{tag}</p>
                   </div>
@@ -175,34 +178,20 @@ const HeroWorkScrollStack = ({
                 <WeightShiftHeading
                   lines={[displayTitle]}
                   as="h1"
-                  className="text-5xl sm:text-7xl md:text-8xl 2xl:text-9xl font-semibold tracking-tight text-center uppercase text-foreground leading-none"
+                  className="text-[clamp(1.35rem,6.6vw,8.5rem)] font-semibold tracking-tight text-center uppercase text-foreground leading-none whitespace-nowrap select-none max-w-full"
                 />
 
-                {displayHighlight && (
-                  <p className="text-xs sm:text-sm md:text-lg lg:text-xl tracking-[0.25em] sm:tracking-[0.35em] md:tracking-[0.4em] uppercase font-medium text-foreground/75 text-center mt-2 sm:mt-3 md:mt-4">
-                    {displayHighlight}
+                {displaySlogan && (
+                  <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl tracking-[0.2em] sm:tracking-[0.25em] md:tracking-[0.3em] uppercase font-medium text-foreground/80 text-center mt-3 sm:mt-4 md:mt-5.5 text-balance max-w-3xl">
+                    {displaySlogan}
                   </p>
                 )}
 
-                {firstLine || secondLine ? (
-                  <div className="flex flex-col items-center text-center max-w-2xl gap-2 mt-1">
-                    {firstLine && (
-                      <p className="text-xs sm:text-sm font-bold tracking-wide text-foreground">
-                        {firstLine}
-                      </p>
-                    )}
-                    {secondLine && (
-                      <p className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-foreground/85 text-balance">
-                        {secondLine}
-                      </p>
-                    )}
-                  </div>
-                ) : description ? (
-                  <p className="text-base md:text-lg font-medium leading-snug text-center text-balance max-w-2xl">
-                    {description}{" "}
-                    {descriptionMuted && <span className="text-foreground/50">{descriptionMuted}</span>}
+                {displayLocation && (
+                  <p className="text-[10px] sm:text-xs md:text-sm tracking-[0.3em] sm:tracking-[0.35em] md:tracking-[0.4em] uppercase font-normal text-foreground/50 text-center mt-2 sm:mt-2.5 md:mt-3">
+                    {displayLocation}
                   </p>
-                ) : null}
+                )}
 
                 {primaryButton && (
                   <a
