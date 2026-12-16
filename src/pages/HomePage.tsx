@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
-import TestimonialTrustCard from "@/components/sections/testimonial/TestimonialTrustCard";
 import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import AboutTestimonialParallax from "@/components/sections/about/AboutTestimonialParallax";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
@@ -67,16 +66,6 @@ export default function HomePage() {
             },
           ]}
           secondaryButton={{ text: "View all my projects", href: "#" }}
-        />
-
-        <TestimonialTrustCard
-          textAnimation="fade"
-          quote=""
-          rating={5}
-          author=""
-          avatars={[
-            { name: "Thomas Weber", imageSrc: "https://randomuser.me/api/portraits/men/75.jpg" },
-          ]}
         />
 
         <div id="about" data-section="about">
