@@ -11,7 +11,7 @@ import { useButtonClick } from "@/hooks/useButtonClick";
 gsap.registerPlugin(ScrollTrigger);
 
 interface HeroWorkScrollStackProps {
-  tag: string;
+  tag?: string;
   title: string;
   titleHighlight: string;
   description: string;
@@ -158,10 +158,12 @@ const HeroWorkScrollStack = ({
                 transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay ?? 0 }}
                 className="w-full md:w-[46%] flex flex-col items-center md:items-start gap-3"
               >
-                <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded">
-                  <span className="size-2 rounded-full bg-green-500 animate-pulsate [--accent:#22c55e]" />
-                  <p className="text-sm leading-snug font-medium text-foreground">{tag}</p>
-                </div>
+                {tag && (
+                  <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded">
+                    <span className="size-2 rounded-full bg-green-500 animate-pulsate [--accent:#22c55e]" />
+                    <p className="text-sm leading-snug font-medium text-foreground">{tag}</p>
+                  </div>
+                )}
 
                 <h1 className="text-6xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center md:text-left whitespace-pre-line">
                   <span className="inline pb-[0.1em] -mb-[0.1em] bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent">
