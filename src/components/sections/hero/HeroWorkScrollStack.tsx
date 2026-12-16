@@ -10,6 +10,8 @@ import { useButtonClick } from "@/hooks/useButtonClick";
 
 gsap.registerPlugin(ScrollTrigger);
 
+import WeightShiftHeading from "@/components/showcase/WeightShiftHeading";
+
 interface HeroWorkScrollStackProps {
   tag?: string;
   title?: string;
@@ -53,7 +55,7 @@ const HeroWorkScrollStack = ({
   const handlePrimaryClick = useButtonClick(primaryButton?.href || "#");
   const handleSecondaryClick = useButtonClick(secondaryButton?.href || "#");
 
-  const defaultTitle = "TEAM A PRODUCTIONS";
+  const defaultTitle = "Team A Productions";
   const defaultHighlight = "based in paris & milan";
   const displayTitle = title || defaultTitle;
   const displayHighlight = titleHighlight || defaultHighlight;
@@ -170,19 +172,11 @@ const HeroWorkScrollStack = ({
                   </div>
                 )}
 
-                <h1 className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center">
-                  <span className="bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent inline-block">
-                    {displayTitle}
-                  </span>
-                  {displayHighlight && (
-                    <>
-                      <br />
-                      <span className="text-xl md:text-2xl text-foreground/70 font-normal block mt-2">
-                        {displayHighlight}
-                      </span>
-                    </>
-                  )}
-                </h1>
+                <WeightShiftHeading
+                  lines={[displayTitle, displayHighlight].filter(Boolean)}
+                  as="h1"
+                  className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent"
+                />
 
                 <p className="text-base md:text-lg font-medium leading-snug text-center text-balance max-w-2xl">
                   {description}{" "}
