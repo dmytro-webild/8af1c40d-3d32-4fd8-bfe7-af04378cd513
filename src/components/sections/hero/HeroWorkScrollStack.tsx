@@ -156,12 +156,12 @@ const HeroWorkScrollStack = ({
           <HeroBackgroundSlot />
 
           <div className="w-content-width mx-auto relative z-10">
-            <div className="flex flex-col md:flex-row items-center gap-10 md:gap-20 w-full">
+            <div className="flex flex-col items-center w-full">
               <motion.div
                 initial={{ y: 10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay ?? 0 }}
-                className="w-full md:w-[46%] flex flex-col items-center md:items-start gap-3"
+                className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-4"
               >
                 {tag && (
                   <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded">
@@ -170,7 +170,7 @@ const HeroWorkScrollStack = ({
                   </div>
                 )}
 
-                <h1 className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center md:text-left">
+                <h1 className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center">
                   <span className="bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent inline-block">
                     {displayTitle}
                   </span>
@@ -184,7 +184,7 @@ const HeroWorkScrollStack = ({
                   )}
                 </h1>
 
-                <p className="text-base md:text-lg font-medium leading-snug text-center text-balance md:text-left max-w-[95%]">
+                <p className="text-base md:text-lg font-medium leading-snug text-center text-balance max-w-2xl">
                   {description}{" "}
                   <span className="text-foreground/50">{descriptionMuted}</span>
                 </p>
@@ -220,10 +220,6 @@ const HeroWorkScrollStack = ({
                   </a>
                 )}
               </motion.div>
-
-              <div ref={placeholderRef} className="w-full md:w-[54%] relative h-80 md:h-96">
-                <div className="absolute inset-0 card rounded-2xl md:hidden" />
-              </div>
             </div>
           </div>
         </section>
