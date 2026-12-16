@@ -68,17 +68,33 @@ export default function HomePage() {
         </SectionTransition>
       </div>
 
-      <div id="services" data-section="services">
+      <div id="services" data-section="services" className="bg-white">
         <FeaturesBentoGridCta
           textAnimation="fade"
           tag="Capabilities"
           title="Services & Craft"
           description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
           features={[
-            { title: "Film & Motion", description: "Commercials, brand films, and documentary series with world-class cinematographic direction.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3" },
-            { title: "Creative Direction", description: "Brand positioning, visual concepts, and art direction tailored for high-end international campaigns.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3" },
-            { title: "Executive Production", description: "Seamless end-to-end production logistics, talent sourcing, and location management in Paris & Milan.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3" },
-            { title: "Post-Production & Sound", description: "Editorial cutting, color grading, visual effects, and bespoke sound design for cinematic release.", imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg" },
+            {
+              title: "01. COMMERCIAL CAMPAIGNS",
+              description: "Brand campaigns, commercial photography, and visual content for international brands.",
+              imageSrc: "photo://high end commercial brand campaign photography",
+            },
+            {
+              title: "02. TV COMMERCIALS & FILM",
+              description: "TV commercials, brand films, and cinematic advertising productions.",
+              imageSrc: "photo://cinematic tv commercial and film production photography",
+            },
+            {
+              title: "03. FASHION & EDITORIAL",
+              description: "Fashion campaigns, editorial photography, and visual storytelling for fashion publications and brands.",
+              imageSrc: "photo://high fashion editorial magazine campaign photography",
+            },
+            {
+              title: "04. LUXURY CAMPAIGNS",
+              description: "Premium advertising campaigns and sophisticated visual productions for luxury houses and high-end brands.",
+              imageSrc: "photo://luxury brand advertising campaign photography",
+            },
           ]}
         />
       </div>

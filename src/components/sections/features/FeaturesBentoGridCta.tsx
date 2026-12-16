@@ -33,7 +33,7 @@ const FeaturesBentoGridCta = ({
   const colSpans = ["md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"];
 
   return (
-    <section aria-label="Features section" className="py-20">
+    <section aria-label="Features section" className="py-20 bg-white">
       <div className="flex flex-col gap-8 md:gap-10">
         <div className="flex flex-col items-center gap-2 w-content-width mx-auto">
           <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
