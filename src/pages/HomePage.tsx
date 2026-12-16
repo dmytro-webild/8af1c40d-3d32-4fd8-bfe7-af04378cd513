@@ -36,7 +36,7 @@ export default function HomePage() {
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <div id="dot-repel" data-section="dot-repel">
-        <DotRepelText lines={["FROM PARIS", "/ MILAN"]} />
+        <DotRepelText lines={["TEAM A PRODUCTIONS", "FROM PARIS / MILAN"]} />
       </div>
 
       <SectionTransition id="carousel" data-section="carousel" pattern="pixels" rows={5} columns={14} className="bg-transparent">
