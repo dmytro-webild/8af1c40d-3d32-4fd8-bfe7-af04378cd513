@@ -1,38 +1,84 @@
-/* Creative Portfolio - Clean White */
+/* Creative Portfolio - Reference Bungee Design Theme */
 @import "tailwindcss";
 @import "./styles/masks.css";
 @import "./styles/animations.css";
 
 :root {
-  /* @colorThemes/lightTheme/neutral */
+  /* Theme Colors */
   --background: #ffffff;
-  --card: #f5f5f5;
+  --card: #eef0f5;
+  --card-foreground: #171717;
   --foreground: #171717;
   --primary-cta: #171717;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #f5f5f5;
+  --secondary-cta: #eef0f5;
   --secondary-cta-text: #171717;
-  --accent: #171717;
+  --accent: #d6fcb8;
+  --accent-foreground: #171717;
   --background-accent: #171717;
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--secondary-cta);
+  --secondary-foreground: var(--secondary-cta-text);
+  --muted: #eef0f5;
+  --muted-foreground: #6b6f7a;
+  --deep: #171717;
+  --deep-foreground: #ffffff;
+  --destructive: #f35b3a;
+  --destructive-foreground: #ffffff;
+  --border: #e3e5ea;
+  --input: #c9ccd4;
+  --ring: var(--primary-cta);
+  --tint-1: #e6dcf5;
+  --tint-2: #d6fcb8;
+  --tint-3: #fbd3d1;
 
-  /* @layout/border-radius/rounded */
-  --radius: 1rem;
+  /* Fonts */
+  --font-heading: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "DM Mono", ui-monospace, Menlo, monospace;
+  --heading-weight: 500;
+  --heading-tracking: -0.035em;
+  --heading-leading: 1;
 
-  /* @layout/content-width/spacious */
-  --width-content-width: clamp(40rem, 67.5vw, 61rem);
+  /* Typography Sizing */
+  --text-display: clamp(4.5rem, 2.4rem + 9vw, 12rem);
+  --text-h1: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+  --text-h2: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);
+  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --text-body-lg: clamp(1.125rem, 1.02rem + 0.45vw, 1.5rem);
+  --text-body: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
+  --text-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --text-label: 0.8125rem;
+  --label-tracking: 0.02em;
+  --label-case: uppercase;
 
-  /* @utilities/masks */
-  --vw-1_5: 1.35rem;
-  --width-x-padding-mask-fade: 4.5rem;
+  /* Layout Spacing & Container */
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --max-w: 1200px;
+  --container: min(100% - 2 * var(--gutter), var(--max-w));
+  --section-space: clamp(5rem, 3.8rem + 4vw, 8rem);
+  --gap: clamp(1rem, 0.9rem + 0.4vw, 1.5rem);
+  --grid-columns: 12;
+  --width-content-width: min(100% - 2 * var(--gutter), var(--max-w));
 
-  /* @layout/carousel */
-  --width-carousel-padding: calc((100vw - var(--width-content-width)) / 2 + 1px - 1rem);
-  --width-carousel-padding-controls: calc((100vw - var(--width-content-width)) / 2 + 1px);
-  --width-carousel-item-2: calc(var(--width-content-width) / 2 - var(--vw-1_5) / 2);
-  --width-carousel-item-3: calc(var(--width-content-width) / 3 - var(--vw-1_5) / 3 * 2);
-  --width-carousel-item-4: calc(var(--width-content-width) / 4 - var(--vw-1_5) / 4 * 3);
+  /* Radii */
+  --radius: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-button: 0.75rem;
+  --radius-image: 1.5rem;
 
-  /* @typography/text-sizing/medium */
+  /* Animation Timings */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.35s;
+  --dur-base: 0.9s;
+  --dur-slow: 1.3s;
+  --reveal-distance: 1.5rem;
+
+  /* Legacy Typography compatibility */
   --text-2xs: clamp(0.465rem, 0.62vw, 0.62rem);
   --text-xs: clamp(0.54rem, 0.72vw, 0.72rem);
   --text-sm: clamp(0.615rem, 0.82vw, 0.82rem);
@@ -49,90 +95,48 @@
   --text-9xl: clamp(5.25rem, 7vw, 7rem);
 }
 
-/* Smaller laptops (< 14" MacBook) */
-@media (max-width: 1440px) and (min-width: 769px) {
-  :root {
-    --width-content-width: 80vw;
-  }
-}
-
-/* @typography/text-sizing/medium (mobile) */
-@media (max-width: 768px) {
-  :root {
-    --text-2xs: 2.5vw;
-    --text-xs: 2.75vw;
-    --text-sm: 3vw;
-    --text-base: 3.25vw;
-    --text-lg: 3.5vw;
-    --text-xl: 4.25vw;
-    --text-2xl: 5vw;
-    --text-3xl: 6vw;
-    --text-4xl: 7vw;
-    --text-5xl: 7.5vw;
-    --text-6xl: 8.5vw;
-    --text-7xl: 10vw;
-    --text-8xl: 12vw;
-    --text-9xl: 14vw;
-    --width-content-width: 85vw;
-    --width-carousel-padding: calc((100vw - var(--width-content-width)) / 2 + 1px - 1rem);
-    --width-carousel-padding-controls: calc((100vw - var(--width-content-width)) / 2 + 1px);
-    --width-carousel-item-2: var(--width-content-width);
-    --width-carousel-item-3: var(--width-content-width);
-    --width-carousel-item-4: var(--width-content-width);
-  }
-}
-
 @theme inline {
-  /* Colors */
   --color-background: var(--background);
-  --color-card: var(--card);
   --color-foreground: var(--foreground);
-  --color-primary-cta: var(--primary-cta);
-  --color-primary-cta-text: var(--primary-cta-text);
-  --color-secondary-cta: var(--secondary-cta);
-  --color-secondary-cta-text: var(--secondary-cta-text);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-background-accent: var(--background-accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-tint-1: var(--tint-1);
+  --color-tint-2: var(--tint-2);
+  --color-tint-3: var(--tint-3);
 
-  /* Fonts */
-  --font-sans: "Inter Tight", sans-serif;
-  --font-tight: "Inter Tight", sans-serif;
-  --font-mono: monospace;
+  --font-sans: var(--font-body);
+  --font-tight: var(--font-heading);
+  --font-mono: var(--font-label);
 
-  /* Border Radius */
-  --radius: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 
-  /* Width */
   --width-content-width: var(--width-content-width);
-  --width-carousel-padding: var(--width-carousel-padding);
-  --width-carousel-padding-controls: var(--width-carousel-padding-controls);
-  --width-carousel-item-2: var(--width-carousel-item-2);
-  --width-carousel-item-3: var(--width-carousel-item-3);
-  --width-carousel-item-4: var(--width-carousel-item-4);
-
-  /* Typography */
-  --text-2xs: var(--text-2xs);
-  --text-xs: var(--text-xs);
-  --text-sm: var(--text-sm);
-  --text-base: var(--text-base);
-  --text-lg: var(--text-lg);
-  --text-xl: var(--text-xl);
-  --text-2xl: var(--text-2xl);
-  --text-3xl: var(--text-3xl);
-  --text-4xl: var(--text-4xl);
-  --text-5xl: var(--text-5xl);
-  --text-6xl: var(--text-6xl);
-  --text-7xl: var(--text-7xl);
-  --text-8xl: var(--text-8xl);
-  --text-9xl: var(--text-9xl);
 }
 
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(23, 23, 23, 0.15) rgba(0, 0, 0, 0);
+  border-color: var(--border);
 }
 
 html {
@@ -144,11 +148,11 @@ body {
   margin: 0;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: "Inter Tight", sans-serif;
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: -0.01em;
   position: relative;
   min-height: 100vh;
-  overscroll-behavior: none;
-  overscroll-behavior-y: none;
 }
 
 h1,
@@ -157,28 +161,148 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Inter Tight", sans-serif;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--heading-leading);
 }
 
-/* WEBILD_CARD_STYLE */
-/* @cards/subtle */
+/* Reference Card Style */
+.kit-card,
 .card {
-  background: var(--color-card);
-  border: 1px solid color-mix(in srgb, var(--color-foreground) 6%, transparent);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-foreground) 4%, transparent);
+  background: var(--card);
+  color: var(--card-foreground);
+  border-radius: var(--radius-card);
 }
 
-/* WEBILD_PRIMARY_BUTTON */
-/* @buttons/primary-button-styles/solid-dark */
+/* Reference Button Styles */
+.btn-primary,
 .primary-button {
-  background: linear-gradient(180deg, var(--color-primary-cta) 0%, color-mix(in srgb, var(--color-primary-cta) 70%, black) 100%);
-  box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--color-primary-cta-text) 12%, transparent), inset 0 -1px 1px 0 color-mix(in srgb, var(--color-foreground) 40%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--color-primary-cta-text) 6%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--color-foreground) 40%, transparent), 0 4px 8px -1px color-mix(in srgb, var(--color-foreground) 25%, transparent), 0 12px 24px -4px color-mix(in srgb, var(--color-foreground) 20%, transparent), 0 24px 48px -8px color-mix(in srgb, var(--color-foreground) 15%, transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--radius-button);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-/* WEBILD_SECONDARY_BUTTON */
-/* @buttons/secondary-button-styles/subtle */
+.btn-primary::before,
+.primary-button::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--accent);
+  clip-path: inset(100% 0 0 0 round var(--radius-button));
+  transition: clip-path var(--dur-base) var(--ease-out);
+}
+
+.btn-primary:hover::before,
+.primary-button:hover::before,
+.btn-primary:focus-visible::before,
+.primary-button:focus-visible::before {
+  clip-path: inset(0 0 0 0 round var(--radius-button));
+}
+
+.btn-primary:hover,
+.primary-button:hover {
+  color: var(--accent-foreground);
+}
+
+.btn-secondary,
 .secondary-button {
-  background: var(--color-secondary-cta);
-  border: 1px solid color-mix(in srgb, var(--color-foreground) 8%, transparent);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-foreground) 4%, transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--radius-button);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn-secondary::before,
+.secondary-button::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--accent);
+  clip-path: inset(100% 0 0 0 round var(--radius-button));
+  transition: clip-path var(--dur-base) var(--ease-out);
+}
+
+.btn-secondary:hover::before,
+.secondary-button:hover::before {
+  clip-path: inset(0 0 0 0 round var(--radius-button));
+  color: var(--accent-foreground);
+}
+
+.btn-label {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--foreground);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 1.75rem 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 0.375rem;
+  transition: background-size var(--dur-base) var(--ease-out);
+}
+
+.btn-link:hover {
+  background-size: 100% 1px;
+}
+
+.font-syne {
+  font-family: var(--font-heading);
+}
+
+.font-editorial {
+  font-family: var(--font-heading);
 }
