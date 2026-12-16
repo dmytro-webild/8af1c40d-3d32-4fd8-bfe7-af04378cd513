@@ -1,225 +1,298 @@
-import React, { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useRef, useEffect } from "react";
+import { motion } from "motion/react";
+import { ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
+import TextAnimation from "@/components/ui/TextAnimation";
+import { useButtonClick } from "@/hooks/useButtonClick";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroWorkScrollStackProps {
   tag?: string;
   title?: string;
   titleHighlight?: string;
-  description?: string;
-  descriptionMuted?: string;
+  description: string;
+  descriptionMuted: string;
   primaryButton?: { text: string; href: string; avatarSrc: string; avatarLabel: string };
-  sectionTag?: string;
-  sectionTitle?: string;
-  sectionDescription?: string;
-  items?: Array<{ title: string; description: string; imageSrc: string; tag: string }>;
+  sectionTag: string;
+  sectionTitle: string;
+  sectionDescription: string;
+  items: [
+    { title: string; description: string; imageSrc: string; tag: string },
+    { title: string; description: string; imageSrc: string; tag: string },
+    { title: string; description: string; imageSrc: string; tag: string }
+  ];
   secondaryButton?: { text: string; href: string };
   heroAnimationDelay?: number;
-  textAnimation?: "slide-up" | "fade-blur" | "fade";
+  textAnimation: "slide-up" | "fade-blur" | "fade";
 }
 
-// Creative Monogram for the Letter "A" as a Modern Identity Element
-function CreativeMonogramA({ className = "" }: { className?: string }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+const HeroWorkScrollStack = ({
+  tag,
+  title,
+  titleHighlight,
+  description,
+  descriptionMuted,
+  primaryButton,
+  sectionTag,
+  sectionTitle,
+  sectionDescription,
+  items,
+  secondaryButton,
+  heroAnimationDelay,
+  textAnimation,
+}: HeroWorkScrollStackProps) => {
+  const animationRef = useRef<HTMLDivElement>(null);
+  const placeholderRef = useRef<HTMLDivElement>(null);
+  const card1Ref = useRef<HTMLDivElement>(null);
+  const card2Ref = useRef<HTMLDivElement>(null);
+  const card3Ref = useRef<HTMLDivElement>(null);
+  const handlePrimaryClick = useButtonClick(primaryButton?.href || "#");
+  const handleSecondaryClick = useButtonClick(secondaryButton?.href || "#");
 
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [12, -12]), { stiffness: 250, damping: 25 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-12, 12]), { stiffness: 250, damping: 25 });
+  const defaultTitle = "TEAM A PRODUCTIONS";
+  const defaultHighlight = "based in paris & milan";
+  const displayTitle = title || defaultTitle;
+  const displayHighlight = titleHighlight || defaultHighlight;
 
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-    x.set(xPct);
-    y.set(yPct);
-  }
+  useEffect(() => {
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
 
-  function handleMouseLeave() {
-    x.set(0);
-    y.set(0);
-  }
+    const ctx = gsap.context(() => {
+      const cardRefs = [card1Ref.current, card2Ref.current, card3Ref.current];
+      const placeholder = placeholderRef.current;
+      if (!placeholder) return;
+
+      const placeholderRect = placeholder.getBoundingClientRect();
+      const placeholderCenterY = placeholderRect.top + placeholderRect.height / 2;
+
+      if (isDesktop) {
+        // DESKTOP: Scrub animation tied to scroll position
+        const xOffsets = ["32rem", "14.5rem", "-1.8rem"];
+        const yAdjustments = [0, -48, 0];
+        const rotations = [-5, 0, 5];
+        const scales = [1.35, 1.3, 1.25];
+        const zIndexes = [30, 20, 10];
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: animationRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+          },
+        });
+
+        cardRefs.forEach((card, i) => {
+          if (!card) return;
+          const cardRect = card.getBoundingClientRect();
+          const cardCenterY = cardRect.top + cardRect.height / 2;
+          const yOffset = placeholderCenterY - cardCenterY;
+
+          gsap.set(card, {
+            x: xOffsets[i],
+            y: yOffset + yAdjustments[i],
+            rotation: rotations[i],
+            scale: scales[i],
+            zIndex: zIndexes[i],
+            willChange: "transform",
+            force3D: true,
+          });
+
+          tl.to(card, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.4, ease: "none" }, 0);
+          tl.to(card, { zIndex: 1, duration: 0.1, ease: "none" }, 0.3);
+        });
+      } else {
+        // MOBILE: Toggle animation - play/reverse on scroll
+        const xOffsets = ["2.5rem", "0.5rem", "-1rem"];
+        const yAdjustments = [-10, -30, 10];
+        const rotations = [-5, 0, 5];
+        const scales = [0.65, 0.7, 0.75];
+        const zIndexes = [30, 20, 10];
+
+        cardRefs.forEach((card, i) => {
+          if (!card) return;
+          const cardRect = card.getBoundingClientRect();
+          const cardCenterY = cardRect.top + cardRect.height / 2;
+          const yOffset = placeholderCenterY - cardCenterY;
+
+          gsap.set(card, {
+            x: xOffsets[i],
+            y: yOffset + yAdjustments[i],
+            rotation: rotations[i],
+            scale: scales[i],
+            zIndex: zIndexes[i],
+            willChange: "transform",
+            force3D: true,
+          });
+
+          gsap.to(card, {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            duration: 1.2,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: placeholder,
+              start: "top 35%",
+              toggleActions: "play none none reverse",
+            },
+          });
+        });
+      }
+    }, animationRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-      }}
-      className={`relative inline-flex items-center justify-center cursor-pointer group select-none transition-transform duration-300 hover:scale-105 ${className}`}
-    >
-      {/* Ambient background glow */}
-      <div className="absolute -inset-6 bg-gradient-to-r from-amber-500/15 via-foreground/20 to-amber-200/15 rounded-full blur-3xl opacity-50 group-hover:opacity-90 transition-opacity duration-700 pointer-events-none" />
+    <div ref={animationRef}>
+      <div id="hero" data-section="hero">
+        <section aria-label="Hero section" className="relative h-fit md:h-svh pt-30 pb-20 md:py-0 flex items-center overflow-hidden md:overflow-visible">
+          <HeroBackgroundSlot />
 
-      {/* SVG Emblem for "A" */}
-      <svg
-        viewBox="0 0 120 130"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full drop-shadow-[0_15px_30px_rgba(0,0,0,0.35)] overflow-visible"
-      >
-        <defs>
-          <linearGradient id="aGradientMain" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--color-foreground)" />
-            <stop offset="50%" stopColor="#d4af37" />
-            <stop offset="100%" stopColor="var(--color-foreground)" />
-          </linearGradient>
-          <linearGradient id="aGradientStroke" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="50%" stopColor="#f3e8c8" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#888888" stopOpacity="0.4" />
-          </linearGradient>
-          <linearGradient id="beamGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="transparent" />
-            <stop offset="25%" stopColor="#ffffff" />
-            <stop offset="50%" stopColor="#fbbf24" />
-            <stop offset="75%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="transparent" />
-          </linearGradient>
-          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
+          <div className="w-content-width mx-auto relative z-10">
+            <div className="flex flex-col md:flex-row items-center gap-10 md:gap-20 w-full">
+              <motion.div
+                initial={{ y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay ?? 0 }}
+                className="w-full md:w-[46%] flex flex-col items-center md:items-start gap-3"
+              >
+                {tag && (
+                  <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded">
+                    <span className="size-2 rounded-full bg-green-500 animate-pulsate [--accent:#22c55e]" />
+                    <p className="text-sm leading-snug font-medium text-foreground">{tag}</p>
+                  </div>
+                )}
 
-        {/* Outer Triangle Apex */}
-        <motion.path
-          d="M60 10 L112 118 H90 L60 50 L30 118 H8 L60 10 Z"
-          fill="url(#aGradientMain)"
-          stroke="url(#aGradientStroke)"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-        />
+                <h1 className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center md:text-left">
+                  <span className="bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent inline-block">
+                    {displayTitle}
+                  </span>
+                  {displayHighlight && (
+                    <>
+                      <br />
+                      <span className="text-xl md:text-2xl text-foreground/70 font-normal block mt-2">
+                        {displayHighlight}
+                      </span>
+                    </>
+                  )}
+                </h1>
 
-        {/* Inner Apex Triangle Cutout */}
-        <polygon points="60,28 78,70 42,70" fill="var(--color-background)" opacity="0.95" />
+                <p className="text-base md:text-lg font-medium leading-snug text-center text-balance md:text-left max-w-[95%]">
+                  {description}{" "}
+                  <span className="text-foreground/50">{descriptionMuted}</span>
+                </p>
 
-        {/* Dynamic Lens / Anamorphic Laser Crossbar */}
-        <g className="group-hover:scale-x-110 transition-transform duration-500 origin-center">
-          <line
-            x1="-5"
-            y1="70"
-            x2="125"
-            y2="70"
-            stroke="url(#beamGradient)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            filter="url(#glow)"
-          />
-          <circle cx="60" cy="70" r="4.5" fill="#ffffff" filter="url(#glow)" />
-          <circle cx="60" cy="70" r="2.5" fill="#f59e0b" />
-        </g>
-      </svg>
-    </motion.div>
-  );
-}
+                {primaryButton && (
+                  <a
+                    href={primaryButton.href}
+                    onClick={handlePrimaryClick}
+                    className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
+                  >
+                    <div className="flex items-center">
+                      <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
+                        <img
+                          src={primaryButton.avatarSrc}
+                          className="w-9 h-9 rounded-full object-cover"
+                          alt=""
+                        />
+                      </div>
+                      <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
+                        <div className="overflow-hidden flex items-center">
+                          <span className="text-primary-cta-text text-sm font-medium mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
+                            +
+                          </span>
+                          <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
+                            <span className="w-9 h-9 rounded-full flex items-center justify-center">
+                              <span className="text-foreground text-xs font-bold">{primaryButton.avatarLabel}</span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-base font-medium whitespace-nowrap">{primaryButton.text}</span>
+                  </a>
+                )}
+              </motion.div>
 
-const HeroWorkScrollStack: React.FC<HeroWorkScrollStackProps> = ({
-  heroAnimationDelay = 0.2,
-}) => {
-  const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePos({
-      x: (e.clientX - rect.left) / rect.width,
-      y: (e.clientY - rect.top) / rect.height,
-    });
-  };
-
-  return (
-    <div
-      onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-background text-foreground transition-colors duration-500 selection:bg-foreground selection:text-background"
-    >
-      <HeroBackgroundSlot />
-
-      {/* Ambient Spotlight following cursor */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-1000 opacity-40"
-        style={{
-          background: `radial-gradient(800px circle at ${mousePos.x * 100}% ${
-            mousePos.y * 100
-          }%, color-mix(in srgb, var(--color-foreground) 8%, transparent), transparent 70%)`,
-        }}
-      />
-
-      {/* Subtle Hairline Viewfinder Corner Ticks */}
-      <div className="pointer-events-none absolute inset-6 md:inset-10 z-20 flex justify-between flex-col">
-        <div className="flex justify-between items-center">
-          <div className="w-4 h-4 border-t-2 border-l-2 border-foreground/30" />
-          <div className="hidden sm:flex items-center gap-3 text-[10px] tracking-[0.3em] font-mono text-foreground/40 uppercase">
-            <span>[ 4K HDR CINEMA ]</span>
-            <span>•</span>
-            <span>PROD NO. 01</span>
-          </div>
-          <div className="w-4 h-4 border-t-2 border-r-2 border-foreground/30" />
-        </div>
-        <div className="flex justify-between items-center">
-          <div className="w-4 h-4 border-b-2 border-l-2 border-foreground/30" />
-          <div className="hidden sm:flex items-center gap-3 text-[10px] tracking-[0.3em] font-mono text-foreground/40 uppercase">
-            <span>PARIS — MILAN</span>
-          </div>
-          <div className="w-4 h-4 border-b-2 border-r-2 border-foreground/30" />
-        </div>
-      </div>
-
-      {/* Main Content Centerpiece */}
-      <div className="relative z-10 my-auto flex flex-col items-center justify-center px-4 py-20 w-full max-w-7xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay }}
-          className="flex flex-col items-center gap-8 md:gap-12 w-full"
-        >
-          {/* Main Brand Title with Integrated Creative "A" Monogram */}
-          <div className="flex flex-col items-center justify-center w-full">
-            <h1 className="sr-only">TEAM A PRODUCTIONS</h1>
-
-            {/* Desktop & Mobile Responsive Typographic Display */}
-            <div className="flex flex-col items-center justify-center gap-2 md:gap-4 w-full">
-              {/* Row 1: TEAM + CREATIVE A EMBLEM + PRODUCTIONS */}
-              <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 md:gap-x-8 lg:gap-x-12 leading-none font-black font-syne uppercase tracking-tight text-foreground">
-                <span className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl 2xl:text-[10rem] tracking-tighter">
-                  TEAM
-                </span>
-
-                {/* Creative Interpretation of the letter "A" */}
-                <div className="w-14 h-16 sm:w-20 sm:h-24 md:w-28 md:h-32 lg:w-36 lg:h-40 xl:w-44 xl:h-48 mx-1 md:mx-3 inline-flex items-center justify-center">
-                  <CreativeMonogramA className="w-full h-full" />
-                </div>
-
-                <span className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl 2xl:text-[10rem] tracking-tighter">
-                  PRODUCTIONS
-                </span>
+              <div ref={placeholderRef} className="w-full md:w-[54%] relative h-80 md:h-96">
+                <div className="absolute inset-0 card rounded-2xl md:hidden" />
               </div>
             </div>
           </div>
+        </section>
+      </div>
 
-          {/* Slogan / Location Subheading: PARIS & MILAN */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay + 0.3 }}
-            className="flex items-center justify-center gap-4 md:gap-6 mt-2"
-          >
-            <div className="h-px w-8 sm:w-16 md:w-24 bg-gradient-to-r from-transparent to-foreground/40" />
-            
-            <p className="text-xs sm:text-sm md:text-base lg:text-lg font-mono font-normal uppercase tracking-[0.4em] sm:tracking-[0.6em] md:tracking-[0.8em] text-foreground/80 whitespace-nowrap">
-              PARIS &amp; MILAN
-            </p>
+      <div id="work" data-section="work">
+        <section aria-label="Work section" className="py-20 md:pt-0">
+          <div className="flex flex-col gap-8 w-content-width mx-auto">
+            <div className="flex flex-col items-center gap-2">
+              <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                <p>{sectionTag}</p>
+              </div>
 
-            <div className="h-px w-8 sm:w-16 md:w-24 bg-gradient-to-l from-transparent to-foreground/40" />
-          </motion.div>
-        </motion.div>
+              <TextAnimation
+                text={sectionTitle}
+                variant={textAnimation}
+                gradientText={true}
+                tag="h2"
+                className="md:max-w-8/10 text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
+              />
+
+              <TextAnimation
+                text={sectionDescription}
+                variant={textAnimation}
+                gradientText={false}
+                tag="p"
+                className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance"
+              />
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              {items.map((item, index) => {
+                const cardRef = index === 0 ? card1Ref : index === 1 ? card2Ref : card3Ref;
+                return (
+                  <div key={item.title} className="flex flex-col gap-3 xl:gap-4 2xl:gap-5">
+                    <div
+                      ref={cardRef}
+                      className="aspect-4/3 rounded-2xl shadow-2xl relative card p-2 xl:p-3 2xl:p-4"
+                    >
+                      <div className="w-full h-full aspect-4/3 rounded-xl overflow-hidden relative">
+                        <ImageOrVideo imageSrc={item.imageSrc} className="w-full h-full object-cover" />
+                        <span className="absolute bottom-2 left-2 xl:bottom-3 xl:left-3 2xl:bottom-4 2xl:left-4 px-3 py-1.5 text-xs font-medium text-primary-cta-text rounded-full backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20">
+                          {item.tag}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-lg md:text-xl lg:text-2xl leading-snug">
+                      <span className="font-semibold text-foreground">{item.title}. </span>
+                      <span className="text-foreground/50">{item.description}</span>
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {secondaryButton && (
+              <div className="flex justify-center">
+                <a
+                  href={secondaryButton.href}
+                  onClick={handleSecondaryClick}
+                  className="group flex items-center gap-2 px-6 py-3 text-base font-medium rounded-full secondary-button text-secondary-cta-text transition-all duration-300"
+                >
+                  <span>{secondaryButton.text}</span>
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+              </div>
+            )}
+          </div>
+        </section>
       </div>
     </div>
   );
