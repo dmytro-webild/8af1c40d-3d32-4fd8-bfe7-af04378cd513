@@ -60,7 +60,6 @@ const WeightShiftHeading = ({ lines, as: Tag = "h1", min = 200, max = 900, reach
         if (weight === letter.written) return;
         letter.written = weight;
         letter.node.style.fontVariationSettings = `"wght" ${weight}`;
-        letter.node.style.fontWeight = String(weight);
       });
     };
 
