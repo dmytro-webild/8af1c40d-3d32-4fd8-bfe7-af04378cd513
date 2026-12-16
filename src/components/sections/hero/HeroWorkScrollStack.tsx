@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
 import TextAnimation from "@/components/ui/TextAnimation";
-import MorphingParticleWords from "@/components/animation/MorphingParticleWords";
 import { useButtonClick } from "@/hooks/useButtonClick";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -58,17 +57,6 @@ const HeroWorkScrollStack = ({
   const defaultHighlight = "based in paris & milan";
   const displayTitle = title || defaultTitle;
   const displayHighlight = titleHighlight || defaultHighlight;
-
-  const hasAWord = /\bA\b/i.test(displayTitle);
-  let titleBefore = "";
-  let titleAfter = "";
-  if (hasAWord) {
-    const parts = displayTitle.split(/\bA\b/i);
-    titleBefore = parts[0] ? parts[0].trim() : "";
-    titleAfter = parts.slice(1).join("A").trim();
-  } else {
-    titleBefore = displayTitle;
-  }
 
   useEffect(() => {
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
@@ -183,28 +171,9 @@ const HeroWorkScrollStack = ({
                 )}
 
                 <h1 className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center md:text-left">
-                  {titleBefore && (
-                    <span className="bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent inline-block">
-                      {titleBefore}
-                    </span>
-                  )}
-                  {" "}
-                  <span className="inline-block w-24 md:w-36 h-12 md:h-18 align-middle mx-1 my-1">
-                    <span className="sr-only">A</span>
-                    <MorphingParticleWords
-                      words={["A", "PARIS", "MILAN", "DESIGN"]}
-                      interval={2.6}
-                      className="w-full h-full"
-                    />
+                  <span className="bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent inline-block">
+                    {displayTitle}
                   </span>
-                  {titleAfter && (
-                    <>
-                      {" "}
-                      <span className="bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent inline-block">
-                        {titleAfter}
-                      </span>
-                    </>
-                  )}
                   {displayHighlight && (
                     <>
                       <br />
