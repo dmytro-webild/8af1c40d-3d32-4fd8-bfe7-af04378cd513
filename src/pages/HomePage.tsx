@@ -1,5 +1,4 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
-import NavbarFloatingLogo from "@/components/ui/NavbarFloatingLogo";
 import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import SectionTransition from "@/components/showcase/SectionTransition";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
@@ -31,19 +30,6 @@ export default function HomePage() {
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <CornerGlowBackground position="fixed" />
-
-      <NavbarFloatingLogo
-        logo="Team A Productions"
-        logoImageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp"
-        navItems={[
-          { name: "Work", href: "#work" },
-          { name: "Photo Wall", href: "#photo-wall" },
-          { name: "Carousel", href: "#carousel" },
-          { name: "Services", href: "#services" },
-          { name: "Contact", href: "#contact" },
-        ]}
-        ctaButton={{ text: "Contact", href: "#contact" }}
-      />
 
       <HeroWorkScrollStack
         textAnimation="fade"
