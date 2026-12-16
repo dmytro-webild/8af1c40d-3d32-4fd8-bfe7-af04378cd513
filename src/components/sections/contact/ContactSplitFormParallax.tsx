@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import ParticleImageAssembly from "@/components/ui/ParticleImageAssembly";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -161,9 +162,24 @@ const ContactSplitFormParallax = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="flex items-center justify-center w-full h-10 px-6 text-sm rounded primary-button text-primary-cta-text cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="group relative overflow-hidden flex items-center justify-center gap-3 w-full h-12 px-8 text-xs md:text-sm font-semibold tracking-[0.14em] uppercase rounded-full primary-button text-primary-cta-text cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.015] active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
-                  {isLoading ? "Sending..." : buttonText}
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
+                  <span className="relative z-10 flex items-center gap-2.5">
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin shrink-0" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{buttonText}</span>
+                        <span className="flex items-center justify-center size-6 rounded-full bg-primary-cta-text/15 text-primary-cta-text transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                        </span>
+                      </>
+                    )}
+                  </span>
                 </button>
 
                 {error && (
