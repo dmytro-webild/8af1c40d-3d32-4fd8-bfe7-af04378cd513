@@ -24,7 +24,9 @@ export type SiteBackgroundVariant =
   | "gridDots"
   | "gridLines"
   | "noise"
-  | "noiseGradient";
+  | "noiseGradient"
+  | "mosaicGrid"
+  | "interactivePixelGrid";
 
 export type HeroBackgroundVariant =
   | "none"

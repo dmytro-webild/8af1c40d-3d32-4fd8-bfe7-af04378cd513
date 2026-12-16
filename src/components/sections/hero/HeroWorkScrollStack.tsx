@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
-import InteractivePixelGrid from "@/components/library/osmo/hover/InteractivePixelGrid";
 import TextAnimation from "@/components/ui/TextAnimation";
 import { useButtonClick } from "@/hooks/useButtonClick";
 
@@ -149,7 +148,6 @@ const HeroWorkScrollStack = ({
     <div ref={animationRef}>
       <div id="hero" data-section="hero">
         <section aria-label="Hero section" className="relative h-fit md:h-svh pt-30 pb-20 md:py-0 flex items-center overflow-hidden md:overflow-visible">
-          <InteractivePixelGrid />
           <HeroBackgroundSlot />
 
           <div className="w-content-width mx-auto relative z-10">
