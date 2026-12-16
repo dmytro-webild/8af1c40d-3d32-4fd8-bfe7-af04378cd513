@@ -2,9 +2,9 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 import SectionTransition from "@/components/showcase/SectionTransition";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
-import CurvedProjectReel from "@/components/showcase/CurvedProjectReel";
 import DotRepelText from "@/components/showcase/DotRepelText";
 import PhotoCountLoader from "@/components/showcase/PhotoCountLoader";
+import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import FooterMinimal from "@/components/sections/footer/FooterMinimal";
 
@@ -45,36 +45,6 @@ export default function HomePage() {
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252034-23yhu15b.jpg", title: "BOTTEGA VENETA — CRAFT & FORM", subtitle: "Milan • Documentary series" },
   ];
 
-  const serviceItems = [
-    {
-      title: "COMMERCIAL CAMPAIGNS",
-      tags: ["BRAND CAMPAIGNS", "COMMERCIAL PHOTOGRAPHY", "VISUAL CONTENT"],
-      videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345177-sakmi4vn.mp4",
-      imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252029-umgl8prm.jpg",
-      href: "#contact",
-    },
-    {
-      title: "TV COMMERCIALS & FILM",
-      tags: ["TV COMMERCIALS", "BRAND FILMS", "CINEMATIC PRODUCTIONS"],
-      videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4",
-      imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252032-jf71izjc.jpg",
-      href: "#contact",
-    },
-    {
-      title: "FASHION & EDITORIAL",
-      tags: ["FASHION CAMPAIGNS", "EDITORIAL PHOTOGRAPHY", "VISUAL STORYTELLING"],
-      videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345190-ixwls1i0.mp4",
-      imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252033-i0d6p8bp.jpg",
-      href: "#contact",
-    },
-    {
-      title: "LUXURY CAMPAIGNS",
-      tags: ["PREMIUM ADVERTISING", "LUXURY HOUSES", "HIGH-END PRODUCTIONS"],
-      imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345196-umqei3tf.jpg",
-      href: "#contact",
-    },
-  ];
-
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <PhotoCountLoader images={loaderImages} />
@@ -89,10 +59,6 @@ export default function HomePage() {
         </SectionTransition>
       </div>
 
-      <div id="services" data-section="services" className="bg-transparent">
-        <CurvedProjectReel items={serviceItems} label="SERVICES & CRAFT" linkText="INQUIRE" ariaLabel="Services & Craft" />
-      </div>
-
       <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden bg-transparent">
         <SectionTransition pattern="pixels" rows={5} columns={14} className="h-full">
           <EndlessImageWall
@@ -100,6 +66,37 @@ export default function HomePage() {
             className="h-full"
           />
         </SectionTransition>
+      </div>
+
+      <div id="services" data-section="services" className="bg-transparent">
+        <FeaturesBentoGridCta
+          textAnimation="fade"
+          tag="CAPABILITIES"
+          title="SERVICES & CRAFT"
+          description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
+          features={[
+            {
+              title: "01. COMMERCIAL CAMPAIGNS",
+              description: "Brand campaigns, commercial photography, and visual content for international brands.",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345177-sakmi4vn.mp4",
+            },
+            {
+              title: "02. TV COMMERCIALS & FILM",
+              description: "TV commercials, brand films, and cinematic advertising productions.",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4",
+            },
+            {
+              title: "03. FASHION & EDITORIAL",
+              description: "Fashion campaigns, editorial photography, and visual storytelling for fashion publications and brands.",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345190-ixwls1i0.mp4",
+            },
+            {
+              title: "04. LUXURY CAMPAIGNS",
+              description: "Premium advertising campaigns and sophisticated visual productions for luxury houses and high-end brands.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345196-umqei3tf.jpg",
+            },
+          ]}
+        />
       </div>
 
       <div id="contact" data-section="contact" className="bg-transparent">
