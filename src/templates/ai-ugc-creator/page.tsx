@@ -1,7 +1,7 @@
 import { BarChart3, Film, Megaphone } from "lucide-react";
 import { ReactLenis } from "lenis/react";
 import NavbarFloating from "@/components/ui/NavbarFloating";
-import NoiseGradientBackground from "@/components/ui/NoiseGradientBackground";
+import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import HeroBillboardCreator from "@/components/sections/hero/HeroBillboardCreator";
 import MetricsIconCards from "@/components/sections/metrics/MetricsIconCards";
@@ -16,7 +16,7 @@ export default function AiUgcTemplate() {
   return (
     <ReactLenis root>
       <StyleProvider buttonVariant="bounce">
-        <NoiseGradientBackground position="fixed" />
+        <SiteBackgroundSlot />
 
         <NavbarFloating
           logo="UGCIFY"

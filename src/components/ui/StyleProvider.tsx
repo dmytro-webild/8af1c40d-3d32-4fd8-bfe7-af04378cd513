@@ -18,7 +18,7 @@ interface StyleProviderProps {
 
 export function StyleProvider({
   buttonVariant = "default",
-  siteBackground = "none",
+  siteBackground = "mosaicGrid",
   heroBackground = "none",
   children,
 }: StyleProviderProps) {

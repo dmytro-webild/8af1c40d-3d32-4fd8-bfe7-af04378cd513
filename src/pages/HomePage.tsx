@@ -7,7 +7,6 @@ import PixelLoader from "@/components/showcase/PixelLoader";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import FooterMinimal from "@/components/sections/footer/FooterMinimal";
-import CornerGlowBackground from "@/components/ui/CornerGlowBackground";
 
 export default function HomePage() {
   const photoWallItems = [
@@ -40,7 +39,6 @@ export default function HomePage() {
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <PixelLoader />
-      <CornerGlowBackground position="fixed" />
 
       <div id="dot-repel" data-section="dot-repel">
         <DotRepelText lines={["TEAM A", "PRODUCTIONS"]} />

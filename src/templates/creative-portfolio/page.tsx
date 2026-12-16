@@ -9,7 +9,6 @@ import FaqTabbedAccordion from "@/components/sections/faq/FaqTabbedAccordion";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import LoaderReveal from "@/components/ui/LoaderReveal";
 import FooterMinimal from "@/components/sections/footer/FooterMinimal";
-import CornerGlowBackground from "@/components/ui/CornerGlowBackground";
 import "./theme.css";
 
 export default function CreativePortfolioTemplate() {
@@ -22,7 +21,6 @@ export default function CreativePortfolioTemplate() {
         />
 
         <SiteBackgroundSlot />
-        <CornerGlowBackground position="fixed" />
 
         <HeroWorkScrollStack
           textAnimation="fade"

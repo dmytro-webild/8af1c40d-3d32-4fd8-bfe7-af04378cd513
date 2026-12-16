@@ -45,7 +45,7 @@ export interface StyleContextValue {
 
 export const DEFAULT_STYLE_VALUE: StyleContextValue = {
   buttonVariant: "default",
-  siteBackground: "none",
+  siteBackground: "mosaicGrid",
   heroBackground: "none",
 };
 
