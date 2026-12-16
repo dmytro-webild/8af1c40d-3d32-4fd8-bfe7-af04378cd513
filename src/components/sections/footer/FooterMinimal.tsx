@@ -34,7 +34,7 @@ const FooterMinimal = ({
   socialLinks,
 }: {
   brand: string;
-  copyright: string;
+  copyright: React.ReactNode;
   socialLinks?: SocialLink[];
 }) => {
   return (
@@ -45,7 +45,7 @@ const FooterMinimal = ({
         <div className="h-px w-full mb-5 bg-foreground/50" />
 
         <div className="flex flex-col gap-3 items-center justify-between md:flex-row">
-          <span className="text-base opacity-75">{copyright}</span>
+          <div className="text-base">{copyright}</div>
           {socialLinks && socialLinks.length > 0 && (
             <div className="flex items-center gap-3">
               {socialLinks.map((link, index) => (

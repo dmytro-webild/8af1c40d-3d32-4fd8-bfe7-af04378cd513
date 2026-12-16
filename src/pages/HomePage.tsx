@@ -118,7 +118,23 @@ export default function HomePage() {
 
       <FooterMinimal
         brand="PARIS / MILAN"
-        copyright="For inquiries & collaborations: business@team-a-productions.fr © 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved."
+        copyright={
+          <div className="flex flex-col gap-1 text-center md:text-left">
+            <p className="text-[#000000] font-normal text-sm md:text-base m-0">
+              For inquiries &amp; collaborations:{" "}
+              <a
+                href="mailto:business@team-a-productions.fr"
+                className="text-[#000000] no-underline hover:no-underline"
+                style={{ textDecoration: "none" }}
+              >
+                business@team-a-productions.fr
+              </a>
+            </p>
+            <p className="text-[#999999] text-sm md:text-base m-0">
+              © 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved.
+            </p>
+          </div>
+        }
         socialLinks={[
           { icon: "Instagram", href: "https://www.instagram.com/team_a_productions/" },
           { icon: "REDnote", href: "https://www.xiaohongshu.com/user/profile/5e639a010000000001007f24" },
