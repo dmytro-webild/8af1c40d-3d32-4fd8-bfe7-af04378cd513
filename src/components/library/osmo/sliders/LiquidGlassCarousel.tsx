@@ -176,7 +176,7 @@ const toColor = (css: string, fallback: string) => {
 const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensColor, className }: LiquidGlassCarouselProps) => {
   const wrapperRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const captionRef = useRef<HTMLDivElement>(null);
+  const subtitleRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const goRef = useRef<(step: number) => void>(() => {});
   const [canvasOn, setCanvasOn] = useState(false);
@@ -712,7 +712,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
   }, [items, wheel, lensColor]);
 
   useEffect(() => {
-    const el = captionRef.current;
+    const el = subtitleRef.current;
     if (!el || !canvasOn) return;
     const tween = gsap.fromTo(el, { yPercent: 25, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out" });
     return () => {
@@ -773,9 +773,13 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         })}
       </div>
       {canvasOn && current && (
-        <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] -translate-x-1/2 px-4 text-center z-10">
+        <div aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] -translate-x-1/2 px-4 text-center z-10">
           <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-foreground uppercase">{current.title}</h3>
-          {current.subtitle && <p className="text-base md:text-lg leading-tight opacity-70 mt-1 text-foreground">{current.subtitle}</p>}
+          {current.subtitle && (
+            <div ref={subtitleRef}>
+              <p className="text-base md:text-lg leading-tight opacity-70 mt-1 text-foreground">{current.subtitle}</p>
+            </div>
+          )}
         </div>
       )}
     </section>
