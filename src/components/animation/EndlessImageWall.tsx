@@ -102,6 +102,7 @@ const EndlessImageWall = ({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const collectionRef = useRef<HTMLDivElement>(null);
   const invertedCollectionRef = useRef<HTMLDivElement>(null);
+  const maskCollectionRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<{ columns: number; count: number } | null>(null);
 
@@ -123,7 +124,6 @@ const EndlessImageWall = ({
   const line1BlurVal = useTransform(smoothProgress, [0, 0.45], [16, 0]);
   const line1Blur = useTransform(line1BlurVal, (v) => `blur(${v}px)`);
   const line1Scale = useTransform(smoothProgress, [0, 0.45], [0.91, 1]);
-  const line1RotateX = useTransform(smoothProgress, [0, 0.45], [12, 0]);
 
   // Line 2 animations (staggered sequence)
   const line2Opacity = useTransform(smoothProgress, [0.15, 0.65], [0, 1]);
@@ -131,7 +131,6 @@ const EndlessImageWall = ({
   const line2BlurVal = useTransform(smoothProgress, [0.15, 0.65], [16, 0]);
   const line2Blur = useTransform(line2BlurVal, (v) => `blur(${v}px)`);
   const line2Scale = useTransform(smoothProgress, [0.15, 0.65], [0.91, 1]);
-  const line2RotateX = useTransform(smoothProgress, [0.15, 0.65], [12, 0]);
 
   // Subtext animation (staggered after headline lines)
   const subtextOpacity = useTransform(smoothProgress, [0.38, 0.85], [0, 1]);
@@ -187,10 +186,12 @@ const EndlessImageWall = ({
     const wrapper = wrapperRef.current;
     const collection = collectionRef.current;
     const invertedCollection = invertedCollectionRef.current;
+    const maskCollection = maskCollectionRef.current;
     if (!layout || !wrapper || !collection) return;
 
     const lists = Array.from(collection.children) as HTMLElement[];
     const invertedLists = invertedCollection ? (Array.from(invertedCollection.children) as HTMLElement[]) : [];
+    const maskLists = maskCollection ? (Array.from(maskCollection.children) as HTMLElement[]) : [];
     const firstItem = lists[0]?.firstElementChild as HTMLElement | null;
     if (lists.length < 4 || !firstItem) return;
 
@@ -214,12 +215,18 @@ const EndlessImageWall = ({
         gsap.set(invertedLists[3], { xPercent: 100, yPercent: 100 });
       }
 
+      if (maskLists.length >= 4) {
+        gsap.set(maskLists[1], { xPercent: 100 });
+        gsap.set(maskLists[2], { yPercent: 100 });
+        gsap.set(maskLists[3], { xPercent: 100, yPercent: 100 });
+      }
+
       const wrapX = gsap.utils.wrap(-tileWidth, 0);
       const wrapY = gsap.utils.wrap(-tileHeight, 0);
       let currentX = wrapX((wrapper.clientWidth - tileWidth) * 0.5);
       let currentY = wrapY((wrapper.clientHeight - firstItem.offsetHeight) * 0.5);
 
-      const moveTargets = invertedCollection ? [collection, invertedCollection] : [collection];
+      const moveTargets = [collection, invertedCollection, maskCollection].filter(Boolean);
 
       const xTo = gsap.quickTo(moveTargets, "x", { duration: 1.2, ease: "expo.out", modifiers: { x: gsap.utils.unitize(wrapX) } });
       const yTo = gsap.quickTo(moveTargets, "y", { duration: 1.2, ease: "expo.out", modifiers: { y: gsap.utils.unitize(wrapY) } });
@@ -331,7 +338,11 @@ const EndlessImageWall = ({
 
   const itemClassName = "flex items-center justify-center aspect-[3/4] w-[8em] sm:w-[9.5em] md:w-[10.5em] lg:w-[11.5em] p-1.5 md:p-2";
 
-  const renderPhotoGrid = (ref: React.RefObject<HTMLDivElement | null>, ariaHidden?: boolean) => (
+  const renderPhotoGrid = (
+    ref: React.RefObject<HTMLDivElement | null>,
+    ariaHidden?: boolean,
+    isMask?: boolean
+  ) => (
     <div ref={ref} aria-hidden={ariaHidden} className="absolute inset-0 will-change-transform">
       {layout &&
         Array.from({ length: 4 }, (_, listIndex) => {
@@ -385,7 +396,11 @@ const EndlessImageWall = ({
                       microOffset
                     )}
                   >
-                    {renderItem(items[currentItemIndex], currentItemIndex)}
+                    {isMask ? (
+                      <div className="w-full h-full rounded-lg md:rounded-xl bg-white" />
+                    ) : (
+                      renderItem(items[currentItemIndex], currentItemIndex)
+                    )}
                   </div>
                 );
               })}
@@ -407,6 +422,18 @@ const EndlessImageWall = ({
     >
       <div ref={measureRef} aria-hidden="true" className={cn(itemClassName, "absolute invisible pointer-events-none")} />
       
+      {/* SVG Mask Definition synchronized with moving photo grid */}
+      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
+        <defs>
+          <mask id="photo-wall-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+            <rect width="100%" height="100%" fill="black" />
+            <foreignObject width="100%" height="100%">
+              {renderPhotoGrid(maskCollectionRef, true, true)}
+            </foreignObject>
+          </mask>
+        </defs>
+      </svg>
+
       {(tag || title || description) && (
         <div className="absolute inset-x-0 top-8 md:top-12 z-20 flex justify-center pointer-events-none px-4">
           <div className="card backdrop-blur-md bg-transparent border border-border/50 shadow-xl rounded-2xl p-5 md:p-6 max-w-md text-center pointer-events-auto flex flex-col items-center gap-2 transition-all duration-300">
@@ -447,8 +474,6 @@ const EndlessImageWall = ({
                     y: line1Y,
                     filter: line1Blur,
                     scale: line1Scale,
-                    rotateX: line1RotateX,
-                    transformStyle: "preserve-3d",
                   }}
                   className="block will-change-transform"
                 >
@@ -462,8 +487,6 @@ const EndlessImageWall = ({
                     y: line2Y,
                     filter: line2Blur,
                     scale: line2Scale,
-                    rotateX: line2RotateX,
-                    transformStyle: "preserve-3d",
                   }}
                   className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform"
                 >
@@ -491,18 +514,20 @@ const EndlessImageWall = ({
         </div>
       )}
 
-      {/* Dynamic image-based inverted typography compositing layer */}
-      {/* Isolated stacking context with photo grid backdrop and difference headline */}
+      {/* Dynamic image-based inverted typography compositing layer (Masked ONLY to moving photos) */}
       {(line1Text || line2Text) && (
-        <div className="absolute inset-0 z-30 pointer-events-none isolate overflow-hidden">
+        <div
+          className="absolute inset-0 z-30 pointer-events-none isolate overflow-hidden"
+          style={{
+            mask: "url(#photo-wall-mask)",
+            WebkitMask: "url(#photo-wall-mask)",
+          }}
+        >
           {renderPhotoGrid(invertedCollectionRef, true)}
 
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
-            <div
-              className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
-              style={{ perspective: 1200 }}
-            >
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase max-w-5xl text-center select-none mix-blend-difference">
+            <div className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none">
+              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase max-w-5xl text-center select-none">
                 {line1Text && (
                   <motion.span
                     style={{
@@ -510,10 +535,9 @@ const EndlessImageWall = ({
                       y: line1Y,
                       filter: line1Blur,
                       scale: line1Scale,
-                      rotateX: line1RotateX,
-                      transformStyle: "preserve-3d",
+                      mixBlendMode: "difference",
                     }}
-                    className="block will-change-transform"
+                    className="block will-change-transform mix-blend-difference"
                   >
                     {line1Text}
                   </motion.span>
@@ -525,10 +549,9 @@ const EndlessImageWall = ({
                       y: line2Y,
                       filter: line2Blur,
                       scale: line2Scale,
-                      rotateX: line2RotateX,
-                      transformStyle: "preserve-3d",
+                      mixBlendMode: "difference",
                     }}
-                    className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform"
+                    className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform mix-blend-difference"
                   >
                     {line2Text}
                   </motion.span>
@@ -542,8 +565,9 @@ const EndlessImageWall = ({
                     y: subtextY,
                     filter: subtextBlur,
                     scale: subtextScale,
+                    mixBlendMode: "difference",
                   }}
-                  className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform mix-blend-difference"
+                  className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform mix-blend-difference"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                   <span>{centerSubtext}</span>
