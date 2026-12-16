@@ -17,7 +17,7 @@ interface HeroWorkScrollStackProps {
   titleHighlight: string;
   description: string;
   descriptionMuted: string;
-  primaryButton: { text: string; href: string; avatarSrc: string; avatarLabel: string };
+  primaryButton?: { text: string; href: string; avatarSrc: string; avatarLabel: string };
   sectionTag: string;
   sectionTitle: string;
   sectionDescription: string;
@@ -51,7 +51,7 @@ const HeroWorkScrollStack = ({
   const card1Ref = useRef<HTMLDivElement>(null);
   const card2Ref = useRef<HTMLDivElement>(null);
   const card3Ref = useRef<HTMLDivElement>(null);
-  const handlePrimaryClick = useButtonClick(primaryButton.href);
+  const handlePrimaryClick = useButtonClick(primaryButton?.href || "#");
   const handleSecondaryClick = useButtonClick(secondaryButton?.href || "#");
 
   useEffect(() => {
@@ -178,34 +178,36 @@ const HeroWorkScrollStack = ({
                   <span className="text-foreground/50">{descriptionMuted}</span>
                 </p>
 
-                <a
-                  href={primaryButton.href}
-                  onClick={handlePrimaryClick}
-                  className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
-                >
-                  <div className="flex items-center">
-                    <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
-                      <img
-                        src={primaryButton.avatarSrc}
-                        className="w-9 h-9 rounded-full object-cover"
-                        alt=""
-                      />
-                    </div>
-                    <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
-                      <div className="overflow-hidden flex items-center">
-                        <span className="text-primary-cta-text text-sm font-medium mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
-                          +
-                        </span>
-                        <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
-                          <span className="w-9 h-9 rounded-full flex items-center justify-center">
-                            <span className="text-foreground text-xs font-bold">{primaryButton.avatarLabel}</span>
+                {primaryButton && (
+                  <a
+                    href={primaryButton.href}
+                    onClick={handlePrimaryClick}
+                    className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
+                  >
+                    <div className="flex items-center">
+                      <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
+                        <img
+                          src={primaryButton.avatarSrc}
+                          className="w-9 h-9 rounded-full object-cover"
+                          alt=""
+                        />
+                      </div>
+                      <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
+                        <div className="overflow-hidden flex items-center">
+                          <span className="text-primary-cta-text text-sm font-medium mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
+                            +
                           </span>
+                          <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
+                            <span className="w-9 h-9 rounded-full flex items-center justify-center">
+                              <span className="text-foreground text-xs font-bold">{primaryButton.avatarLabel}</span>
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <span className="text-base font-medium whitespace-nowrap">{primaryButton.text}</span>
-                </a>
+                    <span className="text-base font-medium whitespace-nowrap">{primaryButton.text}</span>
+                  </a>
+                )}
               </motion.div>
 
               <div ref={placeholderRef} className="w-full md:w-[54%] relative h-80 md:h-96">
