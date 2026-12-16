@@ -71,9 +71,9 @@ export default function HomePage() {
 
         <TestimonialTrustCard
           textAnimation="fade"
-          quote="Working with Joseph felt like having a seasoned design partner who truly understood our vision for KYMA and brought it to life in ways we hadn't even imagined."
+          quote=""
           rating={5}
-          author="Thomas Weber — Co-founder of KYMA"
+          author=""
           avatars={[
             { name: "Thomas Weber", imageSrc: "https://randomuser.me/api/portraits/men/75.jpg" },
           ]}
