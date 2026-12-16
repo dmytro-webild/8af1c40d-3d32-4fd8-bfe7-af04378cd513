@@ -90,7 +90,7 @@ export default function HomePage() {
       </div>
 
       <FooterMinimal
-        brand="Team A Productions"
+        brand="PARIS / MILAN"
         copyright="© 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved."
         socialLinks={[
           { icon: "Instagram", href: "https://www.instagram.com/team_a_productions/" },
