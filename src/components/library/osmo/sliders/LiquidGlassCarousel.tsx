@@ -754,29 +754,10 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         })}
       </div>
       {canvasOn && current && (
-        <>
-          <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] -translate-x-1/2 px-4 text-center z-10">
-            <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-foreground uppercase">{current.title}</h3>
-            {current.subtitle && <p className="text-base md:text-lg leading-tight opacity-70 mt-1 text-foreground">{current.subtitle}</p>}
-          </div>
-          <div className="absolute bottom-[8%] left-1/2 flex -translate-x-1/2 items-center gap-[0.75em] z-10">
-            <button type="button" aria-label="Previous slide" onClick={() => goRef.current(-1)} className="group/ctrl -scale-x-100 cursor-pointer rounded-full">
-              <div className="relative flex h-[3em] w-[3em] flex-none items-center justify-center rounded-full bg-foreground/10 text-foreground backdrop-blur-md transition-transform duration-300 ease-[ease] group-hover/ctrl:-translate-y-[0.25em]">
-                <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[40%]">
-                  <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-            </button>
-            <p className="min-w-[4em] text-center text-base tabular-nums font-mono text-foreground">{`${String(active + 1).padStart(2, "0")}/${String(items.length).padStart(2, "0")}`}</p>
-            <button type="button" aria-label="Next slide" onClick={() => goRef.current(1)} className="group/ctrl cursor-pointer rounded-full">
-              <div className="relative flex h-[3em] w-[3em] flex-none items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300 ease-[ease] group-hover/ctrl:-translate-y-[0.25em]">
-                <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[40%]">
-                  <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-            </button>
-          </div>
-        </>
+        <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] -translate-x-1/2 px-4 text-center z-10">
+          <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-foreground uppercase">{current.title}</h3>
+          {current.subtitle && <p className="text-base md:text-lg leading-tight opacity-70 mt-1 text-foreground">{current.subtitle}</p>}
+        </div>
       )}
     </section>
   );
