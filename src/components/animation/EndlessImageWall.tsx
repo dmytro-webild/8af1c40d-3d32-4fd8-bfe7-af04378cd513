@@ -48,6 +48,9 @@ const EndlessImageWall = ({
   captureScroll = false,
   drift = 10,
   className = "",
+  tag = "Interactive Archive",
+  title = "Drag to Explore",
+  description = "Click and drag in any direction to explore our portfolio",
 }: EndlessImageWallProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const collectionRef = useRef<HTMLDivElement>(null);
@@ -200,10 +203,7 @@ const EndlessImageWall = ({
   const renderItem = (item: (typeof DEFAULT_ITEMS)[number], index: number) => (
     <div
       data-tile
-      className={cn(
-        "relative select-none rounded-lg md:rounded-xl overflow-hidden transition-transform duration-300 hover:scale-[1.03]",
-        index % 5 === 0 ? "w-full h-[90%]" : index % 3 === 1 ? "w-[94%] h-[96%]" : "w-full h-full"
-      )}
+      className="relative select-none w-full h-full rounded-lg md:rounded-xl overflow-hidden transition-transform duration-300 hover:scale-[1.03]"
     >
       {item.videoSrc ? (
         <video src={item.videoSrc} className="w-full h-full object-cover pointer-events-none" autoPlay loop muted playsInline />
@@ -213,7 +213,7 @@ const EndlessImageWall = ({
     </div>
   );
 
-  const itemClassName = "flex items-center justify-center aspect-square w-[7em] sm:w-[8.5em] md:w-[9.8em] p-1 md:p-1.5";
+  const itemClassName = "flex items-center justify-center aspect-[3/4] w-[12em] sm:w-[14em] md:w-[16em] p-2 md:p-3";
 
   return (
     <div
@@ -226,6 +226,29 @@ const EndlessImageWall = ({
       )}
     >
       <div ref={measureRef} aria-hidden="true" className={cn(itemClassName, "absolute invisible pointer-events-none")} />
+      
+      {(tag || title || description) && (
+        <div className="absolute inset-x-0 top-8 md:top-12 z-20 flex justify-center pointer-events-none px-4">
+          <div className="card backdrop-blur-md bg-background/75 border border-border/50 shadow-xl rounded-2xl p-5 md:p-6 max-w-md text-center pointer-events-auto flex flex-col items-center gap-2 transition-all duration-300">
+            {tag && (
+              <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground/80 bg-foreground/10 rounded-full">
+                {tag}
+              </span>
+            )}
+            {title && (
+              <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground">
+                {title}
+              </h3>
+            )}
+            {description && (
+              <p className="text-xs md:text-sm text-foreground/75 leading-relaxed">
+                {description}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
       <div ref={collectionRef} className="absolute inset-0 will-change-transform">
         {layout &&
           Array.from({ length: 4 }, (_, listIndex) => (

@@ -41,7 +41,13 @@ export default function HomePage() {
 
       <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
         <SectionTransition pattern="pixels" rows={2} columns={14} className="h-full">
-          <EndlessImageWall items={photoWallItems} className="h-full" />
+          <EndlessImageWall
+            items={photoWallItems}
+            tag="Interactive Archive"
+            title="Drag to Explore"
+            description="Click and drag in any direction to navigate through our visual portfolio."
+            className="h-full"
+          />
         </SectionTransition>
       </div>
 
