@@ -6,6 +6,7 @@ import { Observer } from "gsap/Observer";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { motion } from "motion/react";
 
 gsap.registerPlugin(Observer, ScrollTrigger);
 
@@ -22,6 +23,8 @@ export interface EndlessImageWallProps {
   tag?: string;
   title?: string;
   description?: string;
+  centerHeadline?: string;
+  centerSubtext?: string;
 }
 
 const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
@@ -51,6 +54,8 @@ const EndlessImageWall = ({
   tag,
   title,
   description,
+  centerHeadline = "WHAT WE DO, WE DO WORLDWIDE.",
+  centerSubtext = "Hold and drag to explore.",
 }: EndlessImageWallProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const collectionRef = useRef<HTMLDivElement>(null);
@@ -247,6 +252,52 @@ const EndlessImageWall = ({
             )}
           </div>
         </div>
+      )}
+
+      {(centerHeadline || centerSubtext) && (
+        <>
+          {/* Ambient Optical Vignette for high contrast and legibility without hard borders */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.68)_0%,rgba(0,0,0,0.32)_45%,transparent_75%)] z-15"
+          />
+
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
+            <motion.div
+              initial={{ opacity: 0, y: 30, filter: "blur(16px)", scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+              className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
+            >
+              {centerHeadline && (
+                <motion.h2
+                  initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+                  className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.06] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl"
+                >
+                  {centerHeadline}
+                </motion.h2>
+              )}
+
+              {centerSubtext && (
+                <motion.div
+                  initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+                  className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/75 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
+                  <span>{centerSubtext}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
+                </motion.div>
+              )}
+            </motion.div>
+          </div>
+        </>
       )}
 
       <div ref={collectionRef} className="absolute inset-0 will-change-transform">

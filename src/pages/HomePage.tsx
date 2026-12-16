@@ -46,6 +46,8 @@ export default function HomePage() {
       <SectionTransition id="photo-wall" data-section="photo-wall" pattern="pixels" rows={5} columns={14} className="w-full h-screen min-h-[600px] relative overflow-hidden bg-transparent">
         <EndlessImageWall
           items={photoWallItems}
+          centerHeadline="WHAT WE DO, WE DO WORLDWIDE."
+          centerSubtext="Hold and drag to explore."
           className="h-full"
         />
       </SectionTransition>
