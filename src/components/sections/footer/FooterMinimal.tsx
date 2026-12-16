@@ -30,22 +30,40 @@ const SocialLinkItem = ({ icon, href, onClick }: SocialLink) => {
 
 const FooterMinimal = ({
   brand,
+  inquiryText,
+  email,
   copyright,
   socialLinks,
 }: {
-  brand: string;
+  brand?: string;
+  inquiryText?: string;
+  email?: string;
   copyright: string;
   socialLinks?: SocialLink[];
 }) => {
   return (
-    <footer data-section="footer" aria-label="Site footer" className="relative w-full py-20">
-      <div className="flex flex-col w-content-width mx-auto px-10 pb-5 rounded-lg card">
-        <AutoFillText className="font-semibold" paddingY="py-5">{brand}</AutoFillText>
+    <footer data-section="footer" aria-label="Site footer" className="relative w-full py-20 bg-white">
+      <div className="flex flex-col w-content-width mx-auto px-10 py-6 rounded-lg card">
+        {(inquiryText || email) ? (
+          <div className="py-4 text-left text-[clamp(1.1rem,2vw,1.65rem)] font-medium leading-snug tracking-tight">
+            {inquiryText && <span className="opacity-90">{inquiryText} </span>}
+            {email && (
+              <a
+                href={`mailto:${email}`}
+                className="underline underline-offset-4 hover:opacity-75 transition-opacity font-semibold text-foreground"
+              >
+                {email}
+              </a>
+            )}
+          </div>
+        ) : brand ? (
+          <AutoFillText className="font-semibold" paddingY="py-5">{brand}</AutoFillText>
+        ) : null}
 
-        <div className="h-px w-full mb-5 bg-foreground/50" />
+        <div className="h-px w-full my-5 bg-foreground/15" />
 
-        <div className="flex flex-col gap-3 items-center justify-between md:flex-row">
-          <span className="text-base opacity-75">{copyright}</span>
+        <div className="flex flex-col gap-4 items-start md:items-center justify-between md:flex-row">
+          <span className="text-sm md:text-base opacity-75 text-foreground">{copyright}</span>
           {socialLinks && socialLinks.length > 0 && (
             <div className="flex items-center gap-3">
               {socialLinks.map((link, index) => (
