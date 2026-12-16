@@ -14,6 +14,7 @@ interface InteractivePixelGridProps {
   borderColor?: string;
   colors?: string[];
   className?: string;
+  position?: "fixed" | "absolute";
 }
 
 const defaultColors = [
@@ -40,6 +41,7 @@ const InteractivePixelGrid = ({
   borderColor = "color-mix(in srgb, var(--foreground) 6%, transparent)",
   colors = defaultColors,
   className,
+  position = "absolute",
 }: InteractivePixelGridProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -70,8 +72,8 @@ const InteractivePixelGrid = ({
     let visible = false;
 
     const setup = () => {
-      canvas.width = el.offsetWidth;
-      canvas.height = el.offsetHeight;
+      canvas.width = el.offsetWidth || window.innerWidth;
+      canvas.height = el.offsetHeight || window.innerHeight;
       cols = window.innerWidth < 768 ? sizeMobile : sizeDesktop;
       square = canvas.width / cols;
       const rows = Math.ceil(canvas.height / square);
@@ -129,8 +131,8 @@ const InteractivePixelGrid = ({
     const ro = new ResizeObserver(onResize);
     io.observe(el);
     ro.observe(el);
-    const target = el.parentElement || el;
-    if (interactive) target.addEventListener("pointermove", onMove);
+    const target = position === "fixed" ? window : (el.parentElement || el);
+    if (interactive) target.addEventListener("pointermove", onMove as EventListener);
     setup();
 
     return () => {
@@ -138,13 +140,20 @@ const InteractivePixelGrid = ({
       window.clearTimeout(timeout);
       io.disconnect();
       ro.disconnect();
-      target.removeEventListener("pointermove", onMove);
+      target.removeEventListener("pointermove", onMove as EventListener);
       gsap.killTweensOf(blocks);
     };
-  }, [sizeDesktop, sizeMobile, borderSize, borderColor, colors]);
+  }, [sizeDesktop, sizeMobile, borderSize, borderColor, colors, position]);
 
   return (
-    <div ref={ref} aria-hidden="true" className={cn("absolute inset-0 z-0 bg-background", className)}>
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn(
+        position === "fixed" ? "fixed inset-0 -z-10 bg-background pointer-events-none select-none" : "absolute inset-0 z-0 bg-background",
+        className
+      )}
+    >
       <canvas ref={canvasRef} className="absolute inset-0 size-full pointer-events-none" />
     </div>
   );

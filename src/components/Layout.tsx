@@ -6,7 +6,7 @@ import FooterMinimal from "@/components/sections/footer/FooterMinimal";
 
 export default function Layout() {
   return (
-    <StyleProvider buttonVariant="default" siteBackground="none" heroBackground="none">
+    <StyleProvider buttonVariant="default" siteBackground="mosaicGrid" heroBackground="none">
       <SiteBackgroundSlot />
       <main className="flex-grow">
         <Outlet />

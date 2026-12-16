@@ -7,6 +7,7 @@ import FloatingGradientBackground from "@/components/ui/FloatingGradientBackgrou
 import GridLinesBackground from "@/components/ui/GridLinesBackground";
 import NoiseBackground from "@/components/ui/NoiseBackground";
 import NoiseGradientBackground from "@/components/ui/NoiseGradientBackground";
+import InteractivePixelGrid from "@/components/library/osmo/hover/InteractivePixelGrid";
 
 const SiteBackgroundSlot = () => {
   const { siteBackground } = useStyle();
@@ -24,8 +25,11 @@ const SiteBackgroundSlot = () => {
       return <NoiseBackground position="fixed" />;
     case "noiseGradient":
       return <NoiseGradientBackground position="fixed" />;
+    case "mosaicGrid":
+    case "interactivePixelGrid":
+    case "none":
     default:
-      return null;
+      return <InteractivePixelGrid position="fixed" />;
   }
 };
 

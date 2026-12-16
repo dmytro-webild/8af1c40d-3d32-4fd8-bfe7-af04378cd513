@@ -1,20 +1,15 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
-import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import AboutTestimonialParallax from "@/components/sections/about/AboutTestimonialParallax";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import FaqTabbedAccordion from "@/components/sections/faq/FaqTabbedAccordion";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import PixelLoader from "@/components/showcase/PixelLoader";
-import CornerGlowBackground from "@/components/ui/CornerGlowBackground";
 
 export default function HomePage() {
   return (
-<StyleProvider siteBackground="none" heroBackground="none" buttonVariant="stagger">
+<StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
         <PixelLoader columns={14} />
-
-        <SiteBackgroundSlot />
-        <CornerGlowBackground position="fixed" />
 
         <HeroWorkScrollStack
           textAnimation="fade"
