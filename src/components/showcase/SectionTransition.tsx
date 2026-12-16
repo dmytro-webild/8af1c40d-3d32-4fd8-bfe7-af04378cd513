@@ -70,7 +70,7 @@ const SectionTransition = ({
             <div
               key={i}
               className={cn(
-                "bg-foreground outline outline-1 outline-foreground",
+                "bg-[#FFFFFF] outline outline-1 outline-[#FFFFFF]",
                 pattern === "pixels" && "aspect-square",
                 edge === "top" ? "origin-top" : "origin-bottom",
                 edge === "bottom" && (pattern === "shutter" ? "[transform:scaleY(0)]" : "opacity-0"),
