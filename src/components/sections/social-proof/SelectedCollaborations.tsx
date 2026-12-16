@@ -4,15 +4,17 @@ import { motion } from "motion/react";
 type Brand = {
   id: string;
   name: string;
-  renderLogo: () => React.ReactNode;
+  renderLogo: (className?: string) => React.ReactNode;
 };
+
+const defaultLogoClass = "h-8 sm:h-11 md:h-14 lg:h-16 xl:h-20 w-auto max-w-full transition-all duration-300";
 
 const brands: Brand[] = [
   {
     id: "ferragamo",
     name: "Ferragamo",
-    renderLogo: () => (
-      <svg viewBox="0 0 190 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 190 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Bodoni Moda', 'Didot', serif" fontWeight="600" fontSize="16" letterSpacing="0.25em">FERRAGAMO</text>
       </svg>
     ),
@@ -20,8 +22,8 @@ const brands: Brand[] = [
   {
     id: "samsung",
     name: "Samsung",
-    renderLogo: () => (
-      <svg viewBox="0 0 160 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 160 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', 'Montserrat', sans-serif" fontWeight="800" fontSize="17" letterSpacing="0.18em">SAMSUNG</text>
       </svg>
     ),
@@ -29,8 +31,8 @@ const brands: Brand[] = [
   {
     id: "acqua-di-parma",
     name: "Acqua di Parma",
-    renderLogo: () => (
-      <svg viewBox="0 0 200 32" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 200 32" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Cinzel', serif" fontWeight="600" fontSize="13" letterSpacing="0.2em">ACQUA DI PARMA</text>
       </svg>
     ),
@@ -38,8 +40,8 @@ const brands: Brand[] = [
   {
     id: "shein",
     name: "SHEIN",
-    renderLogo: () => (
-      <svg viewBox="0 0 120 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 120 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', 'Montserrat', sans-serif" fontWeight="800" fontSize="18" letterSpacing="0.2em">SHEIN</text>
       </svg>
     ),
@@ -47,8 +49,8 @@ const brands: Brand[] = [
   {
     id: "coofandy",
     name: "COOFANDY",
-    renderLogo: () => (
-      <svg viewBox="0 0 140 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 140 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Montserrat', sans-serif" fontWeight="700" fontSize="16" letterSpacing="0.2em">COOFANDY</text>
       </svg>
     ),
@@ -56,8 +58,8 @@ const brands: Brand[] = [
   {
     id: "nyt",
     name: "The New York Times",
-    renderLogo: () => (
-      <svg viewBox="0 0 240 32" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 240 32" className={cls}>
         <text x="50%" y="22" textAnchor="middle" fill="currentColor" fontFamily="'UnifrakturMaguntia', serif" fontWeight="400" fontSize="24">The New York Times</text>
       </svg>
     ),
@@ -65,8 +67,8 @@ const brands: Brand[] = [
   {
     id: "cosmopolitan",
     name: "Cosmopolitan",
-    renderLogo: () => (
-      <svg viewBox="0 0 210 28" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 210 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Anton', 'Inter Tight', sans-serif" fontWeight="900" fontSize="20" letterSpacing="0.08em">COSMOPOLITAN</text>
       </svg>
     ),
@@ -74,8 +76,8 @@ const brands: Brand[] = [
   {
     id: "boucheron",
     name: "Boucheron",
-    renderLogo: () => (
-      <svg viewBox="0 0 170 32" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 170 32" className={cls}>
         <text x="50%" y="16" textAnchor="middle" fill="currentColor" fontFamily="'Cinzel', 'Bodoni Moda', serif" fontWeight="600" fontSize="14" letterSpacing="0.25em">BOUCHERON</text>
         <text x="50%" y="28" textAnchor="middle" fill="currentColor" fontFamily="'Cinzel', serif" fontWeight="400" fontSize="7" letterSpacing="0.4em">PARIS</text>
       </svg>
@@ -84,8 +86,8 @@ const brands: Brand[] = [
   {
     id: "cartier",
     name: "Cartier",
-    renderLogo: () => (
-      <svg viewBox="0 0 130 36" className="h-4.5 md:h-5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 130 36" className={cls}>
         <text x="50%" y="26" textAnchor="middle" fill="currentColor" fontFamily="'Italiana', 'Playfair Display', serif" fontStyle="italic" fontWeight="600" fontSize="26">Cartier</text>
       </svg>
     ),
@@ -93,8 +95,8 @@ const brands: Brand[] = [
   {
     id: "dior",
     name: "Dior",
-    renderLogo: () => (
-      <svg viewBox="0 0 90 32" className="h-4.5 md:h-5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 90 32" className={cls}>
         <text x="50%" y="24" textAnchor="middle" fill="currentColor" fontFamily="'Bodoni Moda', 'Playfair Display', serif" fontWeight="700" fontSize="26" letterSpacing="0.02em">Dior</text>
       </svg>
     ),
@@ -102,8 +104,8 @@ const brands: Brand[] = [
   {
     id: "tcl",
     name: "TCL",
-    renderLogo: () => (
-      <svg viewBox="0 0 80 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 80 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="20" letterSpacing="0.1em">TCL</text>
       </svg>
     ),
@@ -111,8 +113,8 @@ const brands: Brand[] = [
   {
     id: "chanel",
     name: "Chanel",
-    renderLogo: () => (
-      <svg viewBox="0 0 140 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 140 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Montserrat', 'Inter', sans-serif" fontWeight="700" fontSize="17" letterSpacing="0.32em">CHANEL</text>
       </svg>
     ),
@@ -120,8 +122,8 @@ const brands: Brand[] = [
   {
     id: "lacoste",
     name: "Lacoste",
-    renderLogo: () => (
-      <svg viewBox="0 0 150 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 150 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Montserrat', sans-serif" fontWeight="800" fontSize="16" letterSpacing="0.18em">LACOSTE</text>
       </svg>
     ),
@@ -129,8 +131,8 @@ const brands: Brand[] = [
   {
     id: "louis-vuitton",
     name: "Louis Vuitton",
-    renderLogo: () => (
-      <svg viewBox="0 0 190 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 190 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Montserrat', 'Inter', sans-serif" fontWeight="600" fontSize="15" letterSpacing="0.26em">LOUIS VUITTON</text>
       </svg>
     ),
@@ -138,8 +140,8 @@ const brands: Brand[] = [
   {
     id: "fila",
     name: "FILA",
-    renderLogo: () => (
-      <svg viewBox="0 0 90 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 90 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="21" letterSpacing="0.12em">FILA</text>
       </svg>
     ),
@@ -147,8 +149,8 @@ const brands: Brand[] = [
   {
     id: "nylon",
     name: "NYLON",
-    renderLogo: () => (
-      <svg viewBox="0 0 120 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 120 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="900" fontSize="19" letterSpacing="0.2em">NYLON</text>
       </svg>
     ),
@@ -156,8 +158,8 @@ const brands: Brand[] = [
   {
     id: "dayhok",
     name: "DAYHOK",
-    renderLogo: () => (
-      <svg viewBox="0 0 130 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 130 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Syne', 'Inter', sans-serif" fontWeight="700" fontSize="17" letterSpacing="0.22em">DAYHOK</text>
       </svg>
     ),
@@ -165,8 +167,8 @@ const brands: Brand[] = [
   {
     id: "pomellato",
     name: "Pomellato",
-    renderLogo: () => (
-      <svg viewBox="0 0 140 32" className="h-4.5 md:h-5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 140 32" className={cls}>
         <text x="50%" y="22" textAnchor="middle" fill="currentColor" fontFamily="'Italiana', 'Playfair Display', serif" fontStyle="italic" fontWeight="600" fontSize="22">Pomellato</text>
       </svg>
     ),
@@ -174,8 +176,8 @@ const brands: Brand[] = [
   {
     id: "lining",
     name: "Li-Ning",
-    renderLogo: () => (
-      <svg viewBox="0 0 130 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 130 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="800" fontSize="17" letterSpacing="0.16em">LI-NING</text>
       </svg>
     ),
@@ -183,8 +185,8 @@ const brands: Brand[] = [
   {
     id: "florasis",
     name: "Florasis",
-    renderLogo: () => (
-      <svg viewBox="0 0 170 32" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 170 32" className={cls}>
         <text x="50%" y="16" textAnchor="middle" fill="currentColor" fontFamily="'Cinzel', 'Bodoni Moda', serif" fontWeight="600" fontSize="13" letterSpacing="0.25em">FLORASIS</text>
         <text x="50%" y="28" textAnchor="middle" fill="currentColor" fontFamily="sans-serif" fontWeight="400" fontSize="9" letterSpacing="0.15em">花西子</text>
       </svg>
@@ -193,8 +195,8 @@ const brands: Brand[] = [
   {
     id: "guvet",
     name: "GUVET (高梵)",
-    renderLogo: () => (
-      <svg viewBox="0 0 160 32" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 160 32" className={cls}>
         <text x="50%" y="16" textAnchor="middle" fill="currentColor" fontFamily="'Montserrat', sans-serif" fontWeight="700" fontSize="14" letterSpacing="0.24em">GUVET</text>
         <text x="50%" y="28" textAnchor="middle" fill="currentColor" fontFamily="sans-serif" fontWeight="400" fontSize="9" letterSpacing="0.2em">高梵</text>
       </svg>
@@ -203,8 +205,8 @@ const brands: Brand[] = [
   {
     id: "icon",
     name: "ICON",
-    renderLogo: () => (
-      <svg viewBox="0 0 90 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 90 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Anton', 'Inter', sans-serif" fontWeight="900" fontSize="22" letterSpacing="0.14em">ICON</text>
       </svg>
     ),
@@ -212,8 +214,8 @@ const brands: Brand[] = [
   {
     id: "jelenew",
     name: "JELENEW Paris",
-    renderLogo: () => (
-      <svg viewBox="0 0 160 32" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 160 32" className={cls}>
         <text x="50%" y="16" textAnchor="middle" fill="currentColor" fontFamily="'Montserrat', sans-serif" fontWeight="700" fontSize="14" letterSpacing="0.22em">JELENEW</text>
         <text x="50%" y="28" textAnchor="middle" fill="currentColor" fontFamily="'Montserrat', sans-serif" fontWeight="400" fontSize="8" letterSpacing="0.35em">PARIS</text>
       </svg>
@@ -222,8 +224,8 @@ const brands: Brand[] = [
   {
     id: "thug-club",
     name: "THUG CLUB",
-    renderLogo: () => (
-      <svg viewBox="0 0 160 32" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 160 32" className={cls}>
         <text x="50%" y="22" textAnchor="middle" fill="currentColor" fontFamily="'UnifrakturMaguntia', 'Inter', serif" fontWeight="700" fontSize="20" letterSpacing="0.1em">THUG CLUB</text>
       </svg>
     ),
@@ -231,8 +233,8 @@ const brands: Brand[] = [
   {
     id: "balabala",
     name: "balabala",
-    renderLogo: () => (
-      <svg viewBox="0 0 130 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 130 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="700" fontSize="18" letterSpacing="0.04em">balabala</text>
       </svg>
     ),
@@ -240,8 +242,8 @@ const brands: Brand[] = [
   {
     id: "casarte",
     name: "Casarte",
-    renderLogo: () => (
-      <svg viewBox="0 0 130 30" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 130 30" className={cls}>
         <text x="50%" y="22" textAnchor="middle" fill="currentColor" fontFamily="'Cormorant Garamond', 'Playfair Display', serif" fontStyle="italic" fontWeight="600" fontSize="22">Casarte</text>
       </svg>
     ),
@@ -249,8 +251,8 @@ const brands: Brand[] = [
   {
     id: "edition",
     name: "EDITION",
-    renderLogo: () => (
-      <svg viewBox="0 0 140 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 140 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Cinzel', 'Inter', serif" fontWeight="600" fontSize="16" letterSpacing="0.25em">EDITION</text>
       </svg>
     ),
@@ -258,8 +260,8 @@ const brands: Brand[] = [
   {
     id: "niaparka",
     name: "NIAPARKA",
-    renderLogo: () => (
-      <svg viewBox="0 0 140 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 140 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="800" fontSize="16" letterSpacing="0.2em">NIAPARKA</text>
       </svg>
     ),
@@ -267,8 +269,8 @@ const brands: Brand[] = [
   {
     id: "lemile",
     name: "LE MILE",
-    renderLogo: () => (
-      <svg viewBox="0 0 130 28" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 130 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Bodoni Moda', 'Playfair Display', serif" fontWeight="700" fontSize="18" letterSpacing="0.22em">LE MILE</text>
       </svg>
     ),
@@ -276,8 +278,8 @@ const brands: Brand[] = [
   {
     id: "vgrass-studio",
     name: "VGRASS STUDIO",
-    renderLogo: () => (
-      <svg viewBox="0 0 180 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 180 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Cinzel', serif" fontWeight="600" fontSize="14" letterSpacing="0.25em">VGRASS STUDIO</text>
       </svg>
     ),
@@ -285,8 +287,8 @@ const brands: Brand[] = [
   {
     id: "jeo16-paris",
     name: "JEO16 Paris",
-    renderLogo: () => (
-      <svg viewBox="0 0 150 32" className="h-4 md:h-4.5 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 150 32" className={cls}>
         <text x="50%" y="16" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="800" fontSize="15" letterSpacing="0.2em">JEO16</text>
         <text x="50%" y="28" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="400" fontSize="8" letterSpacing="0.35em">PARIS</text>
       </svg>
@@ -295,8 +297,8 @@ const brands: Brand[] = [
   {
     id: "tics",
     name: "TICS",
-    renderLogo: () => (
-      <svg viewBox="0 0 80 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 80 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Inter', sans-serif" fontWeight="800" fontSize="19" letterSpacing="0.25em">TICS</text>
       </svg>
     ),
@@ -304,27 +306,85 @@ const brands: Brand[] = [
   {
     id: "daisy-fellowes",
     name: "DAISY FELLOWES",
-    renderLogo: () => (
-      <svg viewBox="0 0 190 28" className="h-3.5 md:h-4 w-auto max-w-full transition-all duration-300">
+    renderLogo: (cls = defaultLogoClass) => (
+      <svg viewBox="0 0 190 28" className={cls}>
         <text x="50%" y="20" textAnchor="middle" fill="currentColor" fontFamily="'Bodoni Moda', 'Cinzel', serif" fontWeight="600" fontSize="14" letterSpacing="0.22em">DAISY FELLOWES</text>
       </svg>
     ),
   },
 ];
 
-export default function SelectedCollaborations() {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+const row1Brands = brands.slice(0, 11);
+const row2Brands = brands.slice(11, 22);
+const row3Brands = brands.slice(22, 33);
+
+interface MarqueeRowProps {
+  items: Brand[];
+  direction?: "left" | "right";
+  speed?: number;
+}
+
+function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) {
+  const [isRowHovered, setIsRowHovered] = useState(false);
+  const [hoveredBrandId, setHoveredBrandId] = useState<string | null>(null);
+
+  const duplicatedItems = [...items, ...items, ...items, ...items];
+  const animateX = direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"];
 
   return (
-    <section aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground">
-      <div className="w-content-width mx-auto flex flex-col items-center">
-        {/* Understated Compact Header */}
+    <div
+      className="overflow-hidden w-full py-3 md:py-5 flex select-none"
+      onMouseEnter={() => setIsRowHovered(true)}
+      onMouseLeave={() => setIsRowHovered(false)}
+    >
+      <motion.div
+        className="flex items-center gap-14 sm:gap-20 md:gap-28 lg:gap-36 xl:gap-44 shrink-0"
+        animate={{ x: animateX }}
+        transition={{
+          x: {
+            repeat: Infinity,
+            repeatType: "loop",
+            duration: isRowHovered ? speed * 2 : speed,
+            ease: "linear",
+          },
+        }}
+      >
+        {duplicatedItems.map((brand, idx) => {
+          const isThisHovered = hoveredBrandId === brand.id;
+
+          return (
+            <div
+              key={`${brand.id}-${idx}`}
+              onMouseEnter={() => setHoveredBrandId(brand.id)}
+              onMouseLeave={() => setHoveredBrandId(null)}
+              className="shrink-0 flex items-center justify-center px-4 sm:px-6 py-2 transition-all duration-300 ease-out cursor-pointer"
+              style={{
+                color: isThisHovered ? "#000000" : "#111111",
+                opacity: isThisHovered ? 1 : hoveredBrandId ? 0.35 : 0.8,
+                transform: isThisHovered ? "scale(1.12)" : "scale(1)",
+              }}
+              aria-label={brand.name}
+            >
+              {brand.renderLogo()}
+            </div>
+          );
+        })}
+      </motion.div>
+    </div>
+  );
+}
+
+export default function SelectedCollaborations() {
+  return (
+    <section aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground overflow-hidden">
+      <div className="w-full max-w-[1600px] mx-auto flex flex-col items-center">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center gap-2 text-center mb-8 md:mb-10 max-w-xl"
+          className="flex flex-col items-center gap-2 text-center mb-10 md:mb-16 max-w-xl px-4"
         >
           <div className="px-3 py-1 text-xs tracking-widest card rounded w-fit uppercase font-medium text-foreground/80">
             <p>COLLABORATIONS</p>
@@ -339,38 +399,26 @@ export default function SelectedCollaborations() {
           </p>
         </motion.div>
 
-        {/* Cinematic Widescreen Container (88% width, ~2:1 widescreen aspect frame) */}
+        {/* Widescreen Horizontal Logo Gallery Showcase (16:9 widescreen display ratio area) */}
         <motion.div
           initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-[88%] max-w-[1020px] mx-auto bg-white border border-neutral-200/80 rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.02)] relative overflow-hidden flex flex-col justify-center items-center"
+          className="w-full relative py-6 sm:py-10 md:py-12 flex flex-col justify-evenly gap-6 sm:gap-10 md:gap-14 aspect-[16/9] min-h-[440px] sm:min-h-[520px] max-h-[720px] overflow-hidden"
         >
-          {/* Refined Grid: ~4-5 items per row (5 on lg, 4 on md, 3 on sm, 2 on xs) */}
-          <div className="w-full flex flex-wrap justify-center items-center gap-x-4 sm:gap-x-6 md:gap-x-8 lg:gap-x-10 gap-y-3 sm:gap-y-4 md:gap-y-5">
-            {brands.map((brand) => {
-              const isHovered = hoveredId === brand.id;
-              const isAnyHovered = hoveredId !== null;
+          {/* Subtle gradient side edge masks for seamless widescreen entrance/exit */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 md:w-56 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-36 md:w-56 bg-gradient-to-l from-background via-background/80 to-transparent z-10" />
 
-              return (
-                <div
-                  key={brand.id}
-                  onMouseEnter={() => setHoveredId(brand.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  className="w-[calc(50%-0.6rem)] sm:w-[calc(33.33%-1rem)] md:w-[calc(25%-1.25rem)] lg:w-[calc(20%-1.6rem)] max-w-[160px] h-9 md:h-10 flex items-center justify-center transition-all duration-300 ease-out cursor-pointer select-none px-1"
-                  style={{
-                    color: isHovered ? "#000000" : "#555555",
-                    opacity: isHovered ? 1 : isAnyHovered ? 0.45 : 0.75,
-                    transform: isHovered ? "translateY(-2px)" : "translateY(0px)",
-                  }}
-                  aria-label={brand.name}
-                >
-                  {brand.renderLogo()}
-                </div>
-              );
-            })}
-          </div>
+          {/* Row 1: Leftward marquee */}
+          <MarqueeRow items={row1Brands} direction="left" speed={42} />
+
+          {/* Row 2: Rightward marquee */}
+          <MarqueeRow items={row2Brands} direction="right" speed={50} />
+
+          {/* Row 3: Leftward marquee */}
+          <MarqueeRow items={row3Brands} direction="left" speed={38} />
         </motion.div>
       </div>
     </section>
