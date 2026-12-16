@@ -78,7 +78,7 @@ export default function HomePage() {
             {
               title: "01. COMMERCIAL CAMPAIGNS",
               description: "Brand campaigns, commercial photography, and visual content for international brands.",
-              imageSrc: "https://img.b2bpic.net/free-photo/people-working-together-animation-studio_23-2149207978.jpg",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440089857-8thp3rq1.mp4",
             },
             {
               title: "02. TV COMMERCIALS & FILM",
