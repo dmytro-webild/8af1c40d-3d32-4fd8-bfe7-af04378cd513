@@ -42,9 +42,9 @@ export default function HomePage() {
         <DotRepelText lines={["TEAM A", "PRODUCTIONS"]} />
       </div>
 
-      <div id="carousel" data-section="carousel">
+      <div id="carousel" data-section="carousel" className="bg-white">
         <SectionTransition pattern="pixels" rows={5} columns={14}>
-          <LiquidGlassCarousel items={carouselItems} />
+          <LiquidGlassCarousel items={carouselItems} lensColor="#ffffff" className="bg-white" />
         </SectionTransition>
       </div>
 

@@ -172,7 +172,7 @@ const backgroundOf = (element: HTMLElement) => {
     if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
     node = node.parentElement;
   }
-  return "#000000";
+  return "#FFFFFF";
 };
 
 const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensColor, className }: LiquidGlassCarouselProps) => {
@@ -231,7 +231,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#000000"), 1);
+      renderer.setClearColor(toColor(backgroundOf(wrapper), "#FFFFFF"), 1);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
@@ -360,7 +360,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       widenCamera();
       const lensScene = new THREE.Scene();
       const lensCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const ringColor = lensColor ?? "#009dff";
+      const ringColor = lensColor ?? "#ffffff";
       const lensUniforms = {
         uTex: { value: rt.texture },
         uInner: { value: bufferW() / wideW() },
@@ -386,7 +386,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         uRimTangential: { value: 0.3 },
         uRimFreq1: { value: 2 },
         uRimFreq2: { value: 1 },
-        uBlueColor: { value: toColor(ringColor, "#009dff") },
+        uBlueColor: { value: toColor(ringColor, "#ffffff") },
         uRimLine: { value: 1 },
         uRimLinePos: { value: 0.488 },
         uRimLineWidth: { value: 0.003 },
@@ -399,7 +399,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#000000"), 1);
+        renderer.setClearColor(toColor(backgroundOf(wrapper), "#FFFFFF"), 1);
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
@@ -709,7 +709,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative flex min-h-[80svh] items-center justify-center overflow-clip bg-background text-foreground py-16", className)}
+      className={cn("relative flex min-h-[80svh] items-center justify-center overflow-clip bg-white text-foreground py-16", className)}
     >
       <canvas
         ref={canvasRef}
