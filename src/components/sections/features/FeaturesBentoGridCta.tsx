@@ -12,7 +12,7 @@ interface FeaturesBentoGridCtaProps {
   tag: string;
   title: string;
   description: string;
-  features: [FeatureItem, FeatureItem, FeatureItem, FeatureItem];
+  features: FeatureItem[];
   ctaButton?: {
     text: string;
     href: string;
@@ -94,7 +94,7 @@ const FeaturesBentoGridCta = ({
         <ScrollReveal variant="slide-up" className="w-content-width mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
             {features.map((feature, index) => (
-              <div key={feature.title} className={cls(colSpans[index], "flex flex-col gap-3 xl:gap-3.5 2xl:gap-4 p-3 xl:p-3.5 2xl:p-4 card rounded")}>
+              <div key={feature.title} className={cls(colSpans[index % colSpans.length], "flex flex-col gap-3 xl:gap-3.5 2xl:gap-4 p-3 xl:p-3.5 2xl:p-4 card rounded")}>
                 <div className="h-60 xl:h-72 2xl:h-80 rounded overflow-hidden bg-foreground/5 shadow shadow-foreground/5">
                   <ImageOrVideo imageSrc={feature.imageSrc} videoSrc={feature.videoSrc} />
                 </div>
