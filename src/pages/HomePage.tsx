@@ -27,10 +27,10 @@ export default function HomePage() {
   ];
 
   const carouselItems = [
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252029-umgl8prm.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "Paris • Direction & cinematography" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252032-jf71izjc.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "Milan • Campaign production" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252033-i0d6p8bp.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "Paris • Art direction & film" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252034-23yhu15b.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "Milan • Documentary series" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252029-umgl8prm.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252032-jf71izjc.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252033-i0d6p8bp.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252034-23yhu15b.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
   ];
 
   return (
@@ -57,27 +57,27 @@ export default function HomePage() {
         <FeaturesBentoGridCta
           textAnimation="fade"
           tag="CAPABILITIES"
-          title="SERVICES & CRAFT"
-          description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
+          title="CREATIVE PRODUCTION"
+          description="We bring ideas into focus through film, photography and image-making. Working across Paris, Milan and international locations, we produce campaigns and visual stories from the first brief to the final frame."
           features={[
             {
               title: "01. COMMERCIAL CAMPAIGNS",
-              description: "Brand campaigns, commercial photography, and visual content for international brands.",
+              description: "Campaigns shaped around a clear creative vision, from the first brief to the final images.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345177-sakmi4vn.mp4",
             },
             {
-              title: "02. TV COMMERCIALS & FILM",
-              description: "TV commercials, brand films, and cinematic advertising productions.",
+              title: "02. FILM & MOVING IMAGE",
+              description: "Films that give brands a point of view — from commercials and brand films to moving-image stories.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4",
             },
             {
               title: "03. FASHION & EDITORIAL",
-              description: "Fashion campaigns, editorial photography, and visual storytelling for fashion publications and brands.",
+              description: "Distinctive imagery for fashion brands and publications, with a strong sense of style, character and atmosphere.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345190-ixwls1i0.mp4",
             },
             {
-              title: "04. LUXURY CAMPAIGNS",
-              description: "Premium advertising campaigns and sophisticated visual productions for luxury houses and high-end brands.",
+              title: "04. LUXURY & BRAND IMAGERY",
+              description: "A considered approach to image-making, where every material, detail and frame matters.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345196-umqei3tf.jpg",
             },
           ]}
@@ -88,14 +88,14 @@ export default function HomePage() {
         <ContactSplitFormParallax
           textAnimation="fade"
           tag="INQUIRIES"
-          title="START A PROJECT"
-          description="Reach out to our Paris or Milan studios to discuss upcoming productions, creative direction, or collaborations."
+          title="HAVE SOMETHING IN MIND?"
+          description="Tell us what you're working on. A project, an early idea, or simply a conversation — we'd be glad to hear about it."
           inputs={[
             { name: "name", type: "text", placeholder: "Name", required: true },
             { name: "email", type: "email", placeholder: "Email", required: true },
-            { name: "company", type: "text", placeholder: "Company / brand (optional)" },
+            { name: "company", type: "text", placeholder: "Company / Brand" },
           ]}
-          textarea={{ name: "message", placeholder: "Project details & timelines...", rows: 5, required: true }}
+          textarea={{ name: "message", placeholder: "Tell us about your project", rows: 5, required: true }}
           buttonText="SEND INQUIRY"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437034527-ougysf6m.jpg"
         />
@@ -106,7 +106,7 @@ export default function HomePage() {
         copyright={
           <div className="flex flex-col gap-1 text-center md:text-left">
             <p className="text-[#000000] font-normal text-sm md:text-base m-0">
-              For inquiries &amp; collaborations:{" "}
+              For projects, partnerships or just a conversation:{" "}
               <a
                 href="mailto:business@team-a-productions.fr"
                 className="text-[#000000] no-underline hover:no-underline"
