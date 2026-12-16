@@ -229,14 +229,14 @@ const EndlessImageWall = ({
       
       {(tag || title || description) && (
         <div className="absolute inset-x-0 top-8 md:top-12 z-20 flex justify-center pointer-events-none px-4">
-          <div className="card backdrop-blur-md bg-transparent border border-border/50 shadow-xl rounded-2xl p-5 md:p-6 max-w-md text-center pointer-events-auto flex flex-col items-center gap-2 transition-all duration-300">
+          <div className="card backdrop-blur-md bg-background/75 border border-border/50 shadow-xl rounded-2xl p-5 md:p-6 max-w-md text-center pointer-events-auto flex flex-col items-center gap-2 transition-all duration-300">
             {tag && (
               <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground/80 bg-foreground/10 rounded-full">
                 {tag}
               </span>
             )}
             {title && (
-              <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground uppercase">
+              <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground">
                 {title}
               </h3>
             )}

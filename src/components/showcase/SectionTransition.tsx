@@ -59,7 +59,7 @@ const SectionTransition = ({ children, pattern = "shutter", rows = pattern === "
             <div
               key={i}
               className={cn(
-                "bg-transparent outline outline-1 outline-transparent",
+                "bg-background outline outline-1 outline-background",
                 pattern === "pixels" && "aspect-square",
                 edge === "top" ? "origin-top" : "origin-bottom",
                 edge === "bottom" && (pattern === "shutter" ? "[transform:scaleY(0)]" : "opacity-0"),
