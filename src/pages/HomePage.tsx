@@ -83,7 +83,7 @@ export default function HomePage() {
             {
               title: "02. TV COMMERCIALS & FILM",
               description: "TV commercials, brand films, and cinematic advertising productions.",
-              imageSrc: "https://img.b2bpic.net/free-photo/side-view-musicians-working-studio_23-2150206755.jpg",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797439690762-4kvpnfbu.mp4",
             },
             {
               title: "03. FASHION & EDITORIAL",
