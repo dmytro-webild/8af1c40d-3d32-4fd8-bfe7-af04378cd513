@@ -48,9 +48,9 @@ const EndlessImageWall = ({
   captureScroll = false,
   drift = 10,
   className = "",
-  tag = "Interactive Archive",
-  title = "Drag to Explore",
-  description = "Click and drag in any direction to explore our portfolio",
+  tag,
+  title,
+  description,
 }: EndlessImageWallProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const collectionRef = useRef<HTMLDivElement>(null);

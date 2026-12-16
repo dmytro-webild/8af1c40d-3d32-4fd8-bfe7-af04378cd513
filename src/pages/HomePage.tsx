@@ -27,6 +27,15 @@ export default function HomePage() {
     { imageSrc: "https://img.b2bpic.net/free-photo/technology-phone-wallpaper-abstract-digital-design-black-blue-tone_53876-160337.jpg" },
   ];
 
+  const carouselItems = [
+    { image: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp", title: "Maison Margiela — Haute Couture Film", subtitle: "Paris • Direction & Cinematography" },
+    { image: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp", title: "Prada — Winter Collection", subtitle: "Milan • Campaign Production" },
+    { image: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp", title: "Acne Studios — Spatial Vision", subtitle: "Paris • Art Direction & Film" },
+    { image: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp", title: "Bottega Veneta — Craft & Form", subtitle: "Milan • Documentary Series" },
+    { image: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp", title: "Saint Laurent — Nocturne", subtitle: "Paris • Brand Film" },
+    { image: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp", title: "TAP Reel 2027", subtitle: "Paris / Milan • Production Showcase" },
+  ];
+
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <CornerGlowBackground position="fixed" />
@@ -41,9 +50,6 @@ export default function HomePage() {
         <SectionTransition pattern="pixels" rows={2} columns={14} className="h-full">
           <EndlessImageWall
             items={photoWallItems}
-            tag="Interactive Archive"
-            title="Drag to Explore"
-            description="Click and drag in any direction to navigate through our visual portfolio."
             className="h-full"
           />
         </SectionTransition>
@@ -51,21 +57,21 @@ export default function HomePage() {
 
       <div id="carousel" data-section="carousel">
         <SectionTransition pattern="pixels" rows={5} columns={14}>
-          <LiquidGlassCarousel />
+          <LiquidGlassCarousel items={carouselItems} />
         </SectionTransition>
       </div>
 
       <div id="services" data-section="services">
         <FeaturesBentoGridCta
           textAnimation="fade"
-          tag="Services"
-          title="What I Bring to the Table"
-          description="End-to-end creative services designed to make your brand impossible to ignore — from the first frame to the final pixel."
+          tag="Capabilities"
+          title="Services & Craft"
+          description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
           features={[
-            { title: "Product Design", description: "User-centered interfaces for apps and SaaS products. From wireframe to pixel-perfect UI.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3" },
-            { title: "Website", description: "Conversion-focused websites that look sharp and perform. Responsive design that turns traffic into revenue.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3" },
-            { title: "Videos", description: "Brand films and product videos engineered for engagement. Story-driven visuals that convert viewers.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3" },
-            { title: "Brand Identity", description: "Cohesive visual identity systems, typography, and assets engineered to leave a lasting impression.", imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg" },
+            { title: "Film & Motion", description: "Commercials, brand films, and documentary series with world-class cinematographic direction.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3" },
+            { title: "Creative Direction", description: "Brand positioning, visual concepts, and art direction tailored for high-end international campaigns.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3" },
+            { title: "Executive Production", description: "Seamless end-to-end production logistics, talent sourcing, and location management in Paris & Milan.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3" },
+            { title: "Post-Production & Sound", description: "Editorial cutting, color grading, visual effects, and bespoke sound design for cinematic release.", imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg" },
           ]}
         />
       </div>
@@ -73,15 +79,16 @@ export default function HomePage() {
       <div id="contact" data-section="contact">
         <ContactSplitFormParallax
           textAnimation="fade"
-          tag="Get in Touch"
-          title="Let's Build"
-          description="Have a project in mind? Drop me a message and I'll get back to you within 24 hours."
+          tag="Inquiries"
+          title="Start a Project"
+          description="Reach out to our Paris or Milan studios to discuss upcoming productions, creative direction, or collaborations."
           inputs={[
-            { name: "name", type: "text", placeholder: "Your name", required: true },
-            { name: "email", type: "email", placeholder: "Your email", required: true }
+            { name: "name", type: "text", placeholder: "Name", required: true },
+            { name: "email", type: "email", placeholder: "Email", required: true },
+            { name: "company", type: "text", placeholder: "Company / Brand (Optional)" },
           ]}
-          textarea={{ name: "message", placeholder: "Tell me about your project...", rows: 5, required: true }}
-          buttonText="Send Message"
+          textarea={{ name: "message", placeholder: "Project details & timelines...", rows: 5, required: true }}
+          buttonText="Send Inquiry"
           imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=2"
         />
       </div>
