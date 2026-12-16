@@ -206,7 +206,7 @@ const EndlessImageWall = ({
       ref={wrapperRef}
       data-status="loading"
       className={cn(
-        "relative w-full h-[60vh] md:h-[70vh] min-h-[420px] max-h-[700px] overflow-clip mask-[linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] cursor-grab text-[clamp(1.2rem,1.8vw,2.5rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing card border border-border/40 rounded-3xl",
+        "relative w-full h-full min-h-[420px] overflow-clip cursor-grab text-[clamp(1.2rem,1.8vw,2.5rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
         captureScroll ? "touch-none" : "touch-pan-y",
         className
       )}
