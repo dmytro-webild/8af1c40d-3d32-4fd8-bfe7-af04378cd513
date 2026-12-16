@@ -21,21 +21,21 @@ export default function HomePage() {
   ];
 
   const photoWallItems = [
-    { imageSrc: "https://img.b2bpic.net/free-photo/colleagues-discussing-new-ideas-business-meeting_176420-5036.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/modern-comfortable-workplace-home-there-are-computer-laptop-table_613910-13270.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-professional-camera-lens_23-2148565528.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-woman-posing-with-flowy-red-dress_23-2149020804.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/fashionable-woman-with-long-brown-hair-shiny-costume-posing-grey-wall_613910-2829.jpg" },
+    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=2" },
+    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=2" },
+    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=2" },
+    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=2" },
+    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp?_wi=2" },
     { imageSrc: "https://img.b2bpic.net/free-photo/elegant-minimal-interior-design_23-2151913231.jpg" },
     { imageSrc: "https://img.b2bpic.net/free-photo/full-length-portrait-muscular-half-naked-sportsman_171337-9448.jpg" },
     { imageSrc: "https://img.b2bpic.net/free-photo/liquor-bottle_176474-6078.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-working-together_23-2150506117.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/young-woman-portrait-with-overexposed-moving-style_23-2149495257.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-doing-pilates-together_23-2150830145.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-female-leaning-white-wall-building-with-black-floor_181624-20509.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/welldressed-young-woman-turban-looking-away-studio-shot-graceful-female-model-isolated-pink-background_197531-25919.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/fantastic-view-night-city_23-2148184241.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/side-view-computer-screen-office-workspace_23-2148821932.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/technology-phone-wallpaper-abstract-digital-design-black-blue-tone_53876-160337.jpg" },
   ];
 
   const carouselItems = [
@@ -59,47 +59,31 @@ export default function HomePage() {
         </SectionTransition>
       </div>
 
-      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden bg-white">
+      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
         <SectionTransition pattern="pixels" rows={5} columns={14} className="h-full">
           <EndlessImageWall
             items={photoWallItems}
-            className="h-full bg-white"
+            className="h-full"
           />
         </SectionTransition>
       </div>
 
-      <div id="services" data-section="services" className="bg-white">
+      <div id="services" data-section="services">
         <FeaturesBentoGridCta
           textAnimation="fade"
           tag="Capabilities"
           title="Services & Craft"
           description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
           features={[
-            {
-              title: "01. COMMERCIAL CAMPAIGNS",
-              description: "Brand campaigns, commercial photography, and visual content for international brands.",
-              imageSrc: "https://img.b2bpic.net/free-photo/business-woman-classy-suit-studio_1303-13813.jpg",
-            },
-            {
-              title: "02. TV COMMERCIALS & FILM",
-              description: "TV commercials, brand films, and cinematic advertising productions.",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-developing-photos-side-view_23-2149893829.jpg",
-            },
-            {
-              title: "03. FASHION & EDITORIAL",
-              description: "Fashion campaigns, editorial photography, and visual storytelling for fashion publications and brands.",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-stylish-brunette-girl-with-bob-hair-red-lips-look-confident-posing-camera-white-background-fashion-girl_574295-4472.jpg",
-            },
-            {
-              title: "04. LUXURY CAMPAIGNS",
-              description: "Premium advertising campaigns and sophisticated visual productions for luxury houses and high-end brands.",
-              imageSrc: "https://img.b2bpic.net/free-photo/expensive-golden-ring-with-white-powder-background_23-2150347048.jpg",
-            },
+            { title: "Film & Motion", description: "Commercials, brand films, and documentary series with world-class cinematographic direction.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3" },
+            { title: "Creative Direction", description: "Brand positioning, visual concepts, and art direction tailored for high-end international campaigns.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3" },
+            { title: "Executive Production", description: "Seamless end-to-end production logistics, talent sourcing, and location management in Paris & Milan.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3" },
+            { title: "Post-Production & Sound", description: "Editorial cutting, color grading, visual effects, and bespoke sound design for cinematic release.", imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg" },
           ]}
         />
       </div>
 
-      <div id="contact" data-section="contact" className="bg-white">
+      <div id="contact" data-section="contact">
         <ContactSplitFormParallax
           textAnimation="fade"
           tag="Inquiries"
@@ -117,8 +101,7 @@ export default function HomePage() {
       </div>
 
       <FooterMinimal
-        inquiryText="For inquiries & collaborations:"
-        email="business@team-a-productions.fr"
+        brand="PARIS / MILAN"
         copyright="© 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved."
         socialLinks={[
           { icon: "Instagram", href: "https://www.instagram.com/team_a_productions/" },
