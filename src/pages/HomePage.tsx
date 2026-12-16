@@ -5,6 +5,7 @@ import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCa
 import DotRepelText from "@/components/showcase/DotRepelText";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
+import SelectedCollaborations from "@/components/sections/social-proof/SelectedCollaborations";
 import FooterMinimal from "@/components/sections/footer/FooterMinimal";
 
 export default function HomePage() {
@@ -99,6 +100,10 @@ export default function HomePage() {
           buttonText="SEND INQUIRY"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437034527-ougysf6m.jpg"
         />
+      </div>
+
+      <div id="collaborations" data-section="collaborations" className="bg-transparent">
+        <SelectedCollaborations />
       </div>
 
       <FooterMinimal
