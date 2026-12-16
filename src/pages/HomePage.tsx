@@ -24,12 +24,6 @@ export default function HomePage() {
           titleHighlight={"“A”\nmeans\nmore than you think"}
           description="Design engineered for performance, not just aesthetics."
           descriptionMuted="I craft every visual touchpoint your brand needs to capture attention and convert it into revenue."
-          primaryButton={{
-            text: "Book a call with me",
-            href: "#contact",
-            avatarSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp",
-            avatarLabel: "You",
-          }}
           sectionTag="Selected Work"
           sectionTitle="Projects That Speak for Themselves"
           sectionDescription="A curated selection of design work that drove real business results for ambitious brands."
