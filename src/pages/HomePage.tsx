@@ -3,6 +3,8 @@ import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack"
 import SectionTransition from "@/components/showcase/SectionTransition";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
+import DotRepelText from "@/components/showcase/DotRepelText";
+import ColumnWipeLoader from "@/components/showcase/ColumnWipeLoader";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import FooterMinimal from "@/components/sections/footer/FooterMinimal";
@@ -38,6 +40,7 @@ export default function HomePage() {
 
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
+      <ColumnWipeLoader />
       <CornerGlowBackground position="fixed" />
 
       <HeroWorkScrollStack
@@ -54,6 +57,10 @@ export default function HomePage() {
             className="h-full"
           />
         </SectionTransition>
+      </div>
+
+      <div id="dot-repel" data-section="dot-repel">
+        <DotRepelText lines={["TEAM A", "PRODUCTIONS"]} />
       </div>
 
       <div id="carousel" data-section="carousel">
