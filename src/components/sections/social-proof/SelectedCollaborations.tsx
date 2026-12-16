@@ -331,7 +331,7 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) 
   const duplicatedItems = [...items, ...items];
 
   return (
-    <div className="overflow-hidden w-full py-2 sm:py-3 md:py-4 flex select-none">
+    <div className="overflow-hidden w-full py-0.5 sm:py-1 md:py-1 flex select-none">
       <motion.div
         className="flex items-center gap-14 sm:gap-20 md:gap-28 lg:gap-36 xl:gap-44 shrink-0 will-change-transform"
         animate={{
@@ -402,7 +402,7 @@ export default function SelectedCollaborations() {
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full relative py-4 sm:py-8 md:py-12 flex flex-col justify-evenly aspect-[16/9] min-h-[460px] sm:min-h-[560px] md:min-h-[640px] max-h-[850px] overflow-hidden"
+          className="w-full relative py-2 sm:py-4 md:py-6 flex flex-col justify-center gap-1 sm:gap-2 md:gap-3 overflow-hidden"
         >
           {/* Subtle gradient side edge masks for seamless entrance/exit */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 md:w-56 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />
