@@ -383,7 +383,7 @@ const CurvedProjectReel = ({
   return (
     <section
       ref={sectionRef}
-      className="marker-reveal relative bg-transparent text-foreground"
+      className="marker-reveal relative bg-background text-foreground"
       style={{ height: `${Math.max(items.length * runway, 120)}svh` }}
       aria-label={ariaLabel}
     >
