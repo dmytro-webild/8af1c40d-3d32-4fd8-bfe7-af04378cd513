@@ -190,6 +190,7 @@ const HeroWorkScrollStack = ({
                   )}
                   {" "}
                   <span className="inline-block w-24 md:w-36 h-12 md:h-18 align-middle mx-1 my-1">
+                    <span className="sr-only">A</span>
                     <MorphingParticleWords
                       words={["A", "PARIS", "MILAN", "DESIGN"]}
                       interval={2.6}
