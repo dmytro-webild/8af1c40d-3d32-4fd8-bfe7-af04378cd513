@@ -39,10 +39,10 @@ export default function HomePage() {
   ];
 
   const carouselItems = [
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252029-umgl8prm.jpg", title: "Maison Margiela — Haute Couture Film", subtitle: "Paris • Direction & Cinematography" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252032-jf71izjc.jpg", title: "Prada — Winter Collection", subtitle: "Milan • Campaign Production" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252033-i0d6p8bp.jpg", title: "Acne Studios — Spatial Vision", subtitle: "Paris • Art Direction & Film" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252034-23yhu15b.jpg", title: "Bottega Veneta — Craft & Form", subtitle: "Milan • Documentary Series" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252029-umgl8prm.jpg", title: "MAISON MARGIELA — HAUTE COUTURE FILM", subtitle: "Paris • Direction & cinematography" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252032-jf71izjc.jpg", title: "PRADA — WINTER COLLECTION", subtitle: "Milan • Campaign production" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252033-i0d6p8bp.jpg", title: "ACNE STUDIOS — SPATIAL VISION", subtitle: "Paris • Art direction & film" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252034-23yhu15b.jpg", title: "BOTTEGA VENETA — CRAFT & FORM", subtitle: "Milan • Documentary series" },
   ];
 
   return (
@@ -53,13 +53,13 @@ export default function HomePage() {
         <DotRepelText lines={["TEAM A", "PRODUCTIONS"]} />
       </div>
 
-      <div id="carousel" data-section="carousel" className="bg-white">
+      <div id="carousel" data-section="carousel" className="bg-transparent">
         <SectionTransition pattern="pixels" rows={5} columns={14}>
-          <LiquidGlassCarousel items={carouselItems} lensColor="#ffffff" className="bg-white" />
+          <LiquidGlassCarousel items={carouselItems} lensColor="#ffffff" className="bg-transparent" />
         </SectionTransition>
       </div>
 
-      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
+      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden bg-transparent">
         <SectionTransition pattern="pixels" rows={5} columns={14} className="h-full">
           <EndlessImageWall
             items={photoWallItems}
@@ -68,11 +68,11 @@ export default function HomePage() {
         </SectionTransition>
       </div>
 
-      <div id="services" data-section="services" className="bg-white">
+      <div id="services" data-section="services" className="bg-transparent">
         <FeaturesBentoGridCta
           textAnimation="fade"
-          tag="Capabilities"
-          title="Services & Craft"
+          tag="CAPABILITIES"
+          title="SERVICES & CRAFT"
           description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
           features={[
             {
@@ -99,19 +99,19 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="contact" data-section="contact">
+      <div id="contact" data-section="contact" className="bg-transparent">
         <ContactSplitFormParallax
           textAnimation="fade"
-          tag="Inquiries"
-          title="Start a Project"
+          tag="INQUIRIES"
+          title="START A PROJECT"
           description="Reach out to our Paris or Milan studios to discuss upcoming productions, creative direction, or collaborations."
           inputs={[
             { name: "name", type: "text", placeholder: "Name", required: true },
             { name: "email", type: "email", placeholder: "Email", required: true },
-            { name: "company", type: "text", placeholder: "Company / Brand (Optional)" },
+            { name: "company", type: "text", placeholder: "Company / brand (optional)" },
           ]}
           textarea={{ name: "message", placeholder: "Project details & timelines...", rows: 5, required: true }}
-          buttonText="Send Inquiry"
+          buttonText="SEND INQUIRY"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437034527-ougysf6m.jpg"
         />
       </div>

@@ -709,7 +709,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative flex min-h-[80svh] items-center justify-center overflow-clip bg-white text-foreground py-16", className)}
+      className={cn("relative flex min-h-[80svh] items-center justify-center overflow-clip bg-transparent text-foreground py-16", className)}
     >
       <canvas
         ref={canvasRef}
@@ -759,7 +759,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       {canvasOn && current && (
         <>
           <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] -translate-x-1/2 px-4 text-center z-10">
-            <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-foreground">{current.title}</h3>
+            <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-foreground uppercase">{current.title}</h3>
             {current.subtitle && <p className="text-base md:text-lg leading-tight opacity-70 mt-1 text-foreground">{current.subtitle}</p>}
           </div>
           <div className="absolute bottom-[8%] left-1/2 flex -translate-x-1/2 items-center gap-[0.75em] z-10">
