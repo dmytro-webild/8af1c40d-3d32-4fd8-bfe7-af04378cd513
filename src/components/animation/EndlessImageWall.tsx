@@ -266,8 +266,6 @@ const EndlessImageWall = ({
             </div>
           ))}
       </div>
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-8 md:h-12 pointer-events-none bg-gradient-to-b from-background/30 to-transparent z-10" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-8 md:h-12 pointer-events-none bg-gradient-to-t from-background/30 to-transparent z-10" />
     </div>
   );
 };

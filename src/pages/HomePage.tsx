@@ -59,31 +59,47 @@ export default function HomePage() {
         </SectionTransition>
       </div>
 
-      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
+      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden bg-white">
         <SectionTransition pattern="pixels" rows={5} columns={14} className="h-full">
           <EndlessImageWall
             items={photoWallItems}
-            className="h-full"
+            className="h-full bg-white"
           />
         </SectionTransition>
       </div>
 
-      <div id="services" data-section="services">
+      <div id="services" data-section="services" className="bg-white">
         <FeaturesBentoGridCta
           textAnimation="fade"
           tag="Capabilities"
           title="Services & Craft"
           description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
           features={[
-            { title: "Film & Motion", description: "Commercials, brand films, and documentary series with world-class cinematographic direction.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3" },
-            { title: "Creative Direction", description: "Brand positioning, visual concepts, and art direction tailored for high-end international campaigns.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3" },
-            { title: "Executive Production", description: "Seamless end-to-end production logistics, talent sourcing, and location management in Paris & Milan.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3" },
-            { title: "Post-Production & Sound", description: "Editorial cutting, color grading, visual effects, and bespoke sound design for cinematic release.", imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg" },
+            {
+              title: "01. COMMERCIAL CAMPAIGNS",
+              description: "Brand campaigns, commercial photography, and visual content for international brands.",
+              imageSrc: "photo://brand commercial campaign photography production",
+            },
+            {
+              title: "02. TV COMMERCIALS & FILM",
+              description: "TV commercials, brand films, and cinematic advertising productions.",
+              imageSrc: "photo://tv commercial film set production cinematic",
+            },
+            {
+              title: "03. FASHION & EDITORIAL",
+              description: "Fashion campaigns, editorial photography, and visual storytelling for fashion publications and brands.",
+              imageSrc: "photo://high fashion editorial model photography campaign",
+            },
+            {
+              title: "04. LUXURY CAMPAIGNS",
+              description: "Premium advertising campaigns and sophisticated visual productions for luxury houses and high-end brands.",
+              imageSrc: "photo://luxury brand campaign high end fashion jewelry photography",
+            },
           ]}
         />
       </div>
 
-      <div id="contact" data-section="contact">
+      <div id="contact" data-section="contact" className="bg-white">
         <ContactSplitFormParallax
           textAnimation="fade"
           tag="Inquiries"
@@ -101,7 +117,8 @@ export default function HomePage() {
       </div>
 
       <FooterMinimal
-        brand="PARIS / MILAN"
+        inquiryText="For inquiries & collaborations:"
+        email="business@team-a-productions.fr"
         copyright="© 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved."
         socialLinks={[
           { icon: "Instagram", href: "https://www.instagram.com/team_a_productions/" },
