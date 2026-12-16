@@ -34,13 +34,13 @@ const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=1" },
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=1" },
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp" },
-  { imageSrc: "photo://architectural photography interior minimal composition" },
-  { imageSrc: "photo://sports technology athlete raw motion captured" },
-  { imageSrc: "photo://beverage product shoot luxury bottle studio lighting" },
-  { imageSrc: "photo://fashion model portrait editorial studio backdrop" },
-  { imageSrc: "photo://urban architecture night city skyline geometric shadows" },
-  { imageSrc: "photo://modern minimalist workspace design desktop setup" },
-  { imageSrc: "photo://abstract geometric 3d visual art composition" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/minimal-amazing-interior-design_23-2150534553.jpg" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/autumn-running-outdoors-workout-bottom-view_23-2148762247.jpg" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/glass-whiskey-with-cigar-table-close-up-photo-alcohol-cigar_1157-39194.jpg" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/high-fashion-look-glamor-closeup-portrait-beautiful-sexy-stylish-brunette-caucasian-young-woman-model-with-bright-makeup_158538-2875.jpg" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/new-york-city-manhattan_649448-3871.jpg" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/simplistic-workspace-with-home-plants_23-2148223252.jpg" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/cracked-shape-stamp-dirt-texture_1194-9521.jpg" },
 ];
 
 const EndlessImageWall = ({
