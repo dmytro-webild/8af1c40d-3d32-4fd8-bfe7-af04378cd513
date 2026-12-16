@@ -10,7 +10,7 @@ export default function Layout() {
     <StyleProvider buttonVariant="default" siteBackground="none" heroBackground="none">
       <SiteBackgroundSlot />
       <NavbarFloatingLogo
-                  logo="Joseph Alexander"
+                  logo="Team A Productions"
                   logoImageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp"
                   navItems={[
                     { name: "Work", href: "#work" },
