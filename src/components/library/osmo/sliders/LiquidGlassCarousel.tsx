@@ -709,7 +709,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative flex min-h-[80svh] items-center justify-center overflow-clip bg-transparent text-foreground py-16", className)}
+      className={cn("relative flex min-h-[80svh] items-center justify-center overflow-clip bg-background text-foreground py-16", className)}
     >
       <canvas
         ref={canvasRef}
