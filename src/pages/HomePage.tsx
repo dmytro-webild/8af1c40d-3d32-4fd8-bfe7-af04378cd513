@@ -21,21 +21,21 @@ export default function HomePage() {
   ];
 
   const photoWallItems = [
-    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=2" },
-    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=2" },
-    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=2" },
-    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=2" },
-    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=2" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/colleagues-discussing-new-ideas-business-meeting_176420-5036.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/modern-comfortable-workplace-home-there-are-computer-laptop-table_613910-13270.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-professional-camera-lens_23-2148565528.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-woman-posing-with-flowy-red-dress_23-2149020804.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/fashionable-woman-with-long-brown-hair-shiny-costume-posing-grey-wall_613910-2829.jpg" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp?_wi=2" },
     { imageSrc: "https://img.b2bpic.net/free-photo/elegant-minimal-interior-design_23-2151913231.jpg" },
     { imageSrc: "https://img.b2bpic.net/free-photo/full-length-portrait-muscular-half-naked-sportsman_171337-9448.jpg" },
     { imageSrc: "https://img.b2bpic.net/free-photo/liquor-bottle_176474-6078.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/welldressed-young-woman-turban-looking-away-studio-shot-graceful-female-model-isolated-pink-background_197531-25919.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/fantastic-view-night-city_23-2148184241.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/side-view-computer-screen-office-workspace_23-2148821932.jpg" },
-    { imageSrc: "https://img.b2bpic.net/free-photo/technology-phone-wallpaper-abstract-digital-design-black-blue-tone_53876-160337.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-working-together_23-2150506117.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/young-woman-portrait-with-overexposed-moving-style_23-2149495257.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-doing-pilates-together_23-2150830145.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-female-leaning-white-wall-building-with-black-floor_181624-20509.jpg" },
   ];
 
   const carouselItems = [
