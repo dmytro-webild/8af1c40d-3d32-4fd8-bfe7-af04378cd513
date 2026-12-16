@@ -33,8 +33,8 @@ export default function HomePage() {
 
       <HeroWorkScrollStack
         textAnimation="fade"
-        title="Design that"
-        titleHighlight="commands attention."
+        title="TEAM A PRODUCTIONS"
+        titleHighlight="based in paris & milan"
         description="Design engineered for performance, not just aesthetics."
         descriptionMuted="I craft every visual touchpoint your brand needs to capture attention and convert it into revenue."
       />
