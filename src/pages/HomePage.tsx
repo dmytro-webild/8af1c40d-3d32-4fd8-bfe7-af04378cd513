@@ -1,5 +1,4 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
-import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import SectionTransition from "@/components/showcase/SectionTransition";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
@@ -42,13 +41,6 @@ export default function HomePage() {
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <ColumnWipeLoader />
       <CornerGlowBackground position="fixed" />
-
-      <HeroWorkScrollStack
-        textAnimation="fade"
-        title="TEAM A PRODUCTIONS"
-        slogan="A MEANS MORE THAN ONE MEANING."
-        location="BASED IN PARIS AND MILAN"
-      />
 
       <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
         <SectionTransition pattern="pixels" rows={5} columns={14} className="h-full">
