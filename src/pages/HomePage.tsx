@@ -61,7 +61,7 @@ export default function HomePage() {
             { title: "Product Design", description: "User-centered interfaces for apps and SaaS products. From wireframe to pixel-perfect UI.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3" },
             { title: "Website", description: "Conversion-focused websites that look sharp and perform. Responsive design that turns traffic into revenue.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3" },
             { title: "Videos", description: "Brand films and product videos engineered for engagement. Story-driven visuals that convert viewers.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3" },
-            { title: "Brand Identity", description: "Cohesive visual identity systems, typography, and assets engineered to leave a lasting impression.", imageSrc: "photo://brand identity design" },
+            { title: "Brand Identity", description: "Cohesive visual identity systems, typography, and assets engineered to leave a lasting impression.", imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg" },
           ]}
         />
       </div>
