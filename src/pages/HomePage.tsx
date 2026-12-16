@@ -5,6 +5,7 @@ import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGr
 import FaqTabbedAccordion from "@/components/sections/faq/FaqTabbedAccordion";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import PixelLoader from "@/components/showcase/PixelLoader";
+import EndlessImageWall from "@/components/animation/EndlessImageWall";
 
 export default function HomePage() {
   return (
@@ -14,8 +15,8 @@ export default function HomePage() {
         <HeroWorkScrollStack
           textAnimation="fade"
           heroAnimationDelay={1.5}
-          title={"TEAM A PRODUCTIONS\nbased in\nparis & milan\n\n"}
-          titleHighlight={"“A”\nmeans\nmore than you think"}
+          title="TEAM A PRODUCTIONS"
+          titleHighlight="based in paris & milan"
           description="Design engineered for performance, not just aesthetics."
           descriptionMuted="I craft every visual touchpoint your brand needs to capture attention and convert it into revenue."
           sectionTag="Selected Work"
@@ -58,6 +59,35 @@ export default function HomePage() {
               { icon: "Instagram", label: "Instagram", href: "#" },
             ]}
           />
+        </div>
+
+        <div id="gallery" data-section="gallery" className="py-20">
+          <div className="w-content-width mx-auto flex flex-col gap-6">
+            <div className="flex flex-col items-center text-center gap-2">
+              <div className="px-3 py-1 text-sm card rounded w-fit">
+                <p>Interactive Archive</p>
+              </div>
+              <h2 className="text-4xl md:text-6xl 2xl:text-7xl font-semibold leading-tight bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent">
+                Infinite Visual Showcase
+              </h2>
+              <p className="text-base md:text-lg text-foreground/60 max-w-xl">
+                Drag anywhere to explore our gallery of brand imagery, design systems, and visual productions.
+              </p>
+            </div>
+            <EndlessImageWall
+              items={[
+                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp" },
+                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp" },
+                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp" },
+                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/photography.webp" },
+                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp" },
+                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp" },
+                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp" },
+                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp" },
+              ]}
+              drift={10}
+            />
+          </div>
         </div>
 
         <div id="services" data-section="services">
