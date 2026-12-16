@@ -28,7 +28,8 @@ export default function CreativePortfolioTemplate() {
           textAnimation="fade"
           heroAnimationDelay={4}
           title="TEAM A PRODUCTIONS"
-          titleHighlight="BASED IN PARIS AND MILAN"
+          slogan="A MEANS MORE THAN ONE MEANING."
+          location="BASED IN PARIS AND MILAN"
         />
 
         <TestimonialTrustCard

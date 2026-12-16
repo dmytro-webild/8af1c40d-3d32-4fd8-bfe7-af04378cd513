@@ -97,9 +97,9 @@ const WeightShiftHeading = ({ lines, as: Tag = "h1", min = 200, max = 900, reach
   }, [text, min, max, reach, speed]);
 
   return (
-    <Tag ref={ref} aria-label={lines.join(" ")} className={cn("relative leading-none tracking-tight", className)}>
+    <Tag ref={ref} aria-label={lines.join(" ")} className={cn("relative leading-none tracking-tight whitespace-nowrap max-w-full overflow-visible", className)}>
       {lines.map((line, i) => (
-        <em key={i} aria-hidden="true" className="block not-italic">
+        <em key={i} aria-hidden="true" className="block not-italic whitespace-nowrap">
           {Array.from(line, (letter, k) => (
             <em key={k} data-letter className="not-italic inline-block min-w-[0.2em]">{letter === " " ? "\u00A0" : letter}</em>
           ))}
