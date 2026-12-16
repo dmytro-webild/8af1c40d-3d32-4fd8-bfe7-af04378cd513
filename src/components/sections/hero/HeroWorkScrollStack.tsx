@@ -59,15 +59,11 @@ const HeroWorkScrollStack = ({
   const defaultSlogan = "A MEANS MORE THAN ONE MEANING.";
   const defaultLocation = "BASED IN PARIS AND MILAN";
 
-  const displayTitle = title !== undefined ? title : defaultTitle;
+  const displayTitle = title || defaultTitle;
   const displaySlogan = slogan !== undefined ? slogan : defaultSlogan;
-  const displayLocation = location !== undefined ? location : (titleHighlight || defaultLocation);
-
-  const hasHeader = Boolean(tag || displayTitle || displaySlogan || displayLocation || primaryButton);
-  const hasItems = Boolean(items && items.length > 0);
+  const displayLocation = location || titleHighlight || defaultLocation;
 
   useEffect(() => {
-    if (!hasHeader && !hasItems) return;
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
 
     const ctx = gsap.context(() => {
@@ -156,94 +152,86 @@ const HeroWorkScrollStack = ({
     }, animationRef);
 
     return () => ctx.revert();
-  }, [hasHeader, hasItems]);
-
-  if (!hasHeader && !hasItems) {
-    return null;
-  }
+  }, []);
 
   return (
     <div ref={animationRef}>
-      {hasHeader && (
-        <div id="hero" data-section="hero">
-          <section aria-label="Hero section" className="relative h-fit md:h-svh pt-30 pb-20 md:py-0 flex items-center overflow-hidden md:overflow-visible">
-            <HeroBackgroundSlot />
+      <div id="hero" data-section="hero">
+        <section aria-label="Hero section" className="relative h-fit md:h-svh pt-30 pb-20 md:py-0 flex items-center overflow-hidden md:overflow-visible">
+          <HeroBackgroundSlot />
 
-            <div className="w-content-width mx-auto relative z-10">
-              <div className="flex flex-col items-center w-full">
-                <motion.div
-                  initial={{ y: 10, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay ?? 0 }}
-                  className="w-full max-w-7xl mx-auto flex flex-col items-center text-center px-2 sm:px-4"
-                >
-                  {tag && (
-                    <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded mb-2 sm:mb-4">
-                      <span className="size-2 rounded-full bg-green-500 animate-pulsate [--accent:#22c55e]" />
-                      <p className="text-sm leading-snug font-medium text-foreground">{tag}</p>
-                    </div>
-                  )}
+          <div className="w-content-width mx-auto relative z-10">
+            <div className="flex flex-col items-center w-full">
+              <motion.div
+                initial={{ y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay ?? 0 }}
+                className="w-full max-w-7xl mx-auto flex flex-col items-center text-center px-2 sm:px-4"
+              >
+                {tag && (
+                  <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded mb-2 sm:mb-4">
+                    <span className="size-2 rounded-full bg-green-500 animate-pulsate [--accent:#22c55e]" />
+                    <p className="text-sm leading-snug font-medium text-foreground">{tag}</p>
+                  </div>
+                )}
 
-                  {displayTitle && (
-                    <WeightShiftHeading
-                      lines={[displayTitle]}
-                      as="h1"
-                      min={100}
-                      max={900}
-                      reach={2.5}
-                      speed={1}
-                      className="text-[clamp(1.35rem,6.6vw,8.5rem)] tracking-tight text-center uppercase text-foreground leading-none whitespace-nowrap select-none max-w-full"
-                    />
-                  )}
+                <WeightShiftHeading
+                  lines={[displayTitle]}
+                  as="h1"
+                  min={100}
+                  max={900}
+                  reach={2.5}
+                  speed={1}
+                  className="text-[clamp(1.35rem,6.6vw,8.5rem)] tracking-tight text-center uppercase text-foreground leading-none whitespace-nowrap select-none max-w-full"
+                />
 
-                  {displaySlogan && (
-                    <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl tracking-[0.2em] sm:tracking-[0.25em] md:tracking-[0.3em] uppercase font-medium text-foreground/80 text-center mt-3 sm:mt-4 md:mt-5.5 text-balance max-w-3xl">
-                      {displaySlogan}
-                    </p>
-                  )}
+                {displaySlogan && (
+                  <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl tracking-[0.2em] sm:tracking-[0.25em] md:tracking-[0.3em] uppercase font-medium text-foreground/80 text-center mt-3 sm:mt-4 md:mt-5.5 text-balance max-w-3xl">
+                    {displaySlogan}
+                  </p>
+                )}
 
-                  {displayLocation && (
-                    <p className="text-[10px] sm:text-xs md:text-sm tracking-[0.3em] sm:tracking-[0.35em] md:tracking-[0.4em] uppercase font-normal text-foreground/50 text-center mt-2 sm:mt-2.5 md:mt-3">
-                      {displayLocation}
-                    </p>
-                  )}
+                {displayLocation && (
+                  <p className="text-[10px] sm:text-xs md:text-sm tracking-[0.3em] sm:tracking-[0.35em] md:tracking-[0.4em] uppercase font-normal text-foreground/50 text-center mt-2 sm:mt-2.5 md:mt-3">
+                    {displayLocation}
+                  </p>
+                )}
 
-                  {primaryButton && (
-                    <a
-                      href={primaryButton.href}
-                      onClick={handlePrimaryClick}
-                      className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
-                    >
-                      <div className="flex items-center">
-                        <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
-                          <img
-                            src={primaryButton.avatarSrc}
-                            className="w-9 h-9 rounded-full object-cover"
-                            alt=""
-                          />
-                        </div>
-                        <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
-                          <div className="overflow-hidden flex items-center">
-                            <span className="text-primary-cta-text text-sm font-medium mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
-                              +
+                {primaryButton && (
+                  <a
+                    href={primaryButton.href}
+                    onClick={handlePrimaryClick}
+                    className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
+                  >
+                    <div className="flex items-center">
+                      <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
+                        <img
+                          src={primaryButton.avatarSrc}
+                          className="w-9 h-9 rounded-full object-cover"
+                          alt=""
+                        />
+                      </div>
+                      <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
+                        <div className="overflow-hidden flex items-center">
+                          <span className="text-primary-cta-text text-sm font-medium mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
+                            +
+                          </span>
+                          <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
+                            <span className="w-9 h-9 rounded-full flex items-center justify-center">
+                              <span className="text-foreground text-xs font-bold">{primaryButton.avatarLabel}</span>
                             </span>
-                            <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
-                              <span className="w-9 h-9 rounded-full flex items-center justify-center">
-                                <span className="text-foreground text-xs font-bold">{primaryButton.avatarLabel}</span>
-                              </span>
-                            </div>
                           </div>
                         </div>
                       </div>
-                      <span className="text-base font-medium whitespace-nowrap">{primaryButton.text}</span>
-                    </a>
-                  )}
-                </motion.div>
-              </div>
+                    </div>
+                    <span className="text-base font-medium whitespace-nowrap">{primaryButton.text}</span>
+                  </a>
+                )}
+              </motion.div>
             </div>
-          </section>
-        </div>
-      )}
+          </div>
+        </section>
+      </div>
 
       {items && items.length > 0 && (
         <div id="work" data-section="work">
