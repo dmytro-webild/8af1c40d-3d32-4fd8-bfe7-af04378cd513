@@ -78,22 +78,22 @@ export default function HomePage() {
             {
               title: "01. COMMERCIAL CAMPAIGNS",
               description: "Brand campaigns, commercial photography, and visual content for international brands.",
-              imageSrc: "photo://high end commercial brand campaign photography",
+              imageSrc: "https://img.b2bpic.net/free-photo/people-working-together-animation-studio_23-2149207978.jpg",
             },
             {
               title: "02. TV COMMERCIALS & FILM",
               description: "TV commercials, brand films, and cinematic advertising productions.",
-              imageSrc: "photo://cinematic tv commercial and film production photography",
+              imageSrc: "https://img.b2bpic.net/free-photo/side-view-musicians-working-studio_23-2150206755.jpg",
             },
             {
               title: "03. FASHION & EDITORIAL",
               description: "Fashion campaigns, editorial photography, and visual storytelling for fashion publications and brands.",
-              imageSrc: "photo://high fashion editorial magazine campaign photography",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-beautiful-woman-beautiful-dress_1303-21034.jpg",
             },
             {
               title: "04. LUXURY CAMPAIGNS",
               description: "Premium advertising campaigns and sophisticated visual productions for luxury houses and high-end brands.",
-              imageSrc: "photo://luxury brand advertising campaign photography",
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-glasses-abstract-table_23-2149974209.jpg",
             },
           ]}
         />
