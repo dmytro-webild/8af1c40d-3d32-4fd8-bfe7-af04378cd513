@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap');
 /* Creative Portfolio - Clean White */
 @import "tailwindcss";
 @import "./styles/masks.css";
@@ -8,13 +8,13 @@
   /* @colorThemes/lightTheme/neutral */
   --background: #e3deea;
   --card: #ffffff;
-  --foreground: #1f2027;
-  --primary-cta: #1f2027;
+  --foreground: #27231f;
+  --primary-cta: #27231f;
   --primary-cta-text: #e3deea;
   --secondary-cta: #ffffff;
-  --secondary-cta-text: #1f2027;
-  --accent: #627dc6;
-  --background-accent: #627dc6;
+  --secondary-cta-text: #27231f;
+  --accent: #c68a62;
+  --background-accent: #c68a62;
 
   /* @layout/border-radius/rounded */
   --radius: 1rem;
@@ -158,7 +158,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Figtree', sans-serif;
 }
 
 /* WEBILD_CARD_STYLE */
