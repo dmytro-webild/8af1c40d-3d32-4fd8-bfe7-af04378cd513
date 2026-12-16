@@ -53,7 +53,7 @@ const SectionTransition = ({ children, pattern = "shutter", rows = pattern === "
           data-edge={edge}
           aria-hidden="true"
           style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
-          className={cn("pointer-events-none absolute inset-x-0 z-10 grid motion-reduce:hidden", edge === "top" ? "-top-px" : "-bottom-px", pattern === "shutter" && "h-[60svh]")}
+          className={cn("pointer-events-none absolute inset-x-0 z-20 grid motion-reduce:hidden", edge === "top" ? "-top-px" : "-bottom-px", pattern === "shutter" ? "h-[60svh]" : "h-auto")}
         >
           {Array.from({ length: rows * columns }, (_, i) => (
             <div
