@@ -1,4 +1,5 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
+import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import CurvedProjectReel from "@/components/showcase/CurvedProjectReel";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
@@ -70,7 +71,15 @@ export default function HomePage() {
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <CornerGlowBackground position="fixed" />
 
-      {/* 1. Liquid Glass Carousel */}
+      {/* 1. Main Homepage Headline */}
+      <HeroWorkScrollStack
+        textAnimation="fade"
+        title="TEAM A PRODUCTIONS"
+        slogan="A MEANS MORE THAN ONE MEANING."
+        location="BASED IN PARIS AND MILAN"
+      />
+
+      {/* 2. Liquid Glass Carousel */}
       <div id="carousel" data-section="carousel">
         <LiquidGlassCarousel items={carouselItems} />
       </div>
