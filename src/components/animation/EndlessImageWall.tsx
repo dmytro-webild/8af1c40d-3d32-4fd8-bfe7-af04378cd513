@@ -33,6 +33,14 @@ const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=1" },
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=1" },
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=1" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp" },
+  { imageSrc: "photo://architectural photography interior minimal composition" },
+  { imageSrc: "photo://sports technology athlete raw motion captured" },
+  { imageSrc: "photo://beverage product shoot luxury bottle studio lighting" },
+  { imageSrc: "photo://fashion model portrait editorial studio backdrop" },
+  { imageSrc: "photo://urban architecture night city skyline geometric shadows" },
+  { imageSrc: "photo://modern minimalist workspace design desktop setup" },
+  { imageSrc: "photo://abstract geometric 3d visual art composition" },
 ];
 
 const EndlessImageWall = ({
@@ -190,23 +198,29 @@ const EndlessImageWall = ({
   }, [layout, captureScroll, drift]);
 
   const renderItem = (item: (typeof DEFAULT_ITEMS)[number], index: number) => (
-    <div data-tile className={cn("relative select-none rounded-2xl overflow-hidden card p-1 shadow-lg border border-border/40", index % 3 === 1 ? "w-full h-3/4" : "w-4/5 h-full")}>
+    <div
+      data-tile
+      className={cn(
+        "relative select-none rounded-lg md:rounded-xl overflow-hidden card p-0.5 md:p-1 shadow-md border border-border/40 bg-background/80 transition-transform duration-300 hover:scale-[1.03]",
+        index % 5 === 0 ? "w-full h-[90%]" : index % 3 === 1 ? "w-[94%] h-[96%]" : "w-full h-full"
+      )}
+    >
       {item.videoSrc ? (
-        <video src={item.videoSrc} className="w-full h-full object-cover rounded-xl pointer-events-none" autoPlay loop muted playsInline />
+        <video src={item.videoSrc} className="w-full h-full object-cover rounded-md md:rounded-lg pointer-events-none" autoPlay loop muted playsInline />
       ) : (
-        <img src={item.imageSrc} alt={`Portfolio asset ${index + 1}`} draggable={false} className="w-full h-full object-cover rounded-xl pointer-events-none" />
+        <img src={item.imageSrc} alt={`Portfolio asset ${index + 1}`} draggable={false} className="w-full h-full object-cover rounded-md md:rounded-lg pointer-events-none" />
       )}
     </div>
   );
 
-  const itemClassName = "flex items-center justify-center aspect-square w-[14em] md:w-[16em] p-3";
+  const itemClassName = "flex items-center justify-center aspect-square w-[8.5em] sm:w-[10.5em] md:w-[12em] p-1 md:p-1.5";
 
   return (
     <div
       ref={wrapperRef}
       data-status="loading"
       className={cn(
-        "relative w-full h-full min-h-[420px] overflow-clip cursor-grab text-[clamp(1.2rem,1.8vw,2.5rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
+        "relative w-full h-full min-h-[500px] overflow-clip cursor-grab text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
         captureScroll ? "touch-none" : "touch-pan-y",
         className
       )}
@@ -229,8 +243,8 @@ const EndlessImageWall = ({
             </div>
           ))}
       </div>
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1/6 backdrop-blur-md pointer-events-none mask-[linear-gradient(to_bottom,black,transparent)]" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/6 backdrop-blur-md pointer-events-none mask-[linear-gradient(to_top,black,transparent)]" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-8 md:h-12 pointer-events-none bg-gradient-to-b from-background/30 to-transparent z-10" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-8 md:h-12 pointer-events-none bg-gradient-to-t from-background/30 to-transparent z-10" />
     </div>
   );
 };

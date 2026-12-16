@@ -17,6 +17,15 @@ export default function HomePage() {
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=2" },
+    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=2" },
+    { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp" },
+    { imageSrc: "photo://architectural photography interior minimal composition" },
+    { imageSrc: "photo://sports technology athlete raw motion captured" },
+    { imageSrc: "photo://beverage product shoot luxury bottle studio lighting" },
+    { imageSrc: "photo://fashion model portrait editorial studio backdrop" },
+    { imageSrc: "photo://urban architecture night city skyline geometric shadows" },
+    { imageSrc: "photo://modern minimalist workspace design desktop setup" },
+    { imageSrc: "photo://abstract geometric 3d visual art composition" },
   ];
 
   return (
@@ -74,9 +83,9 @@ export default function HomePage() {
         secondaryButton={{ text: "View all my projects", href: "#carousel" }}
       />
 
-      <div id="photo-wall" data-section="photo-wall">
-        <SectionTransition pattern="pixels" rows={5} columns={14}>
-          <EndlessImageWall items={photoWallItems} />
+      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
+        <SectionTransition pattern="pixels" rows={2} columns={14} className="h-full">
+          <EndlessImageWall items={photoWallItems} className="h-full" />
         </SectionTransition>
       </div>
 
