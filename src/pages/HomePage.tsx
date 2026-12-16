@@ -33,10 +33,8 @@ export default function HomePage() {
 
       <HeroWorkScrollStack
         textAnimation="fade"
-        title="Team A Productions"
-        titleHighlight="based in paris&milan"
-        firstLine="A means more than one meaning."
-        secondLine="An independent creative production house based in Paris, working across fashion, luxury, advertising, and film. One vision. Multiple perspectives. Endless possibilities."
+        title="TEAM A PRODUCTIONS"
+        titleHighlight="BASED IN PARIS AND MILAN"
       />
 
       <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">

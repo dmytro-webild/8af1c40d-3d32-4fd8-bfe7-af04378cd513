@@ -27,10 +27,8 @@ export default function CreativePortfolioTemplate() {
         <HeroWorkScrollStack
           textAnimation="fade"
           heroAnimationDelay={4}
-          title="Team A Productions"
-          titleHighlight="based in paris&milan"
-          firstLine="A means more than one meaning."
-          secondLine="An independent creative production house based in Paris, working across fashion, luxury, advertising, and film. One vision. Multiple perspectives. Endless possibilities."
+          title="TEAM A PRODUCTIONS"
+          titleHighlight="BASED IN PARIS AND MILAN"
         />
 
         <TestimonialTrustCard

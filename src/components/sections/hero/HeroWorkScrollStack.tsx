@@ -173,10 +173,16 @@ const HeroWorkScrollStack = ({
                 )}
 
                 <WeightShiftHeading
-                  lines={[displayTitle, displayHighlight].filter(Boolean)}
+                  lines={[displayTitle]}
                   as="h1"
-                  className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent"
+                  className="text-5xl sm:text-7xl md:text-8xl 2xl:text-9xl font-semibold tracking-tight text-center uppercase text-foreground leading-none"
                 />
+
+                {displayHighlight && (
+                  <p className="text-xs sm:text-sm md:text-lg lg:text-xl tracking-[0.25em] sm:tracking-[0.35em] md:tracking-[0.4em] uppercase font-medium text-foreground/75 text-center mt-2 sm:mt-3 md:mt-4">
+                    {displayHighlight}
+                  </p>
+                )}
 
                 {firstLine || secondLine ? (
                   <div className="flex flex-col items-center text-center max-w-2xl gap-2 mt-1">
@@ -191,12 +197,12 @@ const HeroWorkScrollStack = ({
                       </p>
                     )}
                   </div>
-                ) : (
+                ) : description ? (
                   <p className="text-base md:text-lg font-medium leading-snug text-center text-balance max-w-2xl">
                     {description}{" "}
                     {descriptionMuted && <span className="text-foreground/50">{descriptionMuted}</span>}
                   </p>
-                )}
+                ) : null}
 
                 {primaryButton && (
                   <a
