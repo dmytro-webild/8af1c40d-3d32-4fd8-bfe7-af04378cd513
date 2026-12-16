@@ -27,8 +27,8 @@ export default function CreativePortfolioTemplate() {
         <HeroWorkScrollStack
           textAnimation="fade"
           heroAnimationDelay={4}
-          title="TEAM A PRODUCTIONS"
-          titleHighlight="based in paris & milan"
+          title="Design that"
+          titleHighlight="commands attention."
           description="Design engineered for performance, not just aesthetics."
           descriptionMuted="I craft every visual touchpoint your brand needs to capture attention and convert it into revenue."
         />

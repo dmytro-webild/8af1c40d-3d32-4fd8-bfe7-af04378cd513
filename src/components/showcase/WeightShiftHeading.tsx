@@ -8,7 +8,6 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 export type WeightShiftHeadingProps = {
   lines: string[];
-  lineClasses?: string[];
   as?: "h1" | "h2" | "h3" | "p";
   min?: number;
   max?: number;
@@ -17,7 +16,7 @@ export type WeightShiftHeadingProps = {
   className?: string;
 };
 
-const WeightShiftHeading = ({ lines, lineClasses, as: Tag = "h1", min = 200, max = 900, reach = 2.2, speed = 1, className }: WeightShiftHeadingProps) => {
+const WeightShiftHeading = ({ lines, as: Tag = "h1", min = 200, max = 900, reach = 2.2, speed = 1, className }: WeightShiftHeadingProps) => {
   const ref = useRef<HTMLHeadingElement>(null);
   const text = lines.join("\n");
 
@@ -100,7 +99,7 @@ const WeightShiftHeading = ({ lines, lineClasses, as: Tag = "h1", min = 200, max
   return (
     <Tag ref={ref} aria-label={lines.join(" ")} className={cn("relative leading-none tracking-tight", className)}>
       {lines.map((line, i) => (
-        <em key={i} aria-hidden="true" className={cn("block not-italic", lineClasses?.[i])}>
+        <em key={i} aria-hidden="true" className="block not-italic">
           {Array.from(line, (letter, k) => (
             <em key={k} data-letter className="not-italic inline-block min-w-[0.2em]">{letter === " " ? "\u00A0" : letter}</em>
           ))}

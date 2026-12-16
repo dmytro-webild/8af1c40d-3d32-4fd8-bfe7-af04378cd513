@@ -51,7 +51,7 @@ const HeroWorkScrollStack = ({
   const handlePrimaryClick = useButtonClick(primaryButton?.href || "#");
   const handleSecondaryClick = useButtonClick(secondaryButton?.href || "#");
 
-  const defaultTitle = "TEAM A PRODUCTIONS";
+  const defaultTitle = "Team A Productions";
   const defaultHighlight = "based in paris & milan";
   const displayTitle = title || defaultTitle;
   const displayHighlight = titleHighlight || defaultHighlight;
@@ -170,12 +170,8 @@ const HeroWorkScrollStack = ({
 
                 <WeightShiftHeading
                   lines={[displayTitle, displayHighlight].filter(Boolean)}
-                  lineClasses={[
-                    "text-4xl sm:text-6xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center uppercase",
-                    "text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl font-serif italic font-normal tracking-wide text-center text-foreground/90 mt-1 sm:mt-2 lowercase"
-                  ]}
                   as="h1"
-                  className="relative text-center bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent"
+                  className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent"
                 />
 
                 <p className="text-base md:text-lg font-medium leading-snug text-center text-balance max-w-2xl">
