@@ -42,15 +42,6 @@ export default function HomePage() {
       <ColumnWipeLoader />
       <CornerGlowBackground position="fixed" />
 
-      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
-        <SectionTransition pattern="pixels" rows={5} columns={14} className="h-full">
-          <EndlessImageWall
-            items={photoWallItems}
-            className="h-full"
-          />
-        </SectionTransition>
-      </div>
-
       <div id="dot-repel" data-section="dot-repel">
         <DotRepelText lines={["TEAM A", "PRODUCTIONS"]} />
       </div>
@@ -58,6 +49,15 @@ export default function HomePage() {
       <div id="carousel" data-section="carousel">
         <SectionTransition pattern="pixels" rows={5} columns={14}>
           <LiquidGlassCarousel items={carouselItems} />
+        </SectionTransition>
+      </div>
+
+      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
+        <SectionTransition pattern="pixels" rows={5} columns={14} className="h-full">
+          <EndlessImageWall
+            items={photoWallItems}
+            className="h-full"
+          />
         </SectionTransition>
       </div>
 
