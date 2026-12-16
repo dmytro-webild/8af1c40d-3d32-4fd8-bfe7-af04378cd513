@@ -14,7 +14,7 @@ export default function HomePage() {
 <StyleProvider siteBackground="none" heroBackground="none" buttonVariant="stagger">
         <LoaderReveal
           imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp?_wi=1"
-          title="Joseph Alexander"
+          title="Team A Productions"
         />
 
         <SiteBackgroundSlot />
@@ -73,7 +73,7 @@ export default function HomePage() {
             textAnimation="fade"
             tag="About"
             quote="I don't design to decorate — I design to solve. Sharp, intentional work that moves brands forward."
-            author="Joseph Alexander"
+            author="Team A Productions"
             role="Independent Designer"
             imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp?_wi=2"
             socialLinks={[
@@ -151,7 +151,7 @@ export default function HomePage() {
           cta={{
             imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp?_wi=3",
             name: "More questions? Reach out anytime.",
-            role: "joseph@alexandercreative.com",
+            role: "",
             buttonText: "Book a call",
             buttonHref: "#contact",
           }}
