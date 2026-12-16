@@ -6,12 +6,12 @@
 
 :root {
   /* @colorThemes/lightTheme/neutral */
-  --background: #e3deea;
-  --card: #ffffff;
+  --background: #FFFFFF;
+  --card: #FFFFFF;
   --foreground: #27231f;
   --primary-cta: #27231f;
-  --primary-cta-text: #e3deea;
-  --secondary-cta: #ffffff;
+  --primary-cta-text: #FFFFFF;
+  --secondary-cta: #FFFFFF;
   --secondary-cta-text: #27231f;
   --accent: #c68a62;
   --background-accent: #c68a62;
