@@ -7,7 +7,7 @@ type Brand = {
   renderLogo: (className?: string) => React.ReactNode;
 };
 
-const defaultLogoClass = "h-8 sm:h-11 md:h-14 lg:h-16 xl:h-20 w-auto max-w-full transition-all duration-300";
+const defaultLogoClass = "h-10 sm:h-14 md:h-16 lg:h-20 xl:h-24 w-auto max-w-none transition-all duration-300";
 
 const brands: Brand[] = [
   {
@@ -314,9 +314,10 @@ const brands: Brand[] = [
   },
 ];
 
-const row1Brands = brands.slice(0, 11);
-const row2Brands = brands.slice(11, 22);
-const row3Brands = brands.slice(22, 33);
+const row1Brands = brands.slice(0, 9);
+const row2Brands = brands.slice(9, 17);
+const row3Brands = brands.slice(17, 25);
+const row4Brands = brands.slice(25, 33);
 
 interface MarqueeRowProps {
   items: Brand[];
@@ -325,26 +326,22 @@ interface MarqueeRowProps {
 }
 
 function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) {
-  const [isRowHovered, setIsRowHovered] = useState(false);
   const [hoveredBrandId, setHoveredBrandId] = useState<string | null>(null);
 
-  const duplicatedItems = [...items, ...items, ...items, ...items];
-  const animateX = direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"];
+  const duplicatedItems = [...items, ...items];
 
   return (
-    <div
-      className="overflow-hidden w-full py-3 md:py-5 flex select-none"
-      onMouseEnter={() => setIsRowHovered(true)}
-      onMouseLeave={() => setIsRowHovered(false)}
-    >
+    <div className="overflow-hidden w-full py-2 sm:py-3 md:py-4 flex select-none">
       <motion.div
-        className="flex items-center gap-14 sm:gap-20 md:gap-28 lg:gap-36 xl:gap-44 shrink-0"
-        animate={{ x: animateX }}
+        className="flex items-center gap-14 sm:gap-20 md:gap-28 lg:gap-36 xl:gap-44 shrink-0 will-change-transform"
+        animate={{
+          x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
+        }}
         transition={{
           x: {
             repeat: Infinity,
             repeatType: "loop",
-            duration: isRowHovered ? speed * 2 : speed,
+            duration: speed,
             ease: "linear",
           },
         }}
@@ -359,9 +356,9 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) 
               onMouseLeave={() => setHoveredBrandId(null)}
               className="shrink-0 flex items-center justify-center px-4 sm:px-6 py-2 transition-all duration-300 ease-out cursor-pointer"
               style={{
-                color: isThisHovered ? "#000000" : "#111111",
-                opacity: isThisHovered ? 1 : hoveredBrandId ? 0.35 : 0.8,
-                transform: isThisHovered ? "scale(1.12)" : "scale(1)",
+                color: isThisHovered ? "#000000" : "#27231f",
+                opacity: isThisHovered ? 1 : hoveredBrandId ? 0.35 : 0.85,
+                transform: isThisHovered ? "scale(1.15)" : "scale(1)",
               }}
               aria-label={brand.name}
             >
@@ -376,15 +373,15 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) 
 
 export default function SelectedCollaborations() {
   return (
-    <section aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground overflow-hidden">
-      <div className="w-full max-w-[1600px] mx-auto flex flex-col items-center">
+    <section aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground overflow-hidden w-full">
+      <div className="w-full flex flex-col items-center">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center gap-2 text-center mb-10 md:mb-16 max-w-xl px-4"
+          className="flex flex-col items-center gap-2 text-center mb-10 md:mb-16 max-w-xl px-4 mx-auto"
         >
           <div className="px-3 py-1 text-xs tracking-widest card rounded w-fit uppercase font-medium text-foreground/80">
             <p>COLLABORATIONS</p>
@@ -399,26 +396,29 @@ export default function SelectedCollaborations() {
           </p>
         </motion.div>
 
-        {/* Widescreen Horizontal Logo Gallery Showcase (16:9 widescreen display ratio area) */}
+        {/* Full-width 16:9 Widescreen Horizontal Logo Showcase */}
         <motion.div
           initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full relative py-6 sm:py-10 md:py-12 flex flex-col justify-evenly gap-6 sm:gap-10 md:gap-14 aspect-[16/9] min-h-[440px] sm:min-h-[520px] max-h-[720px] overflow-hidden"
+          className="w-full relative py-4 sm:py-8 md:py-12 flex flex-col justify-evenly aspect-[16/9] min-h-[460px] sm:min-h-[560px] md:min-h-[640px] max-h-[850px] overflow-hidden"
         >
-          {/* Subtle gradient side edge masks for seamless widescreen entrance/exit */}
+          {/* Subtle gradient side edge masks for seamless entrance/exit */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 md:w-56 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-36 md:w-56 bg-gradient-to-l from-background via-background/80 to-transparent z-10" />
 
           {/* Row 1: Leftward marquee */}
-          <MarqueeRow items={row1Brands} direction="left" speed={42} />
+          <MarqueeRow items={row1Brands} direction="left" speed={36} />
 
           {/* Row 2: Rightward marquee */}
-          <MarqueeRow items={row2Brands} direction="right" speed={50} />
+          <MarqueeRow items={row2Brands} direction="right" speed={44} />
 
           {/* Row 3: Leftward marquee */}
           <MarqueeRow items={row3Brands} direction="left" speed={38} />
+
+          {/* Row 4: Rightward marquee */}
+          <MarqueeRow items={row4Brands} direction="right" speed={48} />
         </motion.div>
       </div>
     </section>
