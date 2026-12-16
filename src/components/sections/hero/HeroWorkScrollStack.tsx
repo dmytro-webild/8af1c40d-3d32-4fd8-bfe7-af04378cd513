@@ -163,9 +163,10 @@ const HeroWorkScrollStack = ({
                   <p className="text-sm leading-snug font-medium text-foreground">{tag}</p>
                 </div>
 
-                <h1 className="text-6xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center md:text-left">
+                <h1 className="text-6xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center md:text-left whitespace-pre-line">
                   <span className="inline pb-[0.1em] -mb-[0.1em] bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent">
-                    {title}{" "}
+                    {title}
+                    {title && titleHighlight && !title.endsWith("\n") && !titleHighlight.startsWith("\n") ? " " : ""}
                     <span className="font-bold">{titleHighlight}</span>
                   </span>
                 </h1>

@@ -32,8 +32,8 @@ export default function HomePage() {
           textAnimation="fade"
           heroAnimationDelay={4}
           tag="1 spot left this month"
-          title="Design that"
-          titleHighlight="'A' means more than you think."
+          title={"TEAM A PRODUCTIONS\nbased in\nparis & milan\n\n"}
+          titleHighlight={"“A”\nmeans\nmore than you think"}
           description="Design engineered for performance, not just aesthetics."
           descriptionMuted="I craft every visual touchpoint your brand needs to capture attention and convert it into revenue."
           primaryButton={{
