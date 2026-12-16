@@ -6,7 +6,7 @@ import { Observer } from "gsap/Observer";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { motion } from "motion/react";
+import { motion, useScroll, useTransform, useSpring } from "motion/react";
 
 gsap.registerPlugin(Observer, ScrollTrigger);
 
@@ -24,6 +24,8 @@ export interface EndlessImageWallProps {
   title?: string;
   description?: string;
   centerHeadline?: string;
+  centerHeadlineLine1?: string;
+  centerHeadlineLine2?: string;
   centerSubtext?: string;
 }
 
@@ -54,13 +56,73 @@ const EndlessImageWall = ({
   tag,
   title,
   description,
-  centerHeadline = "WHAT WE DO, WE DO WORLDWIDE.",
+  centerHeadline,
+  centerHeadlineLine1,
+  centerHeadlineLine2,
   centerSubtext = "Hold and drag to explore.",
 }: EndlessImageWallProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const collectionRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<{ columns: number; count: number } | null>(null);
+
+  // Scroll-triggered entrance animation linked to scroll progress
+  const { scrollYProgress } = useScroll({
+    target: wrapperRef,
+    offset: ["start 90%", "center 45%"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 80,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
+  // Line 1 animations
+  const line1Opacity = useTransform(smoothProgress, [0, 0.45], [0, 1]);
+  const line1Y = useTransform(smoothProgress, [0, 0.45], [50, 0]);
+  const line1BlurVal = useTransform(smoothProgress, [0, 0.45], [16, 0]);
+  const line1Blur = useTransform(line1BlurVal, (v) => `blur(${v}px)`);
+  const line1Scale = useTransform(smoothProgress, [0, 0.45], [0.91, 1]);
+  const line1RotateX = useTransform(smoothProgress, [0, 0.45], [12, 0]);
+
+  // Line 2 animations (staggered sequence)
+  const line2Opacity = useTransform(smoothProgress, [0.15, 0.65], [0, 1]);
+  const line2Y = useTransform(smoothProgress, [0.15, 0.65], [55, 0]);
+  const line2BlurVal = useTransform(smoothProgress, [0.15, 0.65], [16, 0]);
+  const line2Blur = useTransform(line2BlurVal, (v) => `blur(${v}px)`);
+  const line2Scale = useTransform(smoothProgress, [0.15, 0.65], [0.91, 1]);
+  const line2RotateX = useTransform(smoothProgress, [0.15, 0.65], [12, 0]);
+
+  // Subtext animation (staggered after headline lines)
+  const subtextOpacity = useTransform(smoothProgress, [0.38, 0.85], [0, 1]);
+  const subtextY = useTransform(smoothProgress, [0.38, 0.85], [30, 0]);
+  const subtextBlurVal = useTransform(smoothProgress, [0.38, 0.85], [10, 0]);
+  const subtextBlur = useTransform(subtextBlurVal, (v) => `blur(${v}px)`);
+  const subtextScale = useTransform(smoothProgress, [0.38, 0.85], [0.95, 1]);
+
+  let line1Text = centerHeadlineLine1;
+  let line2Text = centerHeadlineLine2;
+
+  if (!line1Text && !line2Text) {
+    if (centerHeadline) {
+      if (centerHeadline.includes("\n")) {
+        const parts = centerHeadline.split("\n");
+        line1Text = parts[0].trim();
+        line2Text = parts[1]?.trim() || "";
+      } else if (centerHeadline.includes(",")) {
+        const parts = centerHeadline.split(",");
+        line1Text = parts[0].trim();
+        line2Text = parts.slice(1).join(",").trim();
+      } else {
+        line1Text = centerHeadline;
+        line2Text = "";
+      }
+    } else {
+      line1Text = "WHAT WE DO";
+      line2Text = "WE DO WORLDWIDE.";
+    }
+  }
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -254,7 +316,7 @@ const EndlessImageWall = ({
         </div>
       )}
 
-      {(centerHeadline || centerSubtext) && (
+      {(line1Text || line2Text || centerSubtext) && (
         <>
           {/* Ambient Optical Vignette for high contrast and legibility without hard borders */}
           <div
@@ -263,39 +325,59 @@ const EndlessImageWall = ({
           />
 
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
-            <motion.div
-              initial={{ opacity: 0, y: 30, filter: "blur(16px)", scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+            <div
               className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
+              style={{ perspective: 1200 }}
             >
-              {centerHeadline && (
-                <motion.h2
-                  initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-                  className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.06] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl"
-                >
-                  {centerHeadline}
-                </motion.h2>
-              )}
+              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none">
+                {line1Text && (
+                  <motion.span
+                    style={{
+                      opacity: line1Opacity,
+                      y: line1Y,
+                      filter: line1Blur,
+                      scale: line1Scale,
+                      rotateX: line1RotateX,
+                      transformStyle: "preserve-3d",
+                    }}
+                    className="block will-change-transform"
+                  >
+                    {line1Text}
+                  </motion.span>
+                )}
+                {line2Text && (
+                  <motion.span
+                    style={{
+                      opacity: line2Opacity,
+                      y: line2Y,
+                      filter: line2Blur,
+                      scale: line2Scale,
+                      rotateX: line2RotateX,
+                      transformStyle: "preserve-3d",
+                    }}
+                    className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform"
+                  >
+                    {line2Text}
+                  </motion.span>
+                )}
+              </h2>
 
               {centerSubtext && (
                 <motion.div
-                  initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-                  className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/75 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase"
+                  style={{
+                    opacity: subtextOpacity,
+                    y: subtextY,
+                    filter: subtextBlur,
+                    scale: subtextScale,
+                  }}
+                  className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/75 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
                   <span>{centerSubtext}</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
                 </motion.div>
               )}
-            </motion.div>
+            </div>
           </div>
         </>
       )}
