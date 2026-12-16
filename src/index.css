@@ -137,13 +137,14 @@
 }
 
 html {
+  background-color: var(--background);
   overscroll-behavior: none;
   overscroll-behavior-y: none;
 }
 
 body {
   margin: 0;
-  background-color: transparent;
+  background-color: var(--background);
   color: var(--foreground);
   font-family: 'Inter', sans-serif;
   position: relative;
