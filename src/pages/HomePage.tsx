@@ -27,7 +27,7 @@ export default function HomePage() {
   ];
 
   const carouselItems = [
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252029-umgl8prm.jpg", title: "MAISON MARGIELA — HAUTE COUTURE FILM", subtitle: "Paris • Direction & cinematography" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252029-umgl8prm.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "Paris • Direction & cinematography" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252032-jf71izjc.jpg", title: "PRADA — WINTER COLLECTION", subtitle: "Milan • Campaign production" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252033-i0d6p8bp.jpg", title: "ACNE STUDIOS — SPATIAL VISION", subtitle: "Paris • Art direction & film" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252034-23yhu15b.jpg", title: "BOTTEGA VENETA — CRAFT & FORM", subtitle: "Milan • Documentary series" },
