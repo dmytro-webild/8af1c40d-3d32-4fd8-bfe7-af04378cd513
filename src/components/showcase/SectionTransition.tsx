@@ -18,9 +18,20 @@ export type SectionTransitionProps = {
   columns?: number;
   className?: string;
   cellClassName?: string;
+  id?: string;
+  "data-section"?: string;
 };
 
-const SectionTransition = ({ children, pattern = "shutter", rows = pattern === "shutter" ? 9 : 5, columns = pattern === "shutter" ? 1 : 14, className, cellClassName }: SectionTransitionProps) => {
+const SectionTransition = ({
+  children,
+  pattern = "shutter",
+  rows = pattern === "shutter" ? 9 : 5,
+  columns = pattern === "shutter" ? 1 : 14,
+  className,
+  cellClassName,
+  id,
+  "data-section": dataSection,
+}: SectionTransitionProps) => {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -45,7 +56,7 @@ const SectionTransition = ({ children, pattern = "shutter", rows = pattern === "
   );
 
   return (
-    <section ref={ref} className={cn("relative w-full overflow-hidden", className)}>
+    <section ref={ref} id={id} data-section={dataSection} className={cn("relative w-full overflow-hidden", className)}>
       {children}
       {(["top", "bottom"] as const).map((edge) => (
         <div
@@ -59,7 +70,7 @@ const SectionTransition = ({ children, pattern = "shutter", rows = pattern === "
             <div
               key={i}
               className={cn(
-                "bg-transparent outline outline-1 outline-transparent",
+                "bg-foreground outline outline-1 outline-foreground",
                 pattern === "pixels" && "aspect-square",
                 edge === "top" ? "origin-top" : "origin-bottom",
                 edge === "bottom" && (pattern === "shutter" ? "[transform:scaleY(0)]" : "opacity-0"),

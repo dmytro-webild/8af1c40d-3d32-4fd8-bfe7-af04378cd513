@@ -53,20 +53,16 @@ export default function HomePage() {
         <DotRepelText lines={["TEAM A", "PRODUCTIONS"]} />
       </div>
 
-      <div id="carousel" data-section="carousel" className="bg-transparent">
-        <SectionTransition pattern="pixels" rows={5} columns={14}>
-          <LiquidGlassCarousel items={carouselItems} lensColor="#ffffff" className="bg-transparent" />
-        </SectionTransition>
-      </div>
+      <SectionTransition id="carousel" data-section="carousel" pattern="pixels" rows={5} columns={14} className="bg-transparent">
+        <LiquidGlassCarousel items={carouselItems} lensColor="#ffffff" className="bg-transparent" />
+      </SectionTransition>
 
-      <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden bg-transparent">
-        <SectionTransition pattern="pixels" rows={5} columns={14} className="h-full">
-          <EndlessImageWall
-            items={photoWallItems}
-            className="h-full"
-          />
-        </SectionTransition>
-      </div>
+      <SectionTransition id="photo-wall" data-section="photo-wall" pattern="pixels" rows={5} columns={14} className="w-full h-screen min-h-[600px] relative overflow-hidden bg-transparent">
+        <EndlessImageWall
+          items={photoWallItems}
+          className="h-full"
+        />
+      </SectionTransition>
 
       <div id="services" data-section="services" className="bg-transparent">
         <FeaturesBentoGridCta

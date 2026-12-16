@@ -73,8 +73,8 @@ const fragmentShader = `
   uniform int   uSamples;
   uniform float uInner;
   const int MAX_SAMPLES = 16;
-  vec3 scene(vec2 at) { return texture2D(uTex, vec2((at.x - 0.5) * uInner + 0.5, at.y)).rgb; }
-  vec3 discLens(vec2 center, float aspectCorrect, out float outA) {
+  vec4 scene(vec2 at) { return texture2D(uTex, vec2((at.x - 0.5) * uInner + 0.5, at.y)); }
+  vec4 discLens(vec2 center, float aspectCorrect, out float outA) {
     vec2 p = (vUv - center);
     p.x *= aspectCorrect;
     float ca = cos(uRotation), sa = sin(uRotation);
@@ -83,7 +83,7 @@ const fragmentShader = `
     float dist = length(p / halfSize);
     outA = 0.0;
     float maskND = dist;
-    if (maskND > 1.0) return vec3(0.0);
+    if (maskND > 1.0) return vec4(0.0);
     float shapeND = clamp(maskND, 0.0, 1.0);
     float nd = clamp(dist, 0.0, 1.0);
     vec2  offset = vUv - center;
@@ -101,28 +101,32 @@ const fragmentShader = `
     int N = uSamples;
     if (N < 2) N = 2;
     if (N > MAX_SAMPLES) N = MAX_SAMPLES;
-    vec3 col = vec3(0.0);
+    vec4 col = vec4(0.0);
     vec3 caW = vec3(0.0);
     for (int i = 0; i < MAX_SAMPLES; i++) {
       if (i >= N) break;
       float t = float(i) / float(N - 1);
       vec2 sUV = baseUV + dispDir * (t - 0.5);
-      vec3 s = scene(sUV);
+      vec4 s = scene(sUV);
       vec3 w = vec3(
         exp(-pow((t - 0.00) / 0.38, 2.0)),
         exp(-pow((t - 0.50) / 0.38, 2.0)),
         exp(-pow((t - 1.00) / 0.38, 2.0))
       );
-      col += s * w;
+      col.rgb += s.rgb * w;
+      col.a += s.a * ((w.r + w.g + w.b) / 3.0);
       caW += w;
     }
-    col /= max(caW, vec3(0.001));
-    col *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
+    col.rgb /= max(caW, vec3(0.001));
+    float totalW = (caW.r + caW.g + caW.b) / 3.0;
+    col.a /= max(totalW, 0.001);
+    col.rgb *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
     float r2 = shapeND * shapeND * 0.25;
     float gs = max(uNovaSize * uGlow * 0.003, 0.004);
     float nova = exp(-r2 / gs) + exp(-r2 / (gs * 7.0)) * 0.18;
     nova *= uWhiteGlow * (uGlow / 17.0) * 1.15;
-    col += vec3(nova);
+    col.rgb += vec3(nova);
+    col.a = max(col.a, nova);
     float dC = shapeND * 0.5;
     float tR = clamp(uRingRadius, 0.1, 0.49);
     float rW = max(uRingWidth, 0.003);
@@ -130,25 +134,28 @@ const fragmentShader = `
     ring *= uBlueRing * (uGlow / 17.0) * 1.8;
     if (uShimmer > 0.5) ring *= sin(angle * uShimmerFreq + uTime * uShimmerSpeed) * uShimmerDepth + (1.0 - uShimmerDepth);
     float ringAura = exp(-pow((dC - tR) / (rW * 6.0), 2.0)) * 0.28 * uBlueRing * (uGlow / 17.0);
-    col += uBlueColor * (ring + ringAura);
-    col += vec3(exp(-pow((dC - uRimLinePos) / max(uRimLineWidth, 0.0001), 2.0)) * uRimLine);
+    vec3 ringGlow = uBlueColor * (ring + ringAura);
+    col.rgb += ringGlow;
+    float rimLineVal = exp(-pow((dC - uRimLinePos) / max(uRimLineWidth, 0.0001), 2.0)) * uRimLine;
+    col.rgb += vec3(rimLineVal);
+    col.a = clamp(max(col.a, ring + ringAura + rimLineVal), 0.0, 1.0);
     outA = smoothstep(1.0, 0.93, maskND);
     return col;
   }
   void main(){
-    vec3 base = scene(vUv);
-    vec3 outc = base;
+    vec4 base = scene(vUv);
+    vec4 outc = base;
     float a = 0.0;
-    vec3 c = discLens(uCenter, uAspect, a);
+    vec4 c = discLens(uCenter, uAspect, a);
     outc = mix(outc, c, a);
     if (uVignette > 0.001) {
       vec2 vc = vUv - 0.5;
       vc.x *= uAspect;
       float d = length(vc) / max(uVignetteSize, 0.0001);
       float vig = 1.0 - uVignette * smoothstep(0.5, 1.0, d);
-      outc *= clamp(vig, 0.0, 1.0);
+      outc.rgb *= clamp(vig, 0.0, 1.0);
     }
-    gl_FragColor = vec4(outc, 1.0);
+    gl_FragColor = outc;
   }
 `;
 
@@ -163,16 +170,6 @@ const toColor = (css: string, fallback: string) => {
   ctx.fillRect(0, 0, 1, 1);
   const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
   return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
-};
-
-const backgroundOf = (element: HTMLElement) => {
-  let node: HTMLElement | null = element;
-  while (node && node !== document.documentElement) {
-    const color = getComputedStyle(node).backgroundColor;
-    if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
-    node = node.parentElement;
-  }
-  return "#FFFFFF";
 };
 
 const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensColor, className }: LiquidGlassCarouselProps) => {
@@ -225,13 +222,13 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       let panelH = 0;
       let renderer: THREE.WebGLRenderer;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, canvas: mount });
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, canvas: mount });
       } catch {
         return undefined;
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#FFFFFF"), 1);
+      renderer.setClearColor(0x000000, 0);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
@@ -399,7 +396,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#FFFFFF"), 1);
+        renderer.setClearColor(0x000000, 0);
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
