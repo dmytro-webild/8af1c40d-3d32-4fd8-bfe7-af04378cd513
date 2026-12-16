@@ -102,7 +102,7 @@ export default function HomePage() {
 
       <FooterMinimal
         brand="PARIS / MILAN"
-        copyright="© 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved."
+        copyright="For inquiries & collaborations: business@team-a-productions.fr© 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved."
         socialLinks={[
           { icon: "Instagram", href: "https://www.instagram.com/team_a_productions/" },
           { icon: "REDnote", href: "https://www.xiaohongshu.com/user/profile/5e639a010000000001007f24" },
