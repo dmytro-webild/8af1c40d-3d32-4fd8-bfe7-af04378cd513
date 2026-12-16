@@ -47,7 +47,6 @@ export default function CreativePortfolioTemplate() {
         <HeroWorkScrollStack
           textAnimation="fade"
           heroAnimationDelay={4}
-          tag="1 spot left this month"
           title="Design that"
           titleHighlight="commands attention."
           description="Design engineered for performance, not just aesthetics."

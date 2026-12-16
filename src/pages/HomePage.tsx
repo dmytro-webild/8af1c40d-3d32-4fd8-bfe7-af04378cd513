@@ -14,7 +14,6 @@ export default function HomePage() {
         <HeroWorkScrollStack
           textAnimation="fade"
           heroAnimationDelay={1.5}
-          tag="1 spot left this month"
           title={"TEAM A PRODUCTIONS\nbased in\nparis & milan\n\n"}
           titleHighlight={"“A”\nmeans\nmore than you think"}
           description="Design engineered for performance, not just aesthetics."
