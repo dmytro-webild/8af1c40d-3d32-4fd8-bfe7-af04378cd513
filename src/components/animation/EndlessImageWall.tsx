@@ -213,7 +213,7 @@ const EndlessImageWall = ({
     </div>
   );
 
-  const itemClassName = "flex items-center justify-center aspect-[3/4] w-[12em] sm:w-[14em] md:w-[16em] p-2 md:p-3";
+  const itemClassName = "flex items-center justify-center aspect-[3/4] w-[8em] sm:w-[9.5em] md:w-[10.5em] lg:w-[11.5em] p-1.5 md:p-2";
 
   return (
     <div
