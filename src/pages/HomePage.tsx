@@ -69,9 +69,9 @@ export default function HomePage() {
 
       <HeroWorkScrollStack
         textAnimation="fade"
-        title="TEAM A PRODUCTIONS"
-        slogan="A MEANS MORE THAN ONE MEANING."
-        location="BASED IN PARIS AND MILAN"
+        title=""
+        slogan=""
+        location=""
       />
 
       <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">

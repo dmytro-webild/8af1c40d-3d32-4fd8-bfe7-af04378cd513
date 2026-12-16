@@ -59,11 +59,15 @@ const HeroWorkScrollStack = ({
   const defaultSlogan = "A MEANS MORE THAN ONE MEANING.";
   const defaultLocation = "BASED IN PARIS AND MILAN";
 
-  const displayTitle = title || defaultTitle;
+  const displayTitle = title !== undefined ? title : defaultTitle;
   const displaySlogan = slogan !== undefined ? slogan : defaultSlogan;
-  const displayLocation = location || titleHighlight || defaultLocation;
+  const displayLocation = location !== undefined ? location : (titleHighlight !== undefined ? titleHighlight : defaultLocation);
+
+  const hasHeaderContent = Boolean(tag || displayTitle || displaySlogan || displayLocation || primaryButton);
+  const hasItems = Boolean(items && items.length > 0);
 
   useEffect(() => {
+    if (!hasHeaderContent && !hasItems) return;
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
 
     const ctx = gsap.context(() => {
@@ -152,7 +156,11 @@ const HeroWorkScrollStack = ({
     }, animationRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasHeaderContent, hasItems]);
+
+  if (!hasHeaderContent && !hasItems) {
+    return null;
+  }
 
   return (
     <div ref={animationRef}>
@@ -175,23 +183,25 @@ const HeroWorkScrollStack = ({
                   </div>
                 )}
 
-                <WeightShiftHeading
-                  lines={[displayTitle]}
-                  as="h1"
-                  className="text-[clamp(1.35rem,6.6vw,8.5rem)] font-semibold tracking-tight text-center uppercase text-foreground leading-none whitespace-nowrap select-none max-w-full"
-                />
+                {displayTitle ? (
+                  <WeightShiftHeading
+                    lines={[displayTitle]}
+                    as="h1"
+                    className="text-[clamp(1.35rem,6.6vw,8.5rem)] font-semibold tracking-tight text-center uppercase text-foreground leading-none whitespace-nowrap select-none max-w-full"
+                  />
+                ) : null}
 
-                {displaySlogan && (
+                {displaySlogan ? (
                   <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl tracking-[0.2em] sm:tracking-[0.25em] md:tracking-[0.3em] uppercase font-medium text-foreground/80 text-center mt-3 sm:mt-4 md:mt-5.5 text-balance max-w-3xl">
                     {displaySlogan}
                   </p>
-                )}
+                ) : null}
 
-                {displayLocation && (
+                {displayLocation ? (
                   <p className="text-[10px] sm:text-xs md:text-sm tracking-[0.3em] sm:tracking-[0.35em] md:tracking-[0.4em] uppercase font-normal text-foreground/50 text-center mt-2 sm:mt-2.5 md:mt-3">
                     {displayLocation}
                   </p>
-                )}
+                ) : null}
 
                 {primaryButton && (
                   <a
