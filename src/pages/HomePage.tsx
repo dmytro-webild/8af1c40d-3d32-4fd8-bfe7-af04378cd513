@@ -83,12 +83,12 @@ export default function HomePage() {
             {
               title: "02. TV COMMERCIALS & FILM",
               description: "TV commercials, brand films, and cinematic advertising productions.",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797439690762-4kvpnfbu.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797439913082-l28ydvrg.mp4",
             },
             {
               title: "03. FASHION & EDITORIAL",
               description: "Fashion campaigns, editorial photography, and visual storytelling for fashion publications and brands.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-beautiful-woman-beautiful-dress_1303-21034.jpg",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797439913082-l28ydvrg.mp4",
             },
             {
               title: "04. LUXURY CAMPAIGNS",
