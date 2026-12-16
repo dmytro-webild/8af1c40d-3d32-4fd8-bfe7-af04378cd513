@@ -67,11 +67,12 @@ const DotRepelText = ({
         return;
       }
       const glow = reach * 1.12;
+      ctx.fillStyle = "#000000";
       for (const d of dots) {
         const dist = Math.hypot(d.x - mx, d.y - my);
         if (dist >= glow) continue;
         const l = 1 - dist / glow;
-        ctx.globalAlpha = l;
+        ctx.globalAlpha = Math.min(1, l * 1.15);
         ctx.beginPath();
         ctx.arc(d.x, d.y, radius * (1 + 1.6 * l), 0, Math.PI * 2);
         ctx.fill();
