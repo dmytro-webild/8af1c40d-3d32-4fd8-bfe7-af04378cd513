@@ -38,27 +38,51 @@ export default function HomePage() {
 
   const serviceItems = [
     {
-      title: "Film & Motion",
-      description: "Commercials, brand films, and documentary series with world-class cinematographic direction.",
-      imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3",
+      title: "Maison Margiela — Haute Couture Film",
+      description: "Cinematic showcase capturing avant-garde silhouettes, craftsmanship, and nocturnal runway moments in Paris.",
+      imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=3",
       href: "#contact",
     },
     {
-      title: "Creative Direction",
-      description: "Brand positioning, visual concepts, and art direction tailored for high-end international campaigns.",
+      title: "Prada — Winter Collection Campaign",
+      description: "High-fashion editorial motion capture and environmental storytelling set in Milan's historic architecture.",
+      imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=3",
+      href: "#contact",
+    },
+    {
+      title: "Acne Studios — Spatial & Visual Vision",
+      description: "Artistic direction blending raw brutalist architecture with fluid movement and experimental lighting design.",
+      imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=3",
+      href: "#contact",
+    },
+    {
+      title: "Bottega Veneta — Craft & Form Series",
+      description: "Documentary series exploring artisanal leather work, tactile textures, and heritage Italian craftsmanship.",
       imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3",
       href: "#contact",
     },
     {
-      title: "Executive Production",
-      description: "Seamless end-to-end production logistics, talent sourcing, and location management in Paris & Milan.",
+      title: "Saint Laurent — Nocturne Film",
+      description: "Atmospheric night photography and narrative short film capturing modern Parisian youth culture and elegance.",
       imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3",
       href: "#contact",
     },
     {
-      title: "Post-Production & Sound",
-      description: "Editorial cutting, color grading, visual effects, and bespoke sound design for cinematic release.",
-      imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg",
+      title: "VFX & Digital Artistry — Future Canvas",
+      description: "Photorealistic 3D environment composition, digital twin generation, and surreal visual effects for cinema.",
+      imageSrc: "https://img.b2bpic.net/free-photo/fantastic-view-night-city_23-2148184241.jpg",
+      href: "#contact",
+    },
+    {
+      title: "Runway & Multicam Live Broadcast",
+      description: "Immersive multi-camera fashion show broadcast production with real-time color mapping for Paris Fashion Week.",
+      imageSrc: "https://img.b2bpic.net/free-photo/welldressed-young-woman-turban-looking-away-studio-shot-graceful-female-model-isolated-pink-background_197531-25919.jpg",
+      href: "#contact",
+    },
+    {
+      title: "TAP Reel 2027 — Global Retrospective",
+      description: "Curated compilation of international campaigns, sound design compositions, and creative direction from Paris & Milan.",
+      imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3",
       href: "#contact",
     },
   ];
@@ -67,6 +91,7 @@ export default function HomePage() {
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <CornerGlowBackground position="fixed" />
 
+      {/* 1. Main Homepage Headline */}
       <HeroWorkScrollStack
         textAnimation="fade"
         title="TEAM A PRODUCTIONS"
@@ -74,8 +99,16 @@ export default function HomePage() {
         location="BASED IN PARIS AND MILAN"
       />
 
+      {/* 2. Liquid Glass Carousel */}
+      <div id="carousel" data-section="carousel">
+        <SectionTransition pattern="pixels" rows={6} columns={16}>
+          <LiquidGlassCarousel items={carouselItems} />
+        </SectionTransition>
+      </div>
+
+      {/* 3. Draggable Photo Wall */}
       <div id="photo-wall" data-section="photo-wall" className="w-full h-screen min-h-[600px] relative overflow-hidden">
-        <SectionTransition pattern="pixels" rows={2} columns={14} className="h-full">
+        <SectionTransition pattern="pixels" rows={6} columns={16} className="h-full">
           <EndlessImageWall
             items={photoWallItems}
             className="h-full"
@@ -83,38 +116,39 @@ export default function HomePage() {
         </SectionTransition>
       </div>
 
-      <div id="carousel" data-section="carousel">
-        <SectionTransition pattern="pixels" rows={5} columns={14}>
-          <LiquidGlassCarousel items={carouselItems} />
+      {/* 4. Curved Project Strip */}
+      <div id="services" data-section="services">
+        <SectionTransition pattern="pixels" rows={6} columns={16}>
+          <CurvedProjectReel
+            tag="Capabilities"
+            title="Services & Craft"
+            description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
+            items={serviceItems}
+          />
         </SectionTransition>
       </div>
 
-      <div id="services" data-section="services">
-        <CurvedProjectReel
-          tag="Capabilities"
-          title="Services & Craft"
-          description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
-          items={serviceItems}
-        />
-      </div>
-
+      {/* 5. Contact */}
       <div id="contact" data-section="contact">
-        <ContactSplitFormParallax
-          textAnimation="fade"
-          tag="Inquiries"
-          title="Start a Project"
-          description="Reach out to our Paris or Milan studios to discuss upcoming productions, creative direction, or collaborations."
-          inputs={[
-            { name: "name", type: "text", placeholder: "Name", required: true },
-            { name: "email", type: "email", placeholder: "Email", required: true },
-            { name: "company", type: "text", placeholder: "Company / Brand (Optional)" },
-          ]}
-          textarea={{ name: "message", placeholder: "Project details & timelines...", rows: 5, required: true }}
-          buttonText="Send Inquiry"
-          imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=2"
-        />
+        <SectionTransition pattern="pixels" rows={6} columns={16}>
+          <ContactSplitFormParallax
+            textAnimation="fade"
+            tag="Inquiries"
+            title="Start a Project"
+            description="Reach out to our Paris or Milan studios to discuss upcoming productions, creative direction, or collaborations."
+            inputs={[
+              { name: "name", type: "text", placeholder: "Name", required: true },
+              { name: "email", type: "email", placeholder: "Email", required: true },
+              { name: "company", type: "text", placeholder: "Company / Brand (Optional)" },
+            ]}
+            textarea={{ name: "message", placeholder: "Project details & timelines...", rows: 5, required: true }}
+            buttonText="Send Inquiry"
+            imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=2"
+          />
+        </SectionTransition>
       </div>
 
+      {/* 6. Footer */}
       <FooterMinimal
         brand="Team A Productions"
         copyright="© 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved."
