@@ -6,7 +6,9 @@ import { cls } from "@/lib/utils";
 type FeatureItem = {
   title: string;
   description: string;
-} & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
+  imageSrc?: string;
+  videoSrc?: string;
+};
 
 interface FeaturesBentoGridCtaProps {
   tag: string;

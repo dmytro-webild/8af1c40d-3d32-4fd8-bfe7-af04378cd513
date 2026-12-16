@@ -6,16 +6,23 @@ interface ImageOrVideoProps {
   className?: string;
 }
 
+const isVideoUrl = (src?: string | null) =>
+  !!src && /\.(?:mp4|webm|mov|m4v|ogv|ogg)(?:$|[?#&])/i.test(src.trim());
+
 const ImageOrVideo = ({
   imageSrc,
   videoSrc,
   className = "",
 }: ImageOrVideoProps) => {
-  if (videoSrc) {
+  const mediaUrl = videoSrc || imageSrc;
+
+  if (!mediaUrl) return null;
+
+  if (videoSrc || isVideoUrl(mediaUrl)) {
     return (
       <video
-        src={videoSrc}
-        aria-label={videoSrc}
+        src={mediaUrl}
+        aria-label={mediaUrl}
         className={cls("w-full h-full min-h-0 object-cover rounded", className)}
         autoPlay
         loop
@@ -25,17 +32,13 @@ const ImageOrVideo = ({
     );
   }
 
-  if (imageSrc) {
-    return (
-      <img
-        src={imageSrc}
-        alt={imageSrc}
-        className={cls("w-full h-full min-h-0 object-cover rounded", className)}
-      />
-    );
-  }
-
-  return null;
+  return (
+    <img
+      src={mediaUrl}
+      alt={mediaUrl}
+      className={cls("w-full h-full min-h-0 object-cover rounded", className)}
+    />
+  );
 };
 
 export default ImageOrVideo;
