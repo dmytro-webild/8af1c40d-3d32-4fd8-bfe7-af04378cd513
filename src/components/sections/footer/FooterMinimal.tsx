@@ -24,7 +24,7 @@ const SocialLinkItem = ({ icon, href, onClick }: SocialLink) => {
       className="group relative flex items-center justify-center size-10 rounded-full primary-button text-primary-cta-text cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 active:scale-95 shadow-sm hover:shadow-md overflow-hidden"
     >
       <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-      <Icon className="size-4 relative z-10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" strokeWidth={1.65} />
+      <Icon className="size-4 relative z-10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" strokeWidth={1.4} />
     </a>
   );
 };

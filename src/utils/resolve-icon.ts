@@ -7,7 +7,7 @@ type IconInput = string | LucideIcon | IconComponent;
 
 export const InstagramIcon: IconComponent = ({
   className,
-  strokeWidth = 1.65,
+  strokeWidth = 1.4,
   ...props
 }) =>
   React.createElement(
@@ -22,23 +22,18 @@ export const InstagramIcon: IconComponent = ({
       className,
       ...props,
     },
-    React.createElement("rect", {
-      x: 3,
-      y: 3,
-      width: 18,
-      height: 18,
-      rx: 5.2,
-      ry: 5.2,
+    React.createElement("path", {
+      d: "M 12 3.5 C 16.5 3.5 18.1 3.6 19.25 4.75 C 20.4 5.9 20.5 7.6 20.5 12 C 20.5 16.4 20.4 18.1 19.25 19.25 C 18.1 20.4 16.5 20.5 12 20.5 C 7.5 20.5 5.9 20.4 4.75 19.25 C 3.6 18.1 3.5 16.4 3.5 12 C 3.5 7.6 3.6 5.9 4.75 4.75 C 5.9 3.6 7.5 3.5 12 3.5 Z",
     }),
     React.createElement("circle", {
       cx: 12,
       cy: 12,
-      r: 3.9,
+      r: 4.1,
     }),
     React.createElement("circle", {
-      cx: 16.5,
-      cy: 7.5,
-      r: 0.95,
+      cx: 16.4,
+      cy: 7.6,
+      r: 0.85,
       fill: "currentColor",
       stroke: "none",
     })
@@ -46,7 +41,7 @@ export const InstagramIcon: IconComponent = ({
 
 export const REDnoteIcon: IconComponent = ({
   className,
-  strokeWidth = 1.5,
+  strokeWidth = 1.4,
   ...props
 }) =>
   React.createElement(
@@ -61,10 +56,12 @@ export const REDnoteIcon: IconComponent = ({
       className,
       ...props,
     },
-    React.createElement("rect", { width: 20, height: 20, x: 2, y: 2, rx: 5, ry: 5 }),
-    React.createElement("path", { d: "M 5.5 8 v 8 M 5.5 8 h 2.5 a 2 2 0 0 1 0 4 h -2.5 M 7.5 12 l 1.8 4" }),
-    React.createElement("path", { d: "M 11.5 8 v 8 M 11.5 8 h 2.8 M 11.5 12 h 2 M 11.5 16 h 2.8" }),
-    React.createElement("path", { d: "M 16 8 v 8 M 16 8 h 1.2 a 4 4 0 0 1 0 8 h -1.2" })
+    React.createElement("path", {
+      d: "M 12 3.5 C 16.5 3.5 18.1 3.6 19.25 4.75 C 20.4 5.9 20.5 7.6 20.5 12 C 20.5 16.4 20.4 18.1 19.25 19.25 C 18.1 20.4 16.5 20.5 12 20.5 C 7.5 20.5 5.9 20.4 4.75 19.25 C 3.6 18.1 3.5 16.4 3.5 12 C 3.5 7.6 3.6 5.9 4.75 4.75 C 5.9 3.6 7.5 3.5 12 3.5 Z",
+    }),
+    React.createElement("path", { d: "M 6.5 8.5 v 7 M 6.5 8.5 h 2 a 1.75 1.75 0 0 1 0 3.5 h -2 M 8.2 12 l 1.6 3.5" }),
+    React.createElement("path", { d: "M 11.8 8.5 v 7 M 11.8 8.5 h 2.5 M 11.8 12 h 1.8 M 11.8 15.5 h 2.5" }),
+    React.createElement("path", { d: "M 15.8 8.5 v 7 M 15.8 8.5 h 1.2 a 3.5 3.5 0 0 1 0 7 h -1.2" })
   );
 
 const CUSTOM_ICONS: Record<string, IconComponent> = {
