@@ -1,6 +1,5 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
-import AboutTestimonialParallax from "@/components/sections/about/AboutTestimonialParallax";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import PixelLoader from "@/components/showcase/PixelLoader";
@@ -43,22 +42,6 @@ export default function HomePage() {
           ]}
           secondaryButton={{ text: "View all my projects", href: "#" }}
         />
-
-        <div id="about" data-section="about">
-          <AboutTestimonialParallax
-            textAnimation="fade"
-            tag="About"
-            quote="I don't design to decorate — I design to solve. Sharp, intentional work that moves brands forward."
-            author="Team A Productions"
-            role="Independent Designer"
-            imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp?_wi=2"
-            socialLinks={[
-              { icon: "Twitter", label: "Twitter", href: "#" },
-              { icon: "Linkedin", label: "LinkedIn", href: "#" },
-              { icon: "Instagram", label: "Instagram", href: "#" },
-            ]}
-          />
-        </div>
 
         <div id="gallery" data-section="gallery" className="py-20">
           <div className="w-content-width mx-auto flex flex-col gap-6">
