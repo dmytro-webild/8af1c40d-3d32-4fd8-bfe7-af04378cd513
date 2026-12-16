@@ -19,14 +19,10 @@ interface HeroWorkScrollStackProps {
   description: string;
   descriptionMuted: string;
   primaryButton?: { text: string; href: string; avatarSrc: string; avatarLabel: string };
-  sectionTag: string;
-  sectionTitle: string;
-  sectionDescription: string;
-  items: [
-    { title: string; description: string; imageSrc: string; tag: string },
-    { title: string; description: string; imageSrc: string; tag: string },
-    { title: string; description: string; imageSrc: string; tag: string }
-  ];
+  sectionTag?: string;
+  sectionTitle?: string;
+  sectionDescription?: string;
+  items?: Array<{ title: string; description: string; imageSrc: string; tag: string }>;
   secondaryButton?: { text: string; href: string };
   heroAnimationDelay?: number;
   textAnimation: "slide-up" | "fade-blur" | "fade";
@@ -219,71 +215,79 @@ const HeroWorkScrollStack = ({
         </section>
       </div>
 
-      <div id="work" data-section="work">
-        <section aria-label="Work section" className="py-20 md:pt-0">
-          <div className="flex flex-col gap-8 w-content-width mx-auto">
-            <div className="flex flex-col items-center gap-2">
-              <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
-                <p>{sectionTag}</p>
-              </div>
-
-              <TextAnimation
-                text={sectionTitle}
-                variant={textAnimation}
-                gradientText={true}
-                tag="h2"
-                className="md:max-w-8/10 text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
-              />
-
-              <TextAnimation
-                text={sectionDescription}
-                variant={textAnimation}
-                gradientText={false}
-                tag="p"
-                className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance"
-              />
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-5">
-              {items.map((item, index) => {
-                const cardRef = index === 0 ? card1Ref : index === 1 ? card2Ref : card3Ref;
-                return (
-                  <div key={item.title} className="flex flex-col gap-3 xl:gap-4 2xl:gap-5">
-                    <div
-                      ref={cardRef}
-                      className="aspect-4/3 rounded-2xl shadow-2xl relative card p-2 xl:p-3 2xl:p-4"
-                    >
-                      <div className="w-full h-full aspect-4/3 rounded-xl overflow-hidden relative">
-                        <ImageOrVideo imageSrc={item.imageSrc} className="w-full h-full object-cover" />
-                        <span className="absolute bottom-2 left-2 xl:bottom-3 xl:left-3 2xl:bottom-4 2xl:left-4 px-3 py-1.5 text-xs font-medium text-primary-cta-text rounded-full backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20">
-                          {item.tag}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="text-lg md:text-xl lg:text-2xl leading-snug">
-                      <span className="font-semibold text-foreground">{item.title}. </span>
-                      <span className="text-foreground/50">{item.description}</span>
-                    </p>
+      {items && items.length > 0 && (
+        <div id="work" data-section="work">
+          <section aria-label="Work section" className="py-20 md:pt-0">
+            <div className="flex flex-col gap-8 w-content-width mx-auto">
+              <div className="flex flex-col items-center gap-2">
+                {sectionTag && (
+                  <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                    <p>{sectionTag}</p>
                   </div>
-                );
-              })}
-            </div>
+                )}
 
-            {secondaryButton && (
-              <div className="flex justify-center">
-                <a
-                  href={secondaryButton.href}
-                  onClick={handleSecondaryClick}
-                  className="group flex items-center gap-2 px-6 py-3 text-base font-medium rounded-full secondary-button text-secondary-cta-text transition-all duration-300"
-                >
-                  <span>{secondaryButton.text}</span>
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
+                {sectionTitle && (
+                  <TextAnimation
+                    text={sectionTitle}
+                    variant={textAnimation}
+                    gradientText={true}
+                    tag="h2"
+                    className="md:max-w-8/10 text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
+                  />
+                )}
+
+                {sectionDescription && (
+                  <TextAnimation
+                    text={sectionDescription}
+                    variant={textAnimation}
+                    gradientText={false}
+                    tag="p"
+                    className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance"
+                  />
+                )}
               </div>
-            )}
-          </div>
-        </section>
-      </div>
+
+              <div className="grid md:grid-cols-3 gap-5">
+                {items.map((item, index) => {
+                  const cardRef = index === 0 ? card1Ref : index === 1 ? card2Ref : card3Ref;
+                  return (
+                    <div key={item.title} className="flex flex-col gap-3 xl:gap-4 2xl:gap-5">
+                      <div
+                        ref={cardRef}
+                        className="aspect-4/3 rounded-2xl shadow-2xl relative card p-2 xl:p-3 2xl:p-4"
+                      >
+                        <div className="w-full h-full aspect-4/3 rounded-xl overflow-hidden relative">
+                          <ImageOrVideo imageSrc={item.imageSrc} className="w-full h-full object-cover" />
+                          <span className="absolute bottom-2 left-2 xl:bottom-3 xl:left-3 2xl:bottom-4 2xl:left-4 px-3 py-1.5 text-xs font-medium text-primary-cta-text rounded-full backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20">
+                            {item.tag}
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-lg md:text-xl lg:text-2xl leading-snug">
+                        <span className="font-semibold text-foreground">{item.title}. </span>
+                        <span className="text-foreground/50">{item.description}</span>
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {secondaryButton && (
+                <div className="flex justify-center">
+                  <a
+                    href={secondaryButton.href}
+                    onClick={handleSecondaryClick}
+                    className="group flex items-center gap-2 px-6 py-3 text-base font-medium rounded-full secondary-button text-secondary-cta-text transition-all duration-300"
+                  >
+                    <span>{secondaryButton.text}</span>
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 };
