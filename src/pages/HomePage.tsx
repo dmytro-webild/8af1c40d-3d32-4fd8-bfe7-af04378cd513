@@ -78,22 +78,22 @@ export default function HomePage() {
             {
               title: "01. COMMERCIAL CAMPAIGNS",
               description: "Brand campaigns, commercial photography, and visual content for international brands.",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440089857-8thp3rq1.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345177-sakmi4vn.mp4",
             },
             {
               title: "02. TV COMMERCIALS & FILM",
               description: "TV commercials, brand films, and cinematic advertising productions.",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797439913082-l28ydvrg.mp4#_wi=1",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4",
             },
             {
               title: "03. FASHION & EDITORIAL",
               description: "Fashion campaigns, editorial photography, and visual storytelling for fashion publications and brands.",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797439913082-l28ydvrg.mp4#_wi=2",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345190-ixwls1i0.mp4",
             },
             {
               title: "04. LUXURY CAMPAIGNS",
               description: "Premium advertising campaigns and sophisticated visual productions for luxury houses and high-end brands.",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-glasses-abstract-table_23-2149974209.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345196-umqei3tf.jpg",
             },
           ]}
         />
