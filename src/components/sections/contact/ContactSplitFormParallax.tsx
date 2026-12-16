@@ -1,7 +1,6 @@
-import { useRef, useState } from "react";
-import { useScroll, useTransform, motion } from "motion/react";
+import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import ImageOrVideo from "@/components/ui/ImageOrVideo";
+import ParticleImageAssembly from "@/components/ui/ParticleImageAssembly";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { sendContactEmail } from "@/lib/api/email";
@@ -70,8 +69,6 @@ const ContactSplitFormParallax = ({
   ctaLinks,
   textAnimation,
 }: ContactSplitFormParallaxProps) => {
-  const imageRef = useRef<HTMLDivElement>(null);
-
   const [formData, setFormData] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
     inputs.forEach((input) => {
@@ -106,12 +103,6 @@ const ContactSplitFormParallax = ({
       setIsLoading(false);
     }
   };
-
-  const { scrollYProgress } = useScroll({
-    target: imageRef,
-    offset: ["start end", "end start"],
-  });
-  const imageScale = useTransform(scrollYProgress, [0, 0.6], [1.3, 1]);
 
   return (
     <section aria-label="Contact section" className="py-20">
@@ -182,18 +173,20 @@ const ContactSplitFormParallax = ({
             </form>
           </div>
 
-          <div ref={imageRef} className="relative h-100 md:h-auto card rounded overflow-hidden">
-            <motion.div style={{ scale: imageScale }} className="w-full h-full origin-center">
-              <ImageOrVideo imageSrc={imageSrc} videoSrc={videoSrc} className="md:absolute md:inset-0 size-full object-cover" />
-            </motion.div>
-
-            {ctaLinks && ctaLinks.length > 0 && (
-              <div className="absolute inset-0 flex flex-wrap items-end justify-center gap-3 p-6 xl:p-7 2xl:p-8">
-                {ctaLinks.map((link, index) => (
-                  <CtaLinkButton key={index} {...link} />
-                ))}
-              </div>
-            )}
+          <div className="relative h-100 md:h-auto card rounded overflow-hidden">
+            <ParticleImageAssembly
+              imageSrc={imageSrc}
+              videoSrc={videoSrc}
+              className="min-h-0 rounded md:absolute md:inset-0 size-full object-cover"
+            >
+              {ctaLinks && ctaLinks.length > 0 && (
+                <div className="absolute inset-0 flex flex-wrap items-end justify-center gap-3 p-6 xl:p-7 2xl:p-8">
+                  {ctaLinks.map((link, index) => (
+                    <CtaLinkButton key={index} {...link} />
+                  ))}
+                </div>
+              )}
+            </ParticleImageAssembly>
           </div>
         </ScrollReveal>
       </div>
