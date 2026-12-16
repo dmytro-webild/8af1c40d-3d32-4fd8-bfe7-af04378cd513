@@ -14,6 +14,7 @@ export interface LiquidGlassItem {
   subtitle?: string;
   alt?: string;
   href?: string;
+  aspectRatio?: number;
 }
 
 export interface LiquidGlassCarouselProps {
@@ -90,7 +91,7 @@ const fragmentShader = `
     vec2  radialDir = normalize(offset + 1e-6);
     vec2  tangentDir = vec2(-radialDir.y, radialDir.x);
     float angle = atan(p.y, p.x);
-    float pull = uZoom * 0.30 * (nd * nd);
+    float pull = uZoom * 0.45 * (nd * nd);
     float rimStrength = smoothstep(uRimStart, 1.0, nd);
     float fluidWave = sin(angle * uRimFreq1) * 0.55 + sin(angle * uRimFreq2) * 0.25;
     float rScreen = (uSizeX + uSizeY) * 0.5;
@@ -187,13 +188,13 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
     if (!wrapper || !mount || !items.length) return;
 
     const sideRoom = 0.25;
-    const panelHeight = 0.35;
+    const panelHeight = 0.46;
     const panelGap = 40;
-    const lensWidth = 1;
-    const lensHeight = 0.6;
+    const lensWidth = 1.2;
+    const lensHeight = 0.75;
     const lensRotation = 90;
-    const lensWidthNarrow = 1;
-    const lensHeightNarrow = 0.7;
+    const lensWidthNarrow = 1.2;
+    const lensHeightNarrow = 0.82;
     const lensRotationNarrow = 90;
     const textureDetail = 1.5;
     const panelWidthMax = 0.78;
@@ -245,15 +246,31 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       };
       measurePanel();
 
-      const fitToPanel = (image: HTMLImageElement) => {
+      const fitToPanel = (image: HTMLImageElement, targetAspect: number) => {
         const cap = Math.round(panelH * Math.min(window.devicePixelRatio || 1, 2) * textureDetail);
-        const height = image.naturalHeight || image.height;
-        const width = image.naturalWidth || image.width;
-        if (!height || height <= cap) return image;
+        const height = cap;
+        const width = Math.max(1, Math.round(cap * targetAspect));
         const scaled = document.createElement("canvas");
-        scaled.width = Math.max(1, Math.round(width * (cap / height)));
-        scaled.height = cap;
-        scaled.getContext("2d")?.drawImage(image, 0, 0, scaled.width, scaled.height);
+        scaled.width = width;
+        scaled.height = height;
+        const ctx = scaled.getContext("2d");
+        if (ctx) {
+          const naturalW = image.naturalWidth || image.height ? image.naturalWidth : image.width;
+          const naturalH = image.naturalHeight || image.height ? image.naturalHeight : image.height;
+          const imgAspect = (naturalW && naturalH) ? naturalW / naturalH : 1;
+          let drawW = width;
+          let drawH = height;
+          let offX = 0;
+          let offY = 0;
+          if (imgAspect > targetAspect) {
+            drawW = height * imgAspect;
+            offX = (width - drawW) / 2;
+          } else {
+            drawH = width / imgAspect;
+            offY = (height - drawH) / 2;
+          }
+          ctx.drawImage(image, offX, offY, drawW, drawH);
+        }
         return scaled;
       };
 
@@ -311,9 +328,11 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
           }
           const img = tex.image as HTMLImageElement;
           if (!img.naturalWidth || !img.naturalHeight) return;
-          sources[i].aspect = img.naturalWidth / img.naturalHeight;
+          const naturalAspect = img.naturalWidth / img.naturalHeight;
+          const targetAspect = item.aspectRatio ?? (naturalAspect < 1.0 ? 2 / 3 : 3 / 1);
+          sources[i].aspect = targetAspect;
           measurePanel();
-          tex.image = fitToPanel(img) as HTMLImageElement;
+          tex.image = fitToPanel(img, targetAspect) as unknown as HTMLImageElement;
           tex.minFilter = THREE.LinearMipmapLinearFilter;
           tex.magFilter = THREE.LinearFilter;
           tex.generateMipmaps = true;
@@ -366,25 +385,25 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         uSizeY: { value: (narrow ? lensHeightNarrow : lensHeight) * (W / H) },
         uRotation: { value: ((narrow ? lensRotationNarrow : lensRotation) * Math.PI) / 180 },
         uAspect: { value: W / H },
-        uZoom: { value: 0.4 },
-        uDispersion: { value: 11 },
-        uGlow: { value: 4 },
-        uWhiteGlow: { value: 0.1 },
-        uNovaSize: { value: 12 },
+        uZoom: { value: 0.75 },
+        uDispersion: { value: 18 },
+        uGlow: { value: 6.5 },
+        uWhiteGlow: { value: 0.18 },
+        uNovaSize: { value: 16 },
         uBlueRing: { value: 1 },
         uRingRadius: { value: 0.49 },
         uRingWidth: { value: 0.01 },
         uShimmer: { value: 1 },
         uShimmerFreq: { value: 12 },
-        uShimmerSpeed: { value: 3.5 },
+        uShimmerSpeed: { value: 4.2 },
         uShimmerDepth: { value: 0.12 },
         uTime: { value: 0 },
-        uRimStart: { value: 0.578 },
-        uRimTangential: { value: 0.3 },
+        uRimStart: { value: 0.52 },
+        uRimTangential: { value: 0.52 },
         uRimFreq1: { value: 2 },
         uRimFreq2: { value: 1 },
         uBlueColor: { value: toColor(ringColor, "#ffffff") },
-        uRimLine: { value: 1 },
+        uRimLine: { value: 1.4 },
         uRimLinePos: { value: 0.488 },
         uRimLineWidth: { value: 0.003 },
         uVignette: { value: 0 },
@@ -706,7 +725,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative flex min-h-[80svh] items-center justify-center overflow-clip bg-transparent text-foreground py-16", className)}
+      className={cn("relative flex min-h-[85svh] items-center justify-center overflow-clip bg-transparent text-foreground py-16", className)}
     >
       <canvas
         ref={canvasRef}
@@ -722,7 +741,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         {items.map((item, i) => {
           const body = (
             <>
-              <img src={item.image} alt={item.alt ?? item.title} crossOrigin="anonymous" draggable={false} className="block h-[35svh] w-auto object-cover rounded-[var(--radius)]" />
+              <img src={item.image} alt={item.alt ?? item.title} crossOrigin="anonymous" draggable={false} className="block h-[46svh] w-auto object-cover rounded-[var(--radius)]" />
               <div className="mt-3">
                 <p className="text-base leading-tight font-medium text-foreground">{item.title}</p>
                 {item.subtitle && <p className="text-sm leading-tight opacity-60 text-foreground">{item.subtitle}</p>}
