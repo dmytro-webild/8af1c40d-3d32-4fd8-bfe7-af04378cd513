@@ -16,8 +16,10 @@ interface HeroWorkScrollStackProps {
   tag?: string;
   title?: string;
   titleHighlight?: string;
-  description: string;
-  descriptionMuted: string;
+  description?: string;
+  descriptionMuted?: string;
+  firstLine?: string;
+  secondLine?: string;
   primaryButton?: { text: string; href: string; avatarSrc: string; avatarLabel: string };
   sectionTag?: string;
   sectionTitle?: string;
@@ -34,6 +36,8 @@ const HeroWorkScrollStack = ({
   titleHighlight,
   description,
   descriptionMuted,
+  firstLine,
+  secondLine,
   primaryButton,
   sectionTag,
   sectionTitle,
@@ -174,10 +178,25 @@ const HeroWorkScrollStack = ({
                   className="text-5xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent"
                 />
 
-                <p className="text-base md:text-lg font-medium leading-snug text-center text-balance max-w-2xl">
-                  {description}{" "}
-                  <span className="text-foreground/50">{descriptionMuted}</span>
-                </p>
+                {firstLine || secondLine ? (
+                  <div className="flex flex-col items-center text-center max-w-2xl gap-2 mt-1">
+                    {firstLine && (
+                      <p className="text-xs sm:text-sm font-bold tracking-wide text-foreground">
+                        {firstLine}
+                      </p>
+                    )}
+                    {secondLine && (
+                      <p className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-foreground/85 text-balance">
+                        {secondLine}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-base md:text-lg font-medium leading-snug text-center text-balance max-w-2xl">
+                    {description}{" "}
+                    {descriptionMuted && <span className="text-foreground/50">{descriptionMuted}</span>}
+                  </p>
+                )}
 
                 {primaryButton && (
                   <a
