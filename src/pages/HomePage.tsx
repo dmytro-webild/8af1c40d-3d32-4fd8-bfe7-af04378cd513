@@ -3,7 +3,7 @@ import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack"
 import SectionTransition from "@/components/showcase/SectionTransition";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
-import CurvedProjectReel from "@/components/showcase/CurvedProjectReel";
+import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import FooterMinimal from "@/components/sections/footer/FooterMinimal";
 import CornerGlowBackground from "@/components/ui/CornerGlowBackground";
@@ -36,33 +36,6 @@ export default function HomePage() {
     { image: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp", title: "TAP Reel 2027", subtitle: "Paris / Milan • Production Showcase" },
   ];
 
-  const serviceItems = [
-    {
-      title: "Film & Motion",
-      description: "Commercials, brand films, and documentary series with world-class cinematographic direction.",
-      imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3",
-      href: "#contact",
-    },
-    {
-      title: "Creative Direction",
-      description: "Brand positioning, visual concepts, and art direction tailored for high-end international campaigns.",
-      imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3",
-      href: "#contact",
-    },
-    {
-      title: "Executive Production",
-      description: "Seamless end-to-end production logistics, talent sourcing, and location management in Paris & Milan.",
-      imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3",
-      href: "#contact",
-    },
-    {
-      title: "Post-Production & Sound",
-      description: "Editorial cutting, color grading, visual effects, and bespoke sound design for cinematic release.",
-      imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg",
-      href: "#contact",
-    },
-  ];
-
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
       <CornerGlowBackground position="fixed" />
@@ -90,11 +63,17 @@ export default function HomePage() {
       </div>
 
       <div id="services" data-section="services">
-        <CurvedProjectReel
+        <FeaturesBentoGridCta
+          textAnimation="fade"
           tag="Capabilities"
           title="Services & Craft"
           description="Full-spectrum creative production for global fashion, luxury, and cultural brands — executed with cinematic rigor from concept to delivery."
-          items={serviceItems}
+          features={[
+            { title: "Film & Motion", description: "Commercials, brand films, and documentary series with world-class cinematographic direction.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=3" },
+            { title: "Creative Direction", description: "Brand positioning, visual concepts, and art direction tailored for high-end international campaigns.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=3" },
+            { title: "Executive Production", description: "Seamless end-to-end production logistics, talent sourcing, and location management in Paris & Milan.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=3" },
+            { title: "Post-Production & Sound", description: "Editorial cutting, color grading, visual effects, and bespoke sound design for cinematic release.", imageSrc: "https://img.b2bpic.net/free-photo/kraft-paper-office-supplies_23-2147788372.jpg" },
+          ]}
         />
       </div>
 
