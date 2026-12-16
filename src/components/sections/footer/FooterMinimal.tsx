@@ -1,10 +1,11 @@
+import React from "react";
 import type { LucideIcon } from "lucide-react";
 import { useButtonClick } from "@/hooks/useButtonClick";
 import AutoFillText from "@/components/ui/AutoFillText";
 import { resolveIcon } from "@/utils/resolve-icon";
 
 type SocialLink = {
-  icon: string | LucideIcon;
+  icon: string | LucideIcon | React.ComponentType<{ className?: string; strokeWidth?: number | string }>;
   href?: string;
   onClick?: () => void;
 };
@@ -14,12 +15,16 @@ const SocialLinkItem = ({ icon, href, onClick }: SocialLink) => {
   const handleClick = useButtonClick(href, onClick);
 
   return (
-    <button
+    <a
+      href={href || "#"}
+      target={href?.startsWith("http") ? "_blank" : undefined}
+      rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
       onClick={handleClick}
+      aria-label={typeof icon === "string" ? icon : "Social link"}
       className="flex items-center justify-center size-10 rounded-full primary-button text-primary-cta-text cursor-pointer"
     >
       <Icon className="size-4" strokeWidth={1.5} />
-    </button>
+    </a>
   );
 };
 
