@@ -1,8 +1,6 @@
 import { ReactLenis } from "lenis/react";
-import { motion } from "motion/react";
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
-import NavbarFloatingLogo from "@/components/ui/NavbarFloatingLogo";
 import TestimonialTrustCard from "@/components/sections/testimonial/TestimonialTrustCard";
 import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import AboutTestimonialParallax from "@/components/sections/about/AboutTestimonialParallax";
@@ -25,24 +23,6 @@ export default function CreativePortfolioTemplate() {
 
         <SiteBackgroundSlot />
         <CornerGlowBackground position="fixed" />
-
-        <motion.div
-          initial={{ y: -100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 4.5, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <NavbarFloatingLogo
-            logo="Team A Productions"
-            logoImageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp"
-            navItems={[
-              { name: "Work", href: "#work" },
-              { name: "About", href: "#about" },
-              { name: "Services", href: "#services" },
-              { name: "Contact", href: "#contact" },
-            ]}
-            ctaButton={{ text: "Contact", href: "#contact" }}
-          />
-        </motion.div>
 
         <HeroWorkScrollStack
           textAnimation="fade"
