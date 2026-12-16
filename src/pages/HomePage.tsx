@@ -115,6 +115,9 @@ export default function HomePage() {
                 business@team-a-productions.fr
               </a>
             </p>
+            <p className="text-[#666666] font-normal text-sm md:text-base m-0">
+              Behind every great project is a good collaboration. We look forward to what’s next.
+            </p>
             <p className="text-[#999999] text-sm md:text-base m-0">
               © 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved.
             </p>
