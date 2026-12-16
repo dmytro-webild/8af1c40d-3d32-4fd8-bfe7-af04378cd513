@@ -33,7 +33,7 @@ const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=1" },
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=1" },
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=1" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp" },
+  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp?_wi=1" },
   { imageSrc: "https://img.b2bpic.net/free-photo/minimal-amazing-interior-design_23-2150534553.jpg" },
   { imageSrc: "https://img.b2bpic.net/free-photo/autumn-running-outdoors-workout-bottom-view_23-2148762247.jpg" },
   { imageSrc: "https://img.b2bpic.net/free-photo/glass-whiskey-with-cigar-table-close-up-photo-alcohol-cigar_1157-39194.jpg" },
