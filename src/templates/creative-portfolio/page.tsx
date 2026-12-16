@@ -20,7 +20,7 @@ export default function CreativePortfolioTemplate() {
       <StyleProvider siteBackground="none" heroBackground="none" buttonVariant="stagger">
         <LoaderReveal
           imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp"
-          title="Joseph Alexander"
+          title="Team A Productions"
         />
 
         <SiteBackgroundSlot />
@@ -32,7 +32,7 @@ export default function CreativePortfolioTemplate() {
           transition={{ duration: 0.6, delay: 4.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <NavbarFloatingLogo
-            logo="Joseph Alexander"
+            logo="Team A Productions"
             logoImageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp"
             navItems={[
               { name: "Work", href: "#work" },
@@ -86,7 +86,7 @@ export default function CreativePortfolioTemplate() {
 
         <TestimonialTrustCard
           textAnimation="fade"
-          quote="Working with Joseph felt like having a seasoned design partner who truly understood our vision for KYMA and brought it to life in ways we hadn't even imagined."
+          quote="Working with Team A Productions felt like having a seasoned design partner who truly understood our vision for KYMA and brought it to life in ways we hadn't even imagined."
           rating={5}
           author="Thomas Weber — Co-founder of KYMA"
           avatars={[
@@ -99,7 +99,7 @@ export default function CreativePortfolioTemplate() {
             textAnimation="fade"
             tag="About"
             quote="I don't design to decorate — I design to solve. Sharp, intentional work that moves brands forward."
-            author="Joseph Alexander"
+            author="Team A Productions"
             role="Independent Designer"
             imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp"
             socialLinks={[
@@ -177,7 +177,7 @@ export default function CreativePortfolioTemplate() {
           cta={{
             imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp",
             name: "More questions? Reach out anytime.",
-            role: "joseph@alexandercreative.com",
+            role: "",
             buttonText: "Book a call",
             buttonHref: "#contact",
           }}
@@ -203,8 +203,8 @@ export default function CreativePortfolioTemplate() {
         </div>
 
         <FooterMinimal
-          brand="Alexander"
-          copyright="© 2026 Joseph Alexander. All rights reserved."
+          brand="Team A Productions"
+          copyright="© 2026 Team A Productions. All rights reserved."
           socialLinks={[
             { icon: "Twitter", href: "#" },
             { icon: "Linkedin", href: "#" },

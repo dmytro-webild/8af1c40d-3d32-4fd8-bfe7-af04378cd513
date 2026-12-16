@@ -24,8 +24,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <FooterMinimal
-                brand="Alexander"
-                copyright="© 2026 Joseph Alexander. All rights reserved."
+                brand="Team A Productions"
+                copyright="© 2026 Team A Productions. All rights reserved."
                 socialLinks={[
                   { icon: "Twitter", href: "#" },
                   { icon: "Linkedin", href: "#" },
