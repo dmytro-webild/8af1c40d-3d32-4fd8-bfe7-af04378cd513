@@ -201,19 +201,19 @@ const EndlessImageWall = ({
     <div
       data-tile
       className={cn(
-        "relative select-none rounded-lg md:rounded-xl overflow-hidden card p-0.5 md:p-1 shadow-md border border-border/40 bg-background/80 transition-transform duration-300 hover:scale-[1.03]",
+        "relative select-none rounded-lg md:rounded-xl overflow-hidden transition-transform duration-300 hover:scale-[1.03]",
         index % 5 === 0 ? "w-full h-[90%]" : index % 3 === 1 ? "w-[94%] h-[96%]" : "w-full h-full"
       )}
     >
       {item.videoSrc ? (
-        <video src={item.videoSrc} className="w-full h-full object-cover rounded-md md:rounded-lg pointer-events-none" autoPlay loop muted playsInline />
+        <video src={item.videoSrc} className="w-full h-full object-cover pointer-events-none" autoPlay loop muted playsInline />
       ) : (
-        <img src={item.imageSrc} alt={`Portfolio asset ${index + 1}`} draggable={false} className="w-full h-full object-cover rounded-md md:rounded-lg pointer-events-none" />
+        <img src={item.imageSrc} alt={`Portfolio asset ${index + 1}`} draggable={false} className="w-full h-full object-cover pointer-events-none" />
       )}
     </div>
   );
 
-  const itemClassName = "flex items-center justify-center aspect-square w-[8.5em] sm:w-[10.5em] md:w-[12em] p-1 md:p-1.5";
+  const itemClassName = "flex items-center justify-center aspect-square w-[7em] sm:w-[8.5em] md:w-[9.8em] p-1 md:p-1.5";
 
   return (
     <div
