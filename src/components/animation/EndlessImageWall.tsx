@@ -101,6 +101,7 @@ const EndlessImageWall = ({
 }: EndlessImageWallProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const collectionRef = useRef<HTMLDivElement>(null);
+  const invertedCollectionRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<{ columns: number; count: number } | null>(null);
 
@@ -185,9 +186,11 @@ const EndlessImageWall = ({
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const collection = collectionRef.current;
+    const invertedCollection = invertedCollectionRef.current;
     if (!layout || !wrapper || !collection) return;
 
     const lists = Array.from(collection.children) as HTMLElement[];
+    const invertedLists = invertedCollection ? (Array.from(invertedCollection.children) as HTMLElement[]) : [];
     const firstItem = lists[0]?.firstElementChild as HTMLElement | null;
     if (lists.length < 4 || !firstItem) return;
 
@@ -205,14 +208,22 @@ const EndlessImageWall = ({
       gsap.set(lists[2], { yPercent: 100 });
       gsap.set(lists[3], { xPercent: 100, yPercent: 100 });
 
+      if (invertedLists.length >= 4) {
+        gsap.set(invertedLists[1], { xPercent: 100 });
+        gsap.set(invertedLists[2], { yPercent: 100 });
+        gsap.set(invertedLists[3], { xPercent: 100, yPercent: 100 });
+      }
+
       const wrapX = gsap.utils.wrap(-tileWidth, 0);
       const wrapY = gsap.utils.wrap(-tileHeight, 0);
       let currentX = wrapX((wrapper.clientWidth - tileWidth) * 0.5);
       let currentY = wrapY((wrapper.clientHeight - firstItem.offsetHeight) * 0.5);
 
-      const xTo = gsap.quickTo(collection, "x", { duration: 1.2, ease: "expo.out", modifiers: { x: gsap.utils.unitize(wrapX) } });
-      const yTo = gsap.quickTo(collection, "y", { duration: 1.2, ease: "expo.out", modifiers: { y: gsap.utils.unitize(wrapY) } });
-      gsap.set(collection, { x: currentX, y: currentY });
+      const moveTargets = invertedCollection ? [collection, invertedCollection] : [collection];
+
+      const xTo = gsap.quickTo(moveTargets, "x", { duration: 1.2, ease: "expo.out", modifiers: { x: gsap.utils.unitize(wrapX) } });
+      const yTo = gsap.quickTo(moveTargets, "y", { duration: 1.2, ease: "expo.out", modifiers: { y: gsap.utils.unitize(wrapY) } });
+      gsap.set(moveTargets, { x: currentX, y: currentY });
 
       const handleMovement = (self: Observer, axis: "x" | "y") => {
         const isWheel = self.event.type === "wheel";
@@ -262,7 +273,7 @@ const EndlessImageWall = ({
           { autoAlpha: 0, scale: 0.6 },
           { autoAlpha: 1, scale: 1, duration: 1.2, ease: "expo.out", stagger: (index) => (distances[index] / maxDistance) * 0.8 }
         )
-        .fromTo(collection, { scale: 1.15 }, { scale: 1, duration: 2, ease: "expo.out" }, 0);
+        .fromTo(moveTargets, { scale: 1.15 }, { scale: 1, duration: 2, ease: "expo.out" }, 0);
 
       if (!drift) return;
       let visible = false;
@@ -320,12 +331,76 @@ const EndlessImageWall = ({
 
   const itemClassName = "flex items-center justify-center aspect-[3/4] w-[8em] sm:w-[9.5em] md:w-[10.5em] lg:w-[11.5em] p-1.5 md:p-2";
 
+  const renderPhotoGrid = (ref: React.RefObject<HTMLDivElement | null>, ariaHidden?: boolean) => (
+    <div ref={ref} aria-hidden={ariaHidden} className="absolute inset-0 will-change-transform">
+      {layout &&
+        Array.from({ length: 4 }, (_, listIndex) => {
+          let visibleCount = 0;
+          for (let l = 0; l < listIndex; l++) {
+            for (let i = 0; i < layout.count; i++) {
+              const col = i % layout.columns;
+              const row = Math.floor(i / layout.columns) % 3;
+              const pattern = ROW_VISIBILITY_PATTERN[row] || ROW_VISIBILITY_PATTERN[0];
+              if (pattern[col % pattern.length] === 1) visibleCount++;
+            }
+          }
+
+          return (
+            <div
+              key={listIndex}
+              aria-hidden={listIndex > 0 || undefined}
+              className="absolute top-0 left-0 grid"
+              style={{ gridTemplateColumns: `repeat(${layout.columns}, auto)` }}
+            >
+              {Array.from({ length: layout.count }, (_, index) => {
+                const col = index % layout.columns;
+                const row = Math.floor(index / layout.columns) % 3;
+                const colPatternIndex = col % 8;
+                const pattern = ROW_VISIBILITY_PATTERN[row] || ROW_VISIBILITY_PATTERN[0];
+                const isVisible = pattern[colPatternIndex] === 1;
+
+                if (!isVisible) {
+                  return (
+                    <div
+                      key={index}
+                      aria-hidden="true"
+                      className={cn(itemClassName, "pointer-events-none opacity-0")}
+                    />
+                  );
+                }
+
+                const currentItemIndex = visibleCount % items.length;
+                visibleCount++;
+                const key = `${row}-${colPatternIndex}`;
+                const xOffset = ROW_X_OFFSETS[row] || "";
+                const microOffset = TILE_MICRO_OFFSETS[key] || "";
+
+                return (
+                  <div
+                    key={index}
+                    className={cn(
+                      itemClassName,
+                      "transition-transform duration-300",
+                      xOffset,
+                      microOffset
+                    )}
+                  >
+                    {renderItem(items[currentItemIndex], currentItemIndex)}
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
+    </div>
+  );
+
   return (
     <div
       ref={wrapperRef}
       data-status="loading"
       className={cn(
-        "relative w-full h-full min-h-[500px] overflow-clip cursor-grab text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing isolate",
+        "relative w-full h-full min-h-[500px] overflow-clip cursor-grab text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
         captureScroll ? "touch-none" : "touch-pan-y",
         className
       )}
@@ -354,13 +429,17 @@ const EndlessImageWall = ({
         </div>
       )}
 
+      {/* Main interactive photo grid backdrop */}
+      {renderPhotoGrid(collectionRef)}
+
+      {/* Base headline text layer (Pure white text with text shadow) */}
       {(line1Text || line2Text || centerSubtext) && (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
           <div
             className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
             style={{ perspective: 1200 }}
           >
-            <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none mix-blend-difference">
+            <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none">
               {line1Text && (
                 <motion.span
                   style={{
@@ -400,9 +479,8 @@ const EndlessImageWall = ({
                   y: subtextY,
                   filter: subtextBlur,
                   scale: subtextScale,
-                  mixBlendMode: "difference",
                 }}
-                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform mix-blend-difference"
+                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 <span>{centerSubtext}</span>
@@ -413,69 +491,72 @@ const EndlessImageWall = ({
         </div>
       )}
 
-      <div ref={collectionRef} className="absolute inset-0 will-change-transform">
-        {layout &&
-          Array.from({ length: 4 }, (_, listIndex) => {
-            let visibleCount = 0;
-            for (let l = 0; l < listIndex; l++) {
-              for (let i = 0; i < layout.count; i++) {
-                const col = i % layout.columns;
-                const row = Math.floor(i / layout.columns) % 3;
-                const pattern = ROW_VISIBILITY_PATTERN[row] || ROW_VISIBILITY_PATTERN[0];
-                if (pattern[col % pattern.length] === 1) visibleCount++;
-              }
-            }
+      {/* Dynamic image-based inverted typography compositing layer */}
+      {/* Isolated stacking context with photo grid backdrop and difference headline */}
+      {(line1Text || line2Text) && (
+        <div className="absolute inset-0 z-30 pointer-events-none isolate overflow-hidden">
+          {renderPhotoGrid(invertedCollectionRef, true)}
 
-            return (
-              <div
-                key={listIndex}
-                aria-hidden={listIndex > 0 || undefined}
-                className="absolute top-0 left-0 grid"
-                style={{ gridTemplateColumns: `repeat(${layout.columns}, auto)` }}
-              >
-                {Array.from({ length: layout.count }, (_, index) => {
-                  const col = index % layout.columns;
-                  const row = Math.floor(index / layout.columns) % 3;
-                  const colPatternIndex = col % 8;
-                  const pattern = ROW_VISIBILITY_PATTERN[row] || ROW_VISIBILITY_PATTERN[0];
-                  const isVisible = pattern[colPatternIndex] === 1;
+          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
+            <div
+              className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
+              style={{ perspective: 1200 }}
+            >
+              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase max-w-5xl text-center select-none mix-blend-difference">
+                {line1Text && (
+                  <motion.span
+                    style={{
+                      opacity: line1Opacity,
+                      y: line1Y,
+                      filter: line1Blur,
+                      scale: line1Scale,
+                      rotateX: line1RotateX,
+                      transformStyle: "preserve-3d",
+                    }}
+                    className="block will-change-transform"
+                  >
+                    {line1Text}
+                  </motion.span>
+                )}
+                {line2Text && (
+                  <motion.span
+                    style={{
+                      opacity: line2Opacity,
+                      y: line2Y,
+                      filter: line2Blur,
+                      scale: line2Scale,
+                      rotateX: line2RotateX,
+                      transformStyle: "preserve-3d",
+                    }}
+                    className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform"
+                  >
+                    {line2Text}
+                  </motion.span>
+                )}
+              </h2>
 
-                  if (!isVisible) {
-                    return (
-                      <div
-                        key={index}
-                        aria-hidden="true"
-                        className={cn(itemClassName, "pointer-events-none opacity-0")}
-                      />
-                    );
-                  }
+              {centerSubtext && (
+                <motion.div
+                  style={{
+                    opacity: subtextOpacity,
+                    y: subtextY,
+                    filter: subtextBlur,
+                    scale: subtextScale,
+                  }}
+                  className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform mix-blend-difference"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                  <span>{centerSubtext}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
-                  const currentItemIndex = visibleCount % items.length;
-                  visibleCount++;
-                  const key = `${row}-${colPatternIndex}`;
-                  const xOffset = ROW_X_OFFSETS[row] || "";
-                  const microOffset = TILE_MICRO_OFFSETS[key] || "";
-
-                  return (
-                    <div
-                      key={index}
-                      className={cn(
-                        itemClassName,
-                        "transition-transform duration-300",
-                        xOffset,
-                        microOffset
-                      )}
-                    >
-                      {renderItem(items[currentItemIndex], currentItemIndex)}
-                    </div>
-                  );
-                })}
-              </div>
-            );
-          })}
-      </div>
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-8 md:h-12 pointer-events-none bg-gradient-to-b from-background/30 to-transparent z-10" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-8 md:h-12 pointer-events-none bg-gradient-to-t from-background/30 to-transparent z-10" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-8 md:h-12 pointer-events-none bg-gradient-to-b from-background/30 to-transparent z-40" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-8 md:h-12 pointer-events-none bg-gradient-to-t from-background/30 to-transparent z-40" />
     </div>
   );
 };
