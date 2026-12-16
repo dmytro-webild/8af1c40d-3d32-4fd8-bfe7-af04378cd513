@@ -43,32 +43,33 @@ export default function HomePage() {
           secondaryButton={{ text: "View all my projects", href: "#" }}
         />
 
-        <div id="gallery" data-section="gallery" className="py-20">
-          <div className="w-content-width mx-auto flex flex-col gap-6">
-            <div className="flex flex-col items-center text-center gap-2">
-              <div className="px-3 py-1 text-sm card rounded w-fit">
-                <p>Interactive Archive</p>
+        <div id="gallery" data-section="gallery" className="relative w-full h-screen min-h-[650px] overflow-hidden my-0">
+          <EndlessImageWall
+            items={[
+              { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=2" },
+              { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=2" },
+              { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=2" },
+              { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/photography.webp?_wi=1" },
+              { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=1" },
+              { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=1" },
+              { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=1" },
+              { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=1" },
+            ]}
+            drift={10}
+            className="w-full h-full"
+          />
+          <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center p-6 bg-gradient-to-b from-background/70 via-background/20 to-background/70">
+            <div className="flex flex-col items-center text-center gap-3 max-w-2xl backdrop-blur-md bg-background/60 border border-border/40 p-8 md:p-10 rounded-3xl shadow-2xl">
+              <div className="px-3 py-1 text-sm card rounded-full w-fit border border-border/40">
+                <p className="font-medium text-xs tracking-wider uppercase text-foreground/80">Interactive Archive</p>
               </div>
               <h2 className="text-4xl md:text-6xl 2xl:text-7xl font-semibold leading-tight bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent">
                 Infinite Visual Showcase
               </h2>
-              <p className="text-base md:text-lg text-foreground/60 max-w-xl">
+              <p className="text-base md:text-lg text-foreground/70 max-w-xl">
                 Drag anywhere to explore our gallery of brand imagery, design systems, and visual productions.
               </p>
             </div>
-            <EndlessImageWall
-              items={[
-                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=2" },
-                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=2" },
-                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=2" },
-                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/photography.webp?_wi=1" },
-                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=1" },
-                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=1" },
-                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=1" },
-                { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=1" },
-              ]}
-              drift={10}
-            />
           </div>
         </div>
 
