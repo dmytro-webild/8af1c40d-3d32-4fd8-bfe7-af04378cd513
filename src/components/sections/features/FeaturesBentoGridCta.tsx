@@ -35,10 +35,10 @@ const FeaturesBentoGridCta = ({
   const colSpans = ["md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"];
 
   return (
-    <section aria-label="Features section" className="py-20 bg-white">
+    <section aria-label="Features section" className="py-20 bg-transparent">
       <div className="flex flex-col gap-8 md:gap-10">
         <div className="flex flex-col items-center gap-2 w-content-width mx-auto">
-          <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+          <div className="px-3 py-1 mb-1 text-sm card rounded w-fit uppercase">
             <p>{tag}</p>
           </div>
 
@@ -47,7 +47,7 @@ const FeaturesBentoGridCta = ({
             variant={textAnimation}
             gradientText={true}
             tag="h2"
-            className="md:max-w-8/10 text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
+            className="md:max-w-8/10 text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance uppercase"
           />
 
           <TextAnimation
@@ -101,7 +101,7 @@ const FeaturesBentoGridCta = ({
                   <ImageOrVideo imageSrc={feature.imageSrc} videoSrc={feature.videoSrc} />
                 </div>
                 <div className="flex flex-col gap-1 p-3 xl:p-3.5 2xl:p-4">
-                  <h3 className="text-2xl font-semibold leading-snug text-balance">{feature.title}</h3>
+                  <h3 className="text-2xl font-semibold leading-snug text-balance uppercase">{feature.title}</h3>
                   <p className="text-base leading-snug text-balance">{feature.description}</p>
                 </div>
               </div>

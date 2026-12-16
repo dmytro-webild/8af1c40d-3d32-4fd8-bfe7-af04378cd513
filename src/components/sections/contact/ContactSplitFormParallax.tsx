@@ -120,7 +120,7 @@ const ContactSplitFormParallax = ({
           <div className="p-6 md:p-10 card rounded">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               <div className="flex flex-col items-center gap-2 text-center">
-                <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                <div className="px-3 py-1 mb-1 text-sm card rounded w-fit uppercase">
                   <p>{tag}</p>
                 </div>
 
@@ -129,7 +129,7 @@ const ContactSplitFormParallax = ({
                   variant={textAnimation}
                   gradientText={true}
                   tag="h2"
-                  className="text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-balance"
+                  className="text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-balance uppercase"
                 />
 
                 <TextAnimation
