@@ -1,6 +1,5 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
-import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import PixelLoader from "@/components/showcase/PixelLoader";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
@@ -71,27 +70,6 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-        </div>
-
-        <div id="services" data-section="services">
-          <FeaturesBentoGridCta
-            textAnimation="fade"
-            tag="Services"
-            title="What I Bring to the Table"
-            description="End-to-end creative services designed to make your brand impossible to ignore — from the first frame to the final pixel."
-            features={[
-              { title: "Photography", description: "Art-directed shoots that capture your brand's personality. Every image is color-graded and built to stop the scroll.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/photography.webp?_wi=2" },
-              { title: "Product Design", description: "User-centered interfaces for apps and SaaS products. From wireframe to pixel-perfect UI — intuitive experiences that keep users coming back.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=2" },
-              { title: "Website", description: "Conversion-focused websites that look sharp and perform. Clean layouts, strategic CTAs, and responsive design that turns traffic into revenue.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=2" },
-              { title: "Videos", description: "Brand films and product videos engineered for engagement. Story-driven visuals that convert viewers into customers.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=2" },
-            ]}
-            ctaButton={{
-              text: "Book a call with me",
-              href: "#contact",
-              avatarSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp",
-              avatarLabel: "You",
-            }}
-          />
         </div>
 
         <div id="contact" data-section="contact">
