@@ -3,12 +3,23 @@ import SectionTransition from "@/components/showcase/SectionTransition";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import DotRepelText from "@/components/showcase/DotRepelText";
-import PixelLoader from "@/components/showcase/PixelLoader";
+import PhotoCountLoader from "@/components/showcase/PhotoCountLoader";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import FooterMinimal from "@/components/sections/footer/FooterMinimal";
 
 export default function HomePage() {
+  const loaderImages = [
+    "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252029-umgl8prm.jpg",
+    "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252032-jf71izjc.jpg",
+    "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252033-i0d6p8bp.jpg",
+    "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437252034-23yhu15b.jpg",
+    "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437034527-ougysf6m.jpg",
+    "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=2",
+    "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=2",
+    "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=2",
+  ];
+
   const photoWallItems = [
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=2" },
@@ -36,7 +47,7 @@ export default function HomePage() {
 
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
-      <PixelLoader />
+      <PhotoCountLoader images={loaderImages} />
 
       <div id="dot-repel" data-section="dot-repel">
         <DotRepelText lines={["TEAM A", "PRODUCTIONS"]} />
