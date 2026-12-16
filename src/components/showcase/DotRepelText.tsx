@@ -221,7 +221,7 @@ const DotRepelText = ({
     <section
       ref={sectionRef}
       aria-label={ariaLabel ?? lines.join(" ")}
-      className={`relative h-screen min-h-[600px] w-full touch-pan-y overflow-hidden bg-background text-foreground ${className}`}
+      className={`relative h-screen min-h-[600px] w-full touch-pan-y overflow-hidden bg-transparent text-foreground ${className}`}
     >
       <h2 className="sr-only">{lines.join(" ")}</h2>
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
