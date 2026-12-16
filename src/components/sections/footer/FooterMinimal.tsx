@@ -21,9 +21,10 @@ const SocialLinkItem = ({ icon, href, onClick }: SocialLink) => {
       rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
       onClick={handleClick}
       aria-label={typeof icon === "string" ? icon : "Social link"}
-      className="flex items-center justify-center size-10 rounded-full primary-button text-primary-cta-text cursor-pointer"
+      className="group relative flex items-center justify-center size-10 rounded-full primary-button text-primary-cta-text cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 active:scale-95 shadow-sm hover:shadow-md overflow-hidden"
     >
-      <Icon className="size-4" strokeWidth={1.5} />
+      <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+      <Icon className="size-4 relative z-10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" strokeWidth={1.65} />
     </a>
   );
 };
@@ -39,10 +40,8 @@ const FooterMinimal = ({
 }) => {
   return (
     <footer data-section="footer" aria-label="Site footer" className="relative w-full py-20">
-      <div className="flex flex-col w-content-width mx-auto px-10 pb-5 rounded-lg card">
+      <div className="flex flex-col w-content-width mx-auto px-10 pb-5 rounded-lg">
         <AutoFillText className="font-semibold uppercase" paddingY="py-5">{brand}</AutoFillText>
-
-        <div className="h-px w-full mb-5 bg-foreground/50" />
 
         <div className="flex flex-col gap-3 items-center justify-between md:flex-row">
           <div className="text-base">{copyright}</div>
