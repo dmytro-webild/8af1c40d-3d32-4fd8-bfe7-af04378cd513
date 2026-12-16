@@ -98,6 +98,11 @@
   --font-sans: "Inter Tight", sans-serif;
   --font-tight: "Inter Tight", sans-serif;
   --font-mono: monospace;
+  --font-syne: "Syne", sans-serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-bodoni: "Bodoni Moda", serif;
+  --font-garamond: "Cormorant Garamond", serif;
+  --font-space: "Space Grotesk", sans-serif;
 
   /* Border Radius */
   --radius: var(--radius);
@@ -182,3 +187,10 @@ h6 {
   border: 1px solid color-mix(in srgb, var(--color-foreground) 8%, transparent);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--color-foreground) 4%, transparent);
 }
+
+.font-syne { font-family: "Syne", sans-serif; }
+.font-cinzel { font-family: "Cinzel", serif; }
+.font-bodoni { font-family: "Bodoni Moda", serif; }
+.font-garamond { font-family: "Cormorant Garamond", serif; }
+.font-space { font-family: "Space Grotesk", sans-serif; }
+
