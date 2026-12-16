@@ -19,13 +19,13 @@ export default function HomePage() {
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=2" },
     { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp" },
-    { imageSrc: "photo://architectural photography interior minimal composition" },
-    { imageSrc: "photo://sports technology athlete raw motion captured" },
-    { imageSrc: "photo://beverage product shoot luxury bottle studio lighting" },
-    { imageSrc: "photo://fashion model portrait editorial studio backdrop" },
-    { imageSrc: "photo://urban architecture night city skyline geometric shadows" },
-    { imageSrc: "photo://modern minimalist workspace design desktop setup" },
-    { imageSrc: "photo://abstract geometric 3d visual art composition" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/elegant-minimal-interior-design_23-2151913231.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/full-length-portrait-muscular-half-naked-sportsman_171337-9448.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/liquor-bottle_176474-6078.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/welldressed-young-woman-turban-looking-away-studio-shot-graceful-female-model-isolated-pink-background_197531-25919.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/fantastic-view-night-city_23-2148184241.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/side-view-computer-screen-office-workspace_23-2148821932.jpg" },
+    { imageSrc: "https://img.b2bpic.net/free-photo/technology-phone-wallpaper-abstract-digital-design-black-blue-tone_53876-160337.jpg" },
   ];
 
   return (
