@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "motion/react";
 
 type Brand = {
@@ -323,9 +323,10 @@ interface MarqueeRowProps {
   items: Brand[];
   direction?: "left" | "right";
   speed?: number;
+  isViewable?: boolean;
 }
 
-function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) {
+function MarqueeRow({ items, direction = "left", speed = 40, isViewable = true }: MarqueeRowProps) {
   const [hoveredBrandId, setHoveredBrandId] = useState<string | null>(null);
 
   const duplicatedItems = [...items, ...items];
@@ -334,9 +335,9 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) 
     <div className="overflow-hidden w-full py-0 flex select-none">
       <motion.div
         className="flex items-center gap-6 sm:gap-9 md:gap-12 lg:gap-16 xl:gap-20 shrink-0 will-change-transform"
-        animate={{
+        animate={isViewable ? {
           x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
-        }}
+        } : undefined}
         transition={{
           x: {
             repeat: Infinity,
@@ -372,8 +373,26 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) 
 }
 
 export default function SelectedCollaborations() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isViewable, setIsViewable] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsViewable(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground overflow-hidden w-full">
+    <section ref={sectionRef} aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground overflow-hidden w-full">
       <div className="w-full flex flex-col items-center">
         {/* Header */}
         <motion.div
@@ -409,16 +428,16 @@ export default function SelectedCollaborations() {
           <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-36 md:w-56 bg-gradient-to-l from-background via-background/80 to-transparent z-10" />
 
           {/* Row 1: Leftward marquee */}
-          <MarqueeRow items={row1Brands} direction="left" speed={36} />
+          <MarqueeRow items={row1Brands} direction="left" speed={36} isViewable={isViewable} />
 
           {/* Row 2: Rightward marquee */}
-          <MarqueeRow items={row2Brands} direction="right" speed={44} />
+          <MarqueeRow items={row2Brands} direction="right" speed={44} isViewable={isViewable} />
 
           {/* Row 3: Leftward marquee */}
-          <MarqueeRow items={row3Brands} direction="left" speed={38} />
+          <MarqueeRow items={row3Brands} direction="left" speed={38} isViewable={isViewable} />
 
           {/* Row 4: Rightward marquee */}
-          <MarqueeRow items={row4Brands} direction="right" speed={48} />
+          <MarqueeRow items={row4Brands} direction="right" speed={48} isViewable={isViewable} />
         </motion.div>
       </div>
     </section>

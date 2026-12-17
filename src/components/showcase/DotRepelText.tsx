@@ -42,6 +42,7 @@ const DotRepelText = ({
     let acc = 0;
     let visible = true;
     let alive = true;
+    let pointerActive = false;
 
     let rev = reduced ? 1 : 0;
     let revStart = 0;
@@ -55,7 +56,8 @@ const DotRepelText = ({
       ctx.fillStyle = getComputedStyle(section).color || "#ffffff";
       ctx.globalAlpha = 0.5 * e;
       ctx.beginPath();
-      for (const d of dots) {
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
         const px = d.x + d.sx * k;
         const py = d.y + d.sy * k;
         ctx.moveTo(px + radius, py);
@@ -68,7 +70,8 @@ const DotRepelText = ({
       }
       const glow = reach * 1.12;
       ctx.fillStyle = "#000000";
-      for (const d of dots) {
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
         const dist = Math.hypot(d.x - mx, d.y - my);
         if (dist >= glow) continue;
         const l = 1 - dist / glow;
@@ -82,7 +85,8 @@ const DotRepelText = ({
 
     const physics = () => {
       let moving = 0;
-      for (const d of dots) {
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
         const dx = d.x - mx;
         const dy = d.y - my;
         const dist = Math.hypot(dx, dy);
@@ -114,8 +118,11 @@ const DotRepelText = ({
         acc -= 16.7;
       }
       draw();
-      if (visible && (rev < 1 || mx > -9999 || moving > 0.02)) raf = requestAnimationFrame(tick);
-      else last = 0;
+      if (visible && (rev < 1 || pointerActive || moving > 0.02)) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        last = 0;
+      }
     };
 
     const wake = () => {
@@ -125,6 +132,7 @@ const DotRepelText = ({
     const build = () => {
       w = section.clientWidth;
       h = section.clientHeight;
+      if (!w || !h) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -165,11 +173,13 @@ const DotRepelText = ({
       const r = canvas.getBoundingClientRect();
       mx = e.clientX - r.left;
       my = e.clientY - r.top;
+      pointerActive = true;
       wake();
     };
     const clear = () => {
       mx = -9999;
       my = -9999;
+      pointerActive = false;
       wake();
     };
     const release = (e: PointerEvent) => {

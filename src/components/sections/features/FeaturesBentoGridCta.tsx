@@ -1,10 +1,45 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Volume2, VolumeX, ArrowUpRight, Sparkles, Film, Camera, Crown, Layers } from "lucide-react";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { cls } from "@/lib/utils";
+
+const FeatureVideo = ({ src, isMuted }: { src: string; isMuted: boolean }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.play().catch(() => undefined);
+        } else {
+          el.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      loop
+      muted={isMuted}
+      playsInline
+      preload="metadata"
+      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/media:scale-[1.03]"
+    />
+  );
+};
 
 export type FeatureItem = {
   title: string;
@@ -205,14 +240,7 @@ const FeaturesBentoGridCta = ({
                     >
                       {feature.videoSrc ? (
                         <div className="relative w-full h-full">
-                          <video
-                            src={feature.videoSrc}
-                            autoPlay
-                            loop
-                            muted={isMuted}
-                            playsInline
-                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/media:scale-[1.03]"
-                          />
+                          <FeatureVideo src={feature.videoSrc} isMuted={isMuted} />
                           {/* Audio Control Pill */}
                           <button
                             onClick={() => toggleMute(realIndex)}

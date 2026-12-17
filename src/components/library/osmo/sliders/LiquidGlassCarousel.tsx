@@ -73,7 +73,7 @@ const fragmentShader = `
   uniform float uRotation;
   uniform int   uSamples;
   uniform float uInner;
-  const int MAX_SAMPLES = 16;
+  const int MAX_SAMPLES = 12;
   vec4 scene(vec2 at) { return texture2D(uTex, vec2((at.x - 0.5) * uInner + 0.5, at.y)); }
   vec4 discLens(vec2 center, float aspectCorrect, out float outA) {
     vec2 p = (vUv - center);
@@ -215,6 +215,8 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
     const touchClickSlop = 12;
     const flickIdle = 90;
 
+    let queueTimer: ReturnType<typeof setTimeout>;
+
     const setup = () => {
       const total = items.length;
       let W = Math.max(1, mount.clientWidth);
@@ -320,8 +322,9 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       let snapped = false;
       let lastCenter = -1;
 
-      items.forEach((item, i) => {
-        loader.load(item.image, (tex) => {
+      const loadTexture = (i: number) => {
+        if (sources[i].tex || disposed) return;
+        loader.load(items[i].image, (tex) => {
           if (disposed) {
             tex.dispose();
             return;
@@ -329,7 +332,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
           const img = tex.image as HTMLImageElement;
           if (!img.naturalWidth || !img.naturalHeight) return;
           const naturalAspect = img.naturalWidth / img.naturalHeight;
-          const targetAspect = item.aspectRatio ?? (naturalAspect < 1.0 ? 2 / 3 : 3 / 1);
+          const targetAspect = items[i].aspectRatio ?? (naturalAspect < 1.0 ? 2 / 3 : 3 / 1);
           sources[i].aspect = targetAspect;
           measurePanel();
           tex.image = fitToPanel(img, targetAspect) as unknown as HTMLImageElement;
@@ -346,7 +349,14 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
             target = scroll;
           }
         });
-      });
+      };
+
+      const priorityIndices = [0, 1, 2, total - 1].filter((idx) => idx >= 0 && idx < total);
+      priorityIndices.forEach((i) => loadTexture(i));
+
+      queueTimer = setTimeout(() => {
+        items.forEach((_, i) => loadTexture(i));
+      }, 250);
 
       const panelGeometry = new THREE.PlaneGeometry(1, 1);
       const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
@@ -408,7 +418,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         uRimLineWidth: { value: 0.003 },
         uVignette: { value: 0 },
         uVignetteSize: { value: 0.3 },
-        uSamples: { value: 16 },
+        uSamples: { value: 12 },
       };
       const lensMat = new THREE.ShaderMaterial({ uniforms: lensUniforms, vertexShader, fragmentShader });
       const lensQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), lensMat);
@@ -683,6 +693,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
 
       return () => {
         disposed = true;
+        clearTimeout(queueTimer);
         cancelAnimationFrame(raf);
         resizeObserver.disconnect();
         viewObserver.disconnect();
@@ -741,7 +752,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         {items.map((item, i) => {
           const body = (
             <>
-              <img src={item.image} alt={item.alt ?? item.title} crossOrigin="anonymous" draggable={false} className="block h-[46svh] w-auto object-cover rounded-[var(--radius)]" />
+              <img src={item.image} alt={item.alt ?? item.title} crossOrigin="anonymous" loading="lazy" decoding="async" draggable={false} className="block h-[46svh] w-auto object-cover rounded-[var(--radius)]" />
               <div className="mt-3">
                 <p className="text-base leading-tight font-medium text-foreground">{item.title}</p>
                 {item.subtitle && <p className="text-sm leading-tight opacity-60 text-foreground">{item.subtitle}</p>}
