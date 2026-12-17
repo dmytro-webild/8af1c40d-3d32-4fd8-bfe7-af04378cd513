@@ -109,7 +109,7 @@ export default function HomePage() {
             {
               title: "01 — COMMERCIAL CAMPAIGNS",
               description: "Creative and production-led campaigns for brands, from concept development and visual direction to photography and final delivery.",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345177-sakmi4vn.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528719023-0pf1sfp3.mp4",
             },
             {
               title: "02 — FILM & MOVING IMAGE",
@@ -124,7 +124,7 @@ export default function HomePage() {
             {
               title: "04 — LUXURY & BRAND CONTENT",
               description: "High-end visual content and bespoke productions for luxury brands, translating brand identity into distinctive imagery and films.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345196-umqei3tf.jpg",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528788281-o6gabrlb.mp4",
             },
           ]}
         />
