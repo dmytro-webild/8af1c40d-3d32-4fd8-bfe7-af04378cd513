@@ -48,6 +48,11 @@ export default function HomePage() {
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520181116-yuyckwa7.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520181117-3eqsn9g2.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520181119-3jya0v3p.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316577-qrw05x9t.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316580-1lb8o9hp.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316581-y6o15mvz.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316583-3smu3ku3.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316585-u0vtt0te.jpg", title: "A MEANS MORE THAN ONE MEANING", subtitle: "PARIS / MILAN — WORKING WORLDWIDE" },
   ];
 
   return (
