@@ -1,6 +1,5 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SectionTransition from "@/components/showcase/SectionTransition";
-import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
@@ -59,14 +58,6 @@ export default function HomePage() {
 
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
-      <HeroWorkScrollStack
-        textAnimation="fade"
-        heroAnimationDelay={0}
-        title="TEAM A PRODUCTIONS"
-        slogan="A MEANS MORE THAN ONE MEANING."
-        location="FROM PARIS / MILAN"
-      />
-
       <SectionTransition id="carousel" data-section="carousel" pattern="pixels" rows={5} columns={14} className="bg-transparent">
         <LiquidGlassCarousel items={carouselItems} lensColor="#ffffff" className="bg-transparent" />
       </SectionTransition>
