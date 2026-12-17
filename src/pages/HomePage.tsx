@@ -108,27 +108,27 @@ export default function HomePage() {
           features={[
             {
               title: "BRAND CAMPAIGNS & VISUAL CONTENT",
-              description: "We bring brands to life through photography and film. From creative development to production, we work with talented people and teams to create visuals that connect with each brand's identity.",
+              description: "We create visual campaigns and content for brands, from the initial creative direction to the final images. Working with photographers and creative teams, we bring each brand's ideas to life through photography and visual storytelling.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528719023-0pf1sfp3.mp4",
             },
             {
               title: "TVC & COMMERCIAL PRODUCTION",
-              description: "From TV commercials and brand films to short films, we produce moving images for brands and creative projects. Working across digital and film formats, we bring together the right directors, crew and production team for every project.",
+              description: "From TV commercials to brand films, we produce moving images for brands across digital and film formats. We bring together directors, cinematographers and production crews to deliver each project from shoot to final edit.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=1",
             },
             {
-              title: "SHORT FILMS",
-              description: "We produce short films driven by strong stories and distinctive visual ideas. Working with directors and creative teams, we bring each project from script and development to filming and final edit, with a focus on cinematic storytelling and visual detail.",
+              title: "CINEMATOGRAPHY",
+              description: "We produce short films built around stories and strong visual ideas. Working closely with directors and creative teams, we take projects from script development to filming and post-production.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=2",
             },
             {
-              title: "fashion",
-              description: "Based in Paris and Milan, we produce fashion campaigns, cover stories, and editorials, working closely with local creative teams and talent in both cities.",
+              title: "FASHION & EDITORIAL",
+              description: "Based in Paris and Milan, we produce fashion editorials, cover stories and lookbooks. Working with local photographers, stylists, models and creative teams, we bring fashion projects to life in both cities.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345190-ixwls1i0.mp4",
             },
             {
-              title: "music video",
-              description: "Working with local directors, artists and creative talent, we produce music videos from concept to final edit. With our own production and post-production team, we collaborate closely with the French music scene to bring new visual projects to life.",
+              title: "ARTIST COLLABORATIONS & ARTIST PROJECTS",
+              description: "Working with local directors and artists, we produce music videos from concept to final edit. With our own production and post-production team, we collaborate with talent from the French music scene to create distinctive visual projects.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528788281-o6gabrlb.mp4",
             },
           ]}
