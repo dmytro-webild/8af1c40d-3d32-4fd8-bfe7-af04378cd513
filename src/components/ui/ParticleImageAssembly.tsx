@@ -3,17 +3,12 @@ import { useScroll, useMotionValueEvent } from "motion/react";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 
 type Particle = {
-  // Target position normalized [0, 1] relative to the rendered image bounds
   rx: number;
   ry: number;
-  // Offset relative to center when scattered
   scatterX: number;
   scatterY: number;
-  // Color string
   color: string;
-  // Stagger threshold [0, 0.25]
   stagger: number;
-  // Particle base radius
   baseSize: number;
 };
 
@@ -34,17 +29,16 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [particles, setParticles] = useState<Particle[]>([]);
   const [imgAspect, setImgAspect] = useState<number>(1);
-  const [assemblyRatio, setAssemblyRatio] = useState<number>(0);
+  const [isFullyAssembled, setIsFullyAssembled] = useState<boolean>(false);
+  const assemblyRatioRef = useRef<number>(0);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
   });
 
-  // Calculate assembly ratio based on scroll progress (0 to 1)
   const updateAssemblyFromScroll = useCallback((progress: number) => {
     let raw = 0;
-    // Designated position is when progress is around center (~0.42 to 0.58)
     if (progress <= 0.45) {
       raw = Math.max(0, (progress - 0.05) / 0.4);
     } else if (progress >= 0.55) {
@@ -52,16 +46,16 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
     } else {
       raw = 1;
     }
-    // Cubic ease-out
     const eased = 1 - Math.pow(1 - raw, 3);
-    setAssemblyRatio(eased);
+    assemblyRatioRef.current = eased;
+    const assembled = eased >= 0.95;
+    setIsFullyAssembled((prev) => (prev !== assembled ? assembled : prev));
   }, []);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     updateAssemblyFromScroll(latest);
   });
 
-  // Generate particle grid by sampling image pixels
   useEffect(() => {
     if (!imageSrc) return;
 
@@ -101,7 +95,6 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
               const rx = (c + 0.5) / cols;
               const ry = (r + 0.5) / rows;
 
-              // Scatter particles outward from center with random noise
               const dx = (rx - 0.5) * 600 + (Math.random() - 0.5) * 250;
               const dy = (ry - 0.5) * 600 + (Math.random() - 0.5) * 250;
 
@@ -117,7 +110,6 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
             }
           }
         } catch {
-          // Fallback if canvas is tainted by CORS
           parsedParticles = createFallbackGrid(cols, rows);
         }
       } else {
@@ -160,12 +152,10 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
     };
   }, [imageSrc]);
 
-  // Initial scroll position update
   useEffect(() => {
     updateAssemblyFromScroll(scrollYProgress.get());
   }, [scrollYProgress, updateAssemblyFromScroll]);
 
-  // Render particle animation to canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -175,8 +165,10 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
     if (!ctx) return;
 
     let animationFrameId: number;
+    let isVisible = false;
 
     const render = () => {
+      if (!isVisible) return;
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = rect.width;
@@ -192,7 +184,6 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
       ctx.clearRect(0, 0, width, height);
 
       if (particles.length > 0) {
-        // Compute object-cover layout bounds inside the container
         const targetAspect = imgAspect || width / height;
         const containerAspect = width / height;
         let renderW = width;
@@ -210,11 +201,10 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
           offsetX = (width - renderH * targetAspect) / 2;
         }
 
-        const assembly = assemblyRatio;
+        const assembly = assemblyRatioRef.current;
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          // Particle progress with stagger
           const pProg = Math.max(0, Math.min(1, (assembly - p.stagger) / (1 - p.stagger)));
           const easedP = 1 - Math.pow(1 - pProg, 3);
 
@@ -224,7 +214,6 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
           const currentX = targetX + p.scatterX * (1 - easedP);
           const currentY = targetY + p.scatterY * (1 - easedP);
 
-          // Interpolate particle radius slightly as it gathers
           const radius = p.baseSize * (1 + 0.5 * (1 - easedP));
 
           ctx.fillStyle = p.color;
@@ -238,30 +227,35 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
       animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    const io = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible && !animationFrameId) {
+        render();
+      } else if (!isVisible && animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
+    });
+
+    io.observe(container);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      io.disconnect();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [particles, imgAspect, assemblyRatio]);
-
-  // Image visibility cross-fade when fully assembled
-  const isFullyAssembled = assemblyRatio >= 0.95;
-  const imageOpacity = isFullyAssembled ? Math.min(1, (assemblyRatio - 0.95) / 0.05) : 0;
+  }, [particles, imgAspect]);
 
   return (
     <div ref={containerRef} className="relative size-full overflow-hidden">
-      {/* Canvas layer for particle assembly */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 size-full pointer-events-none z-0"
         aria-hidden="true"
       />
 
-      {/* Main image layer smoothly fading in when 100% assembled for HD clarity */}
       <div
         className="absolute inset-0 size-full transition-opacity duration-300 ease-out z-1"
-        style={{ opacity: imageOpacity }}
+        style={{ opacity: isFullyAssembled ? 1 : 0 }}
       >
         <ImageOrVideo
           imageSrc={imageSrc}
@@ -270,7 +264,6 @@ export const ParticleImageAssembly: React.FC<ParticleImageAssemblyProps> = ({
         />
       </div>
 
-      {/* Overlay children like CTA buttons */}
       {children && <div className="relative z-10 size-full pointer-events-auto">{children}</div>}
     </div>
   );

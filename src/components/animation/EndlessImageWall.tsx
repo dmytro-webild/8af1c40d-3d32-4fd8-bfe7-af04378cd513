@@ -67,25 +67,18 @@ const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
   { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797527377370-vl8e1egv.jpg?_wi=1" },
 ];
 
-// Pattern configuration for asymmetrical editorial grid composition
-// 3 row patterns repeating across grid columns
 const ROW_VISIBILITY_PATTERN: Record<number, number[]> = {
-  // Row 0 (Top): 5 visible, 3 hidden out of 8 (gaps at 2, 5, 7)
   0: [1, 1, 0, 1, 1, 0, 1, 0],
-  // Row 1 (Middle): 4 visible, 4 hidden out of 8 (gaps at 1, 3, 4, 6 - center open for headline)
   1: [1, 0, 1, 0, 0, 1, 0, 1],
-  // Row 2 (Bottom): 5 visible, 3 hidden out of 8 (gaps at 0, 3, 5)
   2: [0, 1, 1, 0, 1, 0, 1, 1],
 };
 
-// Row-level horizontal stagger offsets
 const ROW_X_OFFSETS: Record<number, string> = {
   0: "translate-x-3 sm:translate-x-5 md:translate-x-7",
   1: "-translate-x-4 sm:-translate-x-6 md:-translate-x-8",
   2: "translate-x-5 sm:translate-x-7 md:translate-x-9",
 };
 
-// Subtle per-tile vertical and horizontal micro-offsets for an organic, staggered editorial feel
 const TILE_MICRO_OFFSETS: Record<string, string> = {
   "0-0": "-translate-y-2 translate-x-1",
   "0-1": "translate-y-3 -translate-x-2",
@@ -120,12 +113,9 @@ const EndlessImageWall = ({
 }: EndlessImageWallProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const collectionRef = useRef<HTMLDivElement>(null);
-  const invertedCollectionRef = useRef<HTMLDivElement>(null);
-  const maskCollectionRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<{ columns: number; count: number } | null>(null);
 
-  // Scroll-triggered entrance animation linked to scroll progress
   const { scrollYProgress } = useScroll({
     target: wrapperRef,
     offset: ["start 90%", "center 45%"],
@@ -137,21 +127,18 @@ const EndlessImageWall = ({
     restDelta: 0.001,
   });
 
-  // Line 1 animations
   const line1Opacity = useTransform(smoothProgress, [0, 0.45], [0, 1]);
   const line1Y = useTransform(smoothProgress, [0, 0.45], [50, 0]);
   const line1BlurVal = useTransform(smoothProgress, [0, 0.45], [16, 0]);
   const line1Blur = useTransform(line1BlurVal, (v) => `blur(${v}px)`);
   const line1Scale = useTransform(smoothProgress, [0, 0.45], [0.91, 1]);
 
-  // Line 2 animations (staggered sequence)
   const line2Opacity = useTransform(smoothProgress, [0.15, 0.65], [0, 1]);
   const line2Y = useTransform(smoothProgress, [0.15, 0.65], [55, 0]);
   const line2BlurVal = useTransform(smoothProgress, [0.15, 0.65], [16, 0]);
   const line2Blur = useTransform(line2BlurVal, (v) => `blur(${v}px)`);
   const line2Scale = useTransform(smoothProgress, [0.15, 0.65], [0.91, 1]);
 
-  // Subtext animation (staggered after headline lines)
   const subtextOpacity = useTransform(smoothProgress, [0.38, 0.85], [0, 1]);
   const subtextY = useTransform(smoothProgress, [0.38, 0.85], [30, 0]);
   const subtextBlurVal = useTransform(smoothProgress, [0.38, 0.85], [10, 0]);
@@ -204,13 +191,9 @@ const EndlessImageWall = ({
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const collection = collectionRef.current;
-    const invertedCollection = invertedCollectionRef.current;
-    const maskCollection = maskCollectionRef.current;
     if (!layout || !wrapper || !collection) return;
 
     const lists = Array.from(collection.children) as HTMLElement[];
-    const invertedLists = invertedCollection ? (Array.from(invertedCollection.children) as HTMLElement[]) : [];
-    const maskLists = maskCollection ? (Array.from(maskCollection.children) as HTMLElement[]) : [];
     const firstItem = lists[0]?.firstElementChild as HTMLElement | null;
     if (lists.length < 4 || !firstItem) return;
 
@@ -228,39 +211,34 @@ const EndlessImageWall = ({
       gsap.set(lists[2], { yPercent: 100 });
       gsap.set(lists[3], { xPercent: 100, yPercent: 100 });
 
-      if (invertedLists.length >= 4) {
-        gsap.set(invertedLists[1], { xPercent: 100 });
-        gsap.set(invertedLists[2], { yPercent: 100 });
-        gsap.set(invertedLists[3], { xPercent: 100, yPercent: 100 });
-      }
-
-      if (maskLists.length >= 4) {
-        gsap.set(maskLists[1], { xPercent: 100 });
-        gsap.set(maskLists[2], { yPercent: 100 });
-        gsap.set(maskLists[3], { xPercent: 100, yPercent: 100 });
-      }
-
       const wrapX = gsap.utils.wrap(-tileWidth, 0);
       const wrapY = gsap.utils.wrap(-tileHeight, 0);
       let currentX = wrapX((wrapper.clientWidth - tileWidth) * 0.5);
       let currentY = wrapY((wrapper.clientHeight - firstItem.offsetHeight) * 0.5);
 
-      const moveTargets = [collection, invertedCollection, maskCollection].filter(Boolean);
-
-      const xTo = gsap.quickTo(moveTargets, "x", { duration: 1.2, ease: "expo.out", modifiers: { x: gsap.utils.unitize(wrapX) } });
-      const yTo = gsap.quickTo(moveTargets, "y", { duration: 1.2, ease: "expo.out", modifiers: { y: gsap.utils.unitize(wrapY) } });
-      gsap.set(moveTargets, { x: currentX, y: currentY });
+      const xTo = gsap.quickTo(collection, "x", { duration: 0.6, ease: "power2.out", modifiers: { x: gsap.utils.unitize(wrapX) } });
+      const yTo = gsap.quickTo(collection, "y", { duration: 0.6, ease: "power2.out", modifiers: { y: gsap.utils.unitize(wrapY) } });
+      gsap.set(collection, { x: currentX, y: currentY });
 
       const handleMovement = (self: Observer, axis: "x" | "y") => {
         const isWheel = self.event.type === "wheel";
         const isTouch = self.event.type.startsWith("touch") || (self.event as PointerEvent).pointerType === "touch";
-        if (axis === "y" && (isWheel || isTouch) && !captureScroll) return;
+        
+        // Prevent scroll interference during vertical swiping if not capturing scroll
+        if (!captureScroll && (isTouch || isWheel)) {
+          const absX = Math.abs(self.deltaX);
+          const absY = Math.abs(self.deltaY);
+          if (absY > absX && axis === "x") return;
+          if (axis === "y" && !captureScroll) return;
+        }
+
         if (isWheel) {
           setStatus("scrolling");
           clearTimeout(scrollTimeout);
           scrollTimeout = setTimeout(() => setStatus("idle"), 200);
         }
-        const delta = gsap.utils.clamp(-80, 80, (axis === "x" ? self.deltaX : self.deltaY) * (isWheel ? WHEEL_SPEED : DRAG_SPEED));
+
+        const delta = gsap.utils.clamp(-60, 60, (axis === "x" ? self.deltaX : self.deltaY) * (isWheel ? WHEEL_SPEED : DRAG_SPEED));
         if (axis === "x") {
           currentX += isWheel ? -delta : delta;
           xTo(currentX);
@@ -281,6 +259,7 @@ const EndlessImageWall = ({
         onChangeX: (self) => handleMovement(self, "x"),
         onChangeY: (self) => handleMovement(self, "y"),
       });
+
       const tiles = wrapper.querySelectorAll<HTMLElement>("[data-tile]");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !tiles.length) return;
       const centerX = wrapper.clientWidth / 2;
@@ -299,7 +278,7 @@ const EndlessImageWall = ({
           { autoAlpha: 0, scale: 0.6 },
           { autoAlpha: 1, scale: 1, duration: 1.2, ease: "expo.out", stagger: (index) => (distances[index] / maxDistance) * 0.8 }
         )
-        .fromTo(moveTargets, { scale: 1.15 }, { scale: 1, duration: 2, ease: "expo.out" }, 0);
+        .fromTo(collection, { scale: 1.15 }, { scale: 1, duration: 2, ease: "expo.out" }, 0);
 
       if (!drift) return;
       let visible = false;
@@ -348,21 +327,17 @@ const EndlessImageWall = ({
       className="relative select-none w-full h-full rounded-lg md:rounded-xl overflow-hidden transition-transform duration-300 hover:scale-[1.03]"
     >
       {item.videoSrc ? (
-        <video src={item.videoSrc} className="w-full h-full object-cover pointer-events-none" autoPlay loop muted playsInline />
+        <video src={item.videoSrc} className="w-full h-full object-cover pointer-events-none" autoPlay loop muted playsInline preload="metadata" />
       ) : (
-        <img src={item.imageSrc} alt={`Portfolio asset ${index + 1}`} draggable={false} className="w-full h-full object-cover pointer-events-none" />
+        <img src={item.imageSrc} alt={`Portfolio asset ${index + 1}`} loading="lazy" decoding="async" draggable={false} className="w-full h-full object-cover pointer-events-none" />
       )}
     </div>
   );
 
   const itemClassName = "flex items-center justify-center aspect-[3/4] w-[8em] sm:w-[9.5em] md:w-[10.5em] lg:w-[11.5em] p-1.5 md:p-2";
 
-  const renderPhotoGrid = (
-    ref: React.RefObject<HTMLDivElement | null>,
-    ariaHidden?: boolean,
-    isMask?: boolean
-  ) => (
-    <div ref={ref} aria-hidden={ariaHidden} className="absolute inset-0 will-change-transform">
+  const renderPhotoGrid = (ref: React.RefObject<HTMLDivElement | null>) => (
+    <div ref={ref} className="absolute inset-0 will-change-transform">
       {layout &&
         Array.from({ length: 4 }, (_, listIndex) => {
           let visibleCount = 0;
@@ -415,11 +390,7 @@ const EndlessImageWall = ({
                       microOffset
                     )}
                   >
-                    {isMask ? (
-                      <div className="w-full h-full rounded-lg md:rounded-xl bg-white" />
-                    ) : (
-                      renderItem(items[currentItemIndex], currentItemIndex)
-                    )}
+                    {renderItem(items[currentItemIndex], currentItemIndex)}
                   </div>
                 );
               })}
@@ -440,18 +411,6 @@ const EndlessImageWall = ({
       )}
     >
       <div ref={measureRef} aria-hidden="true" className={cn(itemClassName, "absolute invisible pointer-events-none")} />
-      
-      {/* SVG Mask Definition synchronized with moving photo grid */}
-      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-        <defs>
-          <mask id="photo-wall-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
-            <rect width="100%" height="100%" fill="black" />
-            <foreignObject width="100%" height="100%">
-              {renderPhotoGrid(maskCollectionRef, true, true)}
-            </foreignObject>
-          </mask>
-        </defs>
-      </svg>
 
       {(tag || title || description) && (
         <div className="absolute inset-x-0 top-8 md:top-12 z-20 flex justify-center pointer-events-none px-4">
@@ -478,14 +437,14 @@ const EndlessImageWall = ({
       {/* Main interactive photo grid backdrop */}
       {renderPhotoGrid(collectionRef)}
 
-      {/* Base headline text layer (Pure white text with text shadow) */}
+      {/* Headline text layer with mix-blend-mode difference for image inversion */}
       {(line1Text || line2Text || centerSubtext) && (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
           <div
             className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
             style={{ perspective: 1200 }}
           >
-            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none mix-blend-difference">
               {line1Text && (
                 <motion.span
                   style={{
@@ -522,78 +481,13 @@ const EndlessImageWall = ({
                   filter: subtextBlur,
                   scale: subtextScale,
                 }}
-                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform"
+                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform mix-blend-difference"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 <span>{centerSubtext}</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
               </motion.div>
             )}
-          </div>
-        </div>
-      )}
-
-      {/* Dynamic image-based inverted typography compositing layer (Masked ONLY to moving photos) */}
-      {(line1Text || line2Text) && (
-        <div
-          className="absolute inset-0 z-30 pointer-events-none isolate overflow-hidden"
-          style={{
-            mask: "url(#photo-wall-mask)",
-            WebkitMask: "url(#photo-wall-mask)",
-          }}
-        >
-          {renderPhotoGrid(invertedCollectionRef, true)}
-
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
-            <div className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none">
-              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase max-w-5xl text-center select-none">
-                {line1Text && (
-                  <motion.span
-                    style={{
-                      opacity: line1Opacity,
-                      y: line1Y,
-                      filter: line1Blur,
-                      scale: line1Scale,
-                      mixBlendMode: "difference",
-                    }}
-                    className="block will-change-transform mix-blend-difference"
-                  >
-                    {line1Text}
-                  </motion.span>
-                )}
-                {line2Text && (
-                  <motion.span
-                    style={{
-                      opacity: line2Opacity,
-                      y: line2Y,
-                      filter: line2Blur,
-                      scale: line2Scale,
-                      mixBlendMode: "difference",
-                    }}
-                    className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform mix-blend-difference"
-                  >
-                    {line2Text}
-                  </motion.span>
-                )}
-              </h2>
-
-              {centerSubtext && (
-                <motion.div
-                  style={{
-                    opacity: subtextOpacity,
-                    y: subtextY,
-                    filter: subtextBlur,
-                    scale: subtextScale,
-                    mixBlendMode: "difference",
-                  }}
-                  className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform mix-blend-difference"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                  <span>{centerSubtext}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                </motion.div>
-              )}
-            </div>
           </div>
         </div>
       )}
