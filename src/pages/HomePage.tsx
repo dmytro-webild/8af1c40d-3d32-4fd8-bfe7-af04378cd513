@@ -109,12 +109,12 @@ export default function HomePage() {
             {
               title: "BRAND CAMPAIGNS & VISUAL CONTENT",
               description: "We create visual campaigns and content for brands, from the initial creative direction to the final images. Working with photographers and creative teams, we bring each brand's ideas to life through photography and visual storytelling.",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528719023-0pf1sfp3.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797534934918-7iv2nwgf.mp4",
             },
             {
               title: "TVC & COMMERCIAL PRODUCTION",
               description: "From TV commercials to brand films, we produce moving images for brands across digital and film formats. We bring together directors, cinematographers and production crews to deliver each project from shoot to final edit.",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=1",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797534924865-zfmcqxmg.mp4",
             },
             {
               title: "SHORT FILMS",
@@ -129,7 +129,7 @@ export default function HomePage() {
             {
               title: "ARTIST COLLABORATIONS & ARTIST PROJECTS",
               description: "Working with local directors and artists, we produce music videos from concept to final edit. With our own production and post-production team, we collaborate with talent from the French music scene to create distinctive visual projects.",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528788281-o6gabrlb.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797534833412-sma32lna.mp4",
             },
           ]}
         />
