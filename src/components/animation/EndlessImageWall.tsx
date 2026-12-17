@@ -30,22 +30,11 @@ export interface EndlessImageWallProps {
 }
 
 const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp?_wi=1" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp?_wi=1" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp?_wi=1" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/photography.webp" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp?_wi=1" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp?_wi=1" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp?_wi=1" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp?_wi=1" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp?_wi=1" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/minimal-amazing-interior-design_23-2150534553.jpg" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/autumn-running-outdoors-workout-bottom-view_23-2148762247.jpg" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/glass-whiskey-with-cigar-table-close-up-photo-alcohol-cigar_1157-39194.jpg" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/high-fashion-look-glamor-closeup-portrait-beautiful-sexy-stylish-brunette-caucasian-young-woman-model-with-bright-makeup_158538-2875.jpg" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/new-york-city-manhattan_649448-3871.jpg" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/simplistic-workspace-with-home-plants_23-2148223252.jpg" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/cracked-shape-stamp-dirt-texture_1194-9521.jpg" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797522893492-p320ka7i.jpg" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797522893494-uhxqhbtq.jpg" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797522893497-kud3tse4.jpg" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797522893499-7uf9bmro.jpg" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797522893500-20l98r79.jpg" },
 ];
 
 // Pattern configuration for asymmetrical editorial grid composition
