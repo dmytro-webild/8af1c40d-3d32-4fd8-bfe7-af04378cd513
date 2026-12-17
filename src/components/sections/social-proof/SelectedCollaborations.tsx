@@ -403,7 +403,7 @@ export default function SelectedCollaborations() {
           className="flex flex-col items-center gap-3 text-center mb-10 md:mb-16 max-w-2xl px-4 mx-auto"
         >
           <div className="px-3.5 py-1 text-xs font-mono font-semibold tracking-widest card rounded-full w-fit uppercase text-foreground/80">
-            <p>COLLABORATIONS</p>
+            <p>team a</p>
           </div>
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight uppercase text-balance">
