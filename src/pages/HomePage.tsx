@@ -71,7 +71,7 @@ export default function HomePage() {
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316577-qrw05x9t.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316580-1lb8o9hp.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316581-y6o15mvz.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316583-3smu3ku3.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316583-3smu3ku3.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "\"A\" means more than one meanning." },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316585-u0vtt0te.jpg", title: "people first. always.", subtitle: "people first. always." },
   ];
 
@@ -112,12 +112,12 @@ export default function HomePage() {
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528719023-0pf1sfp3.mp4",
             },
             {
-              title: "FILM & COMMERCIAL PRODUCTION",
+              title: "TVC & COMMERCIAL PRODUCTION",
               description: "From TV commercials and brand films to short films, we produce moving images for brands and creative projects. Working across digital and film formats, we bring together the right directors, crew and production team for every project.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=1",
             },
             {
-              title: "CINEMATOGRAPHY",
+              title: "SHORT FILMS",
               description: "We produce short films driven by strong stories and distinctive visual ideas. Working with directors and creative teams, we bring each project from script and development to filming and final edit, with a focus on cinematic storytelling and visual detail.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=2",
             },
