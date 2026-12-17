@@ -95,6 +95,10 @@ export default function HomePage() {
         />
       </SectionTransition>
 
+      <div id="collaborations" data-section="collaborations" className="bg-transparent">
+        <SelectedCollaborations />
+      </div>
+
       <div id="services" data-section="services" className="bg-transparent">
         <FeaturesBentoGridCta
           textAnimation="fade"
@@ -141,10 +145,6 @@ export default function HomePage() {
           buttonText="SEND INQUIRY"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797437034527-ougysf6m.jpg"
         />
-      </div>
-
-      <div id="collaborations" data-section="collaborations" className="bg-transparent">
-        <SelectedCollaborations />
       </div>
 
       <FooterMinimal
