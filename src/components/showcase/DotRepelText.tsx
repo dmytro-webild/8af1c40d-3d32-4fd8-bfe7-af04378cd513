@@ -9,7 +9,7 @@ type DotRepelTextProps = {
 
 type Dot = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; sx: number; sy: number };
 
-const DEFAULT_LINES = ["TEAM A PRODUCTIONS", "FROM PARIS / MILAN"];
+const DEFAULT_LINES = ["TEAM A PRODUCTIONS", "FROM", "PARIS / MILAN"];
 
 const DotRepelText = ({
   lines = DEFAULT_LINES,
