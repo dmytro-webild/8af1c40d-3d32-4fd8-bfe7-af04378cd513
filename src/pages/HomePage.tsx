@@ -127,7 +127,7 @@ export default function HomePage() {
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345190-ixwls1i0.mp4",
             },
             {
-              title: "ARTIST COLLABORATIONS & ARTIST PROJECTS",
+              title: "MUSIC VIDEOS & ARTIST PROJECTS",
               description: "Working with local directors and artists, we produce music videos from concept to final edit. With our own production and post-production team, we collaborate with talent from the French music scene to create distinctive visual projects.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797534833412-sma32lna.mp4",
             },
