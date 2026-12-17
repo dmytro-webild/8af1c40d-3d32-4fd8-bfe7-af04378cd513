@@ -17,7 +17,7 @@ const DotRepelText = ({
   className = "",
   ariaLabel,
 }: DotRepelTextProps) => {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const text = lines.join("\n");
 
@@ -161,19 +161,26 @@ const DotRepelText = ({
       draw();
     };
 
-    const toLocal = (e: PointerEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      mx = e.clientX - r.left;
-      my = e.clientY - r.top;
-      wake();
+      if (
+        e.clientX >= r.left &&
+        e.clientX <= r.right &&
+        e.clientY >= r.top &&
+        e.clientY <= r.bottom
+      ) {
+        mx = e.clientX - r.left;
+        my = e.clientY - r.top;
+        wake();
+      } else if (mx !== -9999) {
+        clear();
+      }
     };
+
     const clear = () => {
       mx = -9999;
       my = -9999;
       wake();
-    };
-    const release = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") clear();
     };
 
     let lastW = 0;
@@ -198,11 +205,8 @@ const DotRepelText = ({
       ro.observe(section);
       io.observe(section);
       if (reduced) return;
-      section.addEventListener("pointermove", toLocal);
-      section.addEventListener("pointerdown", toLocal);
-      section.addEventListener("pointerleave", clear);
-      section.addEventListener("pointercancel", clear);
-      section.addEventListener("pointerup", release);
+      window.addEventListener("pointermove", handlePointerMove);
+      window.addEventListener("pointerdown", handlePointerMove);
     });
 
     return () => {
@@ -210,23 +214,20 @@ const DotRepelText = ({
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      section.removeEventListener("pointermove", toLocal);
-      section.removeEventListener("pointerdown", toLocal);
-      section.removeEventListener("pointerleave", clear);
-      section.removeEventListener("pointercancel", clear);
-      section.removeEventListener("pointerup", release);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerdown", handlePointerMove);
     };
   }, [text, fontFamily]);
 
   return (
-    <section
+    <div
       ref={sectionRef}
       aria-label={ariaLabel ?? lines.join(" ")}
-      className={`relative h-screen min-h-[600px] w-full touch-pan-y overflow-hidden bg-transparent text-foreground ${className}`}
+      className={`relative h-full w-full touch-pan-y overflow-hidden bg-transparent text-white ${className}`}
     >
       <h2 className="sr-only">{lines.join(" ")}</h2>
-      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-    </section>
+      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full pointer-events-none" />
+    </div>
   );
 };
 

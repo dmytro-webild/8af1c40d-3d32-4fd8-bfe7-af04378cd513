@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { motion, useScroll, useTransform, useSpring } from "motion/react";
+import DotRepelText from "@/components/showcase/DotRepelText";
 
 gsap.registerPlugin(Observer, ScrollTrigger);
 
@@ -459,58 +460,31 @@ const EndlessImageWall = ({
       {/* Main interactive photo grid backdrop */}
       {renderPhotoGrid(collectionRef)}
 
-      {/* Base headline text layer (Pure white text with text shadow) */}
-      {(line1Text || line2Text || centerSubtext) && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
-          <div
-            className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
-            style={{ perspective: 1200 }}
-          >
-            <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none">
-              {line1Text && (
-                <motion.span
-                  style={{
-                    opacity: line1Opacity,
-                    y: line1Y,
-                    filter: line1Blur,
-                    scale: line1Scale,
-                  }}
-                  className="block will-change-transform"
-                >
-                  {line1Text}
-                </motion.span>
-              )}
-              {line2Text && (
-                <motion.span
-                  style={{
-                    opacity: line2Opacity,
-                    y: line2Y,
-                    filter: line2Blur,
-                    scale: line2Scale,
-                  }}
-                  className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform"
-                >
-                  {line2Text}
-                </motion.span>
-              )}
-            </h2>
+      {/* Dotted particle typography overlay */}
+      {(line1Text || line2Text) && (
+        <DotRepelText
+          lines={[line1Text, line2Text].filter(Boolean) as string[]}
+          fontFamily="Anton"
+          className="absolute inset-0 z-20 pointer-events-none"
+        />
+      )}
 
-            {centerSubtext && (
-              <motion.div
-                style={{
-                  opacity: subtextOpacity,
-                  y: subtextY,
-                  filter: subtextBlur,
-                  scale: subtextScale,
-                }}
-                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                <span>{centerSubtext}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-              </motion.div>
-            )}
-          </div>
+      {/* Base headline subtext layer */}
+      {centerSubtext && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-end pb-12 pointer-events-none px-6 text-center select-none">
+          <motion.div
+            style={{
+              opacity: subtextOpacity,
+              y: subtextY,
+              filter: subtextBlur,
+              scale: subtextScale,
+            }}
+            className="flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            <span>{centerSubtext}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+          </motion.div>
         </div>
       )}
 
