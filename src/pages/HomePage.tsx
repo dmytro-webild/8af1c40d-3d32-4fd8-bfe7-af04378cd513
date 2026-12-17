@@ -1,8 +1,8 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SectionTransition from "@/components/showcase/SectionTransition";
+import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
-import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import SelectedCollaborations from "@/components/sections/social-proof/SelectedCollaborations";
