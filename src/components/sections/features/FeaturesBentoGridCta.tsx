@@ -64,10 +64,10 @@ export interface FeaturesBentoGridCtaProps {
 }
 
 const defaultTagsMap: Record<string, string[]> = {
-  "COMMERCIAL": ["Concept Development", "Visual Direction", "Photography", "Final Delivery"],
-  "FILM": ["Commercials", "Brand Films", "Fashion Films", "Moving Image"],
-  "FASHION": ["Fashion Photography", "Editorial Productions", "Lookbooks", "Visual Stories"],
-  "LUXURY": ["High-End Visual Content", "Bespoke Production", "Brand Identity", "Luxury Imagery"],
+  "COMMERCIAL": ["CREATIVE DEVELOPMENT", "VISUAL DIRECTION", "PHOTOGRAPHY", "FILM & MOTION"],
+  "FILM": ["TV COMMERCIALS", "BRAND FILMS", "SHORT FILMS", "SHOOTING ON FILM"],
+  "FASHION": ["FASHION CAMPAIGNS", "EDITORIAL PHOTOGRAPHY", "model casting", "PARIS & MILAN PRODUCTION"],
+  "LUXURY": ["MUSIC VIDEOS", "LOCAL DIRECTORS", "VISUAL DEVELOPMENT", "IN-HOUSE POST-PRODUCTION"],
 };
 
 const getFeatureTags = (feature: FeatureItem): string[] => {
