@@ -125,7 +125,7 @@ const FeaturesBentoGridCta = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="px-3 py-1 text-xs sm:text-sm card rounded w-fit uppercase tracking-widest font-medium text-foreground/80"
+            className="px-3.5 py-1 text-xs font-mono font-semibold tracking-widest card rounded-full w-fit uppercase text-foreground/80"
           >
             <p>{tag}</p>
           </motion.div>
@@ -136,7 +136,7 @@ const FeaturesBentoGridCta = ({
             variant={textAnimation}
             gradientText={true}
             tag="h2"
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold uppercase tracking-tight leading-[1.05] pb-[0.1em] -mb-[0.1em]"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[1.08] pb-[0.1em] -mb-[0.1em]"
           />
 
           {/* Intro Paragraph */}
@@ -145,7 +145,7 @@ const FeaturesBentoGridCta = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-lg sm:text-xl md:text-2xl font-normal text-foreground/80 leading-relaxed max-w-3xl text-balance"
+            className="text-base sm:text-lg md:text-xl font-normal text-foreground/75 leading-relaxed max-w-3xl text-balance"
           >
             {description}
           </motion.p>
@@ -304,7 +304,7 @@ const FeaturesBentoGridCta = ({
 
                       {/* Title & Description */}
                       <div className="flex flex-col gap-3">
-                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight uppercase leading-snug">
+                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight uppercase leading-snug">
                           {feature.title}
                         </h3>
                         <p className="text-base sm:text-lg font-normal text-foreground/75 leading-relaxed">

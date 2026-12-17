@@ -41,7 +41,7 @@ const FooterMinimal = ({
   return (
     <footer data-section="footer" aria-label="Site footer" className="relative w-full py-20">
       <div className="flex flex-col w-content-width mx-auto px-10 pb-5 rounded-lg">
-        <AutoFillText className="font-semibold uppercase" paddingY="py-5">{brand}</AutoFillText>
+        <AutoFillText className="font-bold uppercase tracking-tight" paddingY="py-5">{brand}</AutoFillText>
 
         <div className="flex flex-col gap-3 items-center justify-between md:flex-row">
           <div className="text-base">{copyright}</div>

@@ -111,8 +111,8 @@ const ContactSplitFormParallax = ({
         <ScrollReveal variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="p-6 md:p-10 card rounded">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-              <div className="flex flex-col items-center gap-2 text-center">
-                <div className="px-3 py-1 mb-1 text-sm card rounded w-fit uppercase">
+              <div className="flex flex-col items-center gap-3 text-center">
+                <div className="px-3.5 py-1 mb-1 text-xs font-mono font-semibold tracking-widest card rounded-full w-fit uppercase text-foreground/80">
                   <p>{tag}</p>
                 </div>
 
@@ -121,7 +121,7 @@ const ContactSplitFormParallax = ({
                   variant={textAnimation}
                   gradientText={true}
                   tag="h2"
-                  className="text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-balance uppercase"
+                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-balance uppercase"
                 />
 
                 <TextAnimation
@@ -129,7 +129,7 @@ const ContactSplitFormParallax = ({
                   variant={textAnimation}
                   gradientText={false}
                   tag="p"
-                  className="text-lg md:text-xl leading-snug text-balance"
+                  className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-foreground/75 text-balance"
                 />
               </div>
 
