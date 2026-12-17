@@ -72,7 +72,7 @@ export default function HomePage() {
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316580-1lb8o9hp.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316581-y6o15mvz.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316583-3smu3ku3.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316585-u0vtt0te.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "People first. Always." },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316585-u0vtt0te.jpg", title: "people first. always.", subtitle: '"A" means more than one meaning.' },
   ];
 
   return (
@@ -88,8 +88,8 @@ export default function HomePage() {
       <SectionTransition id="photo-wall" data-section="photo-wall" pattern="pixels" rows={5} columns={14} className="w-full h-screen min-h-[600px] relative overflow-hidden bg-transparent">
         <EndlessImageWall
           items={photoWallItems}
-          centerHeadlineLine1="WHAT WE DO"
-          centerHeadlineLine2="WE DO WORLDWIDE"
+          centerHeadlineLine1="WHAT WE DO ?"
+          centerHeadlineLine2="WE DO WORLDWIDE."
           centerSubtext="Hold and drag to explore."
           className="h-full"
         />
@@ -102,7 +102,7 @@ export default function HomePage() {
       <div id="services" data-section="services" className="bg-transparent">
         <FeaturesBentoGridCta
           textAnimation="fade"
-          tag="CAPABILITIES"
+          tag="team a"
           title="CREATIVE PRODUCTION"
           description="From the first creative conversation to the final frame, Team A Productions brings ideas to life through creative development, production and visual storytelling. Based in Paris and Milan, we collaborate with international brands, agencies, artists and creative teams to produce campaigns, films and imagery across different markets and cultures."
           features={[
@@ -140,7 +140,7 @@ export default function HomePage() {
           textAnimation="fade"
           tag="INQUIRIES"
           title="HAVE SOMETHING IN MIND?"
-          description="Tell us what you're working on. A project, an early idea, or simply a conversation — we'd be glad to hear about it."
+          description="Tell us what you're working on. A project, an early idea, or simply a conversation, we'd be glad to hear about it."
           inputs={[
             { name: "name", type: "text", placeholder: "Name", required: true },
             { name: "email", type: "email", placeholder: "Email", required: true },
@@ -170,7 +170,7 @@ export default function HomePage() {
               Behind every great project is a good collaboration. We look forward to what’s next.
             </p>
             <p className="text-[#999999] text-sm md:text-base m-0">
-              © 2027 Team A Productions. Operated by TAP INTERNATIONAL. All rights reserved.
+              © 2027 Team A Productions Paris & Milan. Operated by TAP INTERNATIONAL. All rights reserved.
             </p>
           </div>
         }
