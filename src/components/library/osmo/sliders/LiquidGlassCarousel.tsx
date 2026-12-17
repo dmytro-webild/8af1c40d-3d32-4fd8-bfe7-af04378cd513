@@ -121,6 +121,7 @@ const fragmentShader = `
     col.rgb /= max(caW, vec3(0.001));
     float totalW = (caW.r + caW.g + caW.b) / 3.0;
     col.a /= max(totalW, 0.001);
+    col.rgb *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
     float r2 = shapeND * shapeND * 0.25;
     float gs = max(uNovaSize * uGlow * 0.003, 0.004);
     float nova = exp(-r2 / gs) + exp(-r2 / (gs * 7.0)) * 0.18;
@@ -187,16 +188,16 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
     if (!wrapper || !mount || !items.length) return;
 
     const sideRoom = 0.25;
-    const panelHeight = 0.63;
+    const panelHeight = 0.46;
     const panelGap = 40;
-    const lensWidth = 1.35;
-    const lensHeight = 0.84;
+    const lensWidth = 1.2;
+    const lensHeight = 0.75;
     const lensRotation = 90;
-    const lensWidthNarrow = 1.3;
-    const lensHeightNarrow = 0.88;
+    const lensWidthNarrow = 1.2;
+    const lensHeightNarrow = 0.82;
     const lensRotationNarrow = 90;
     const textureDetail = 1.5;
-    const panelWidthMax = 0.88;
+    const panelWidthMax = 0.78;
     const narrowBreakpoint = 768;
     const repeats = 4;
     const ease = 0.09;
@@ -223,7 +224,6 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       let renderer: THREE.WebGLRenderer;
       try {
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, canvas: mount });
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
       } catch {
         return undefined;
       }
@@ -255,8 +255,6 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         scaled.height = height;
         const ctx = scaled.getContext("2d");
         if (ctx) {
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
           const naturalW = image.naturalWidth || image.height ? image.naturalWidth : image.width;
           const naturalH = image.naturalHeight || image.height ? image.naturalHeight : image.height;
           const imgAspect = (naturalW && naturalH) ? naturalW / naturalH : 1;
@@ -331,7 +329,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
           const img = tex.image as HTMLImageElement;
           if (!img.naturalWidth || !img.naturalHeight) return;
           const naturalAspect = img.naturalWidth / img.naturalHeight;
-          const targetAspect = item.aspectRatio ?? naturalAspect;
+          const targetAspect = item.aspectRatio ?? (naturalAspect < 1.0 ? 2 / 3 : 3 / 1);
           sources[i].aspect = targetAspect;
           measurePanel();
           tex.image = fitToPanel(img, targetAspect) as unknown as HTMLImageElement;
@@ -354,7 +352,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
       for (let r = 0; r < repeats; r++) {
         for (let i = 0; i < total; i++) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true });
+          const mat = new THREE.MeshBasicMaterial({ color: 0xdddddd, transparent: true });
           const mesh = new THREE.Mesh(panelGeometry, mat);
           mesh.visible = false;
           scene.add(mesh);
@@ -367,7 +365,6 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       const bufferH = () => Math.max(1, Math.round(H * dpr));
       const wideW = () => bufferW() + 2 * Math.ceil(bufferW() * sideRoom);
       const rt = new THREE.WebGLRenderTarget(wideW(), bufferH());
-      rt.texture.colorSpace = THREE.SRGBColorSpace;
       const widenCamera = () => {
         const reach = (W / 2) * (wideW() / bufferW());
         camera.left = -reach;
@@ -389,11 +386,11 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         uRotation: { value: ((narrow ? lensRotationNarrow : lensRotation) * Math.PI) / 180 },
         uAspect: { value: W / H },
         uZoom: { value: 0.75 },
-        uDispersion: { value: 14 },
-        uGlow: { value: 5.0 },
-        uWhiteGlow: { value: 0.0 },
+        uDispersion: { value: 18 },
+        uGlow: { value: 6.5 },
+        uWhiteGlow: { value: 0.18 },
         uNovaSize: { value: 16 },
-        uBlueRing: { value: 0.25 },
+        uBlueRing: { value: 1 },
         uRingRadius: { value: 0.49 },
         uRingWidth: { value: 0.01 },
         uShimmer: { value: 1 },
@@ -728,7 +725,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative flex min-h-[88svh] md:min-h-[92svh] items-center justify-center overflow-clip bg-transparent text-foreground py-16", className)}
+      className={cn("relative flex min-h-[85svh] items-center justify-center overflow-clip bg-transparent text-foreground py-16", className)}
     >
       <canvas
         ref={canvasRef}
@@ -744,7 +741,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         {items.map((item, i) => {
           const body = (
             <>
-              <img src={item.image} alt={item.alt ?? item.title} crossOrigin="anonymous" draggable={false} className="block h-[63svh] w-auto object-cover rounded-[var(--radius)]" />
+              <img src={item.image} alt={item.alt ?? item.title} crossOrigin="anonymous" draggable={false} className="block h-[46svh] w-auto object-cover rounded-[var(--radius)]" />
               <div className="mt-3">
                 <p className="text-base leading-tight font-medium text-foreground">{item.title}</p>
                 {item.subtitle && <p className="text-sm leading-tight opacity-60 text-foreground">{item.subtitle}</p>}
