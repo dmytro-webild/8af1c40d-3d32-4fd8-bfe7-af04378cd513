@@ -177,7 +177,7 @@ const EndlessImageWall = ({
       }
     } else {
       line1Text = "WHAT WE DO";
-      line2Text = "WE DO WORLDWIDE.";
+      line2Text = "WE DO WORLDWIDE";
     }
   }
 
@@ -485,7 +485,7 @@ const EndlessImageWall = ({
             className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
             style={{ perspective: 1200 }}
           >
-            <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none">
               {line1Text && (
                 <motion.span
                   style={{
@@ -546,7 +546,7 @@ const EndlessImageWall = ({
 
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
             <div className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none">
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase max-w-5xl text-center select-none">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase max-w-5xl text-center select-none">
                 {line1Text && (
                   <motion.span
                     style={{

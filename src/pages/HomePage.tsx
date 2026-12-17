@@ -89,7 +89,7 @@ export default function HomePage() {
         <EndlessImageWall
           items={photoWallItems}
           centerHeadlineLine1="WHAT WE DO"
-          centerHeadlineLine2="WE DO WORLDWIDE."
+          centerHeadlineLine2="WE DO WORLDWIDE"
           centerSubtext="Hold and drag to explore."
           className="h-full"
         />
