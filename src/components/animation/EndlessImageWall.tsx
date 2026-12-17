@@ -444,7 +444,7 @@ const EndlessImageWall = ({
             className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
             style={{ perspective: 1200 }}
           >
-            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none mix-blend-difference">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none mix-blend-difference">
               {line1Text && (
                 <motion.span
                   style={{
@@ -481,7 +481,7 @@ const EndlessImageWall = ({
                   filter: subtextBlur,
                   scale: subtextScale,
                 }}
-                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform mix-blend-difference"
+                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-base sm:text-lg md:text-xl text-white/80 font-normal leading-relaxed tracking-normal will-change-transform mix-blend-difference"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 <span>{centerSubtext}</span>

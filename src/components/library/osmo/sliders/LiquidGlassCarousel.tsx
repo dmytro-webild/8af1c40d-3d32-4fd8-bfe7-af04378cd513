@@ -785,10 +785,10 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       </div>
       {canvasOn && current && (
         <div aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] -translate-x-1/2 px-4 text-center z-10">
-          <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-foreground uppercase">{current.title}</h3>
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-snug tracking-tight text-foreground uppercase">{current.title}</h3>
           {current.subtitle && (
             <div ref={subtitleRef}>
-              <p className="text-base md:text-lg leading-tight opacity-70 mt-1 text-foreground">{current.subtitle}</p>
+              <p className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-foreground/75 mt-1">{current.subtitle}</p>
             </div>
           )}
         </div>

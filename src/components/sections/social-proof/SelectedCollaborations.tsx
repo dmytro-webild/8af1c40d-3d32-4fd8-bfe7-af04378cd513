@@ -400,17 +400,17 @@ export default function SelectedCollaborations() {
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center gap-2 text-center mb-10 md:mb-16 max-w-xl px-4 mx-auto"
+          className="flex flex-col items-center gap-3 text-center mb-10 md:mb-16 max-w-2xl px-4 mx-auto"
         >
-          <div className="px-3 py-1 text-xs tracking-widest card rounded w-fit uppercase font-medium text-foreground/80">
+          <div className="px-3.5 py-1 text-xs font-mono font-semibold tracking-widest card rounded-full w-fit uppercase text-foreground/80">
             <p>COLLABORATIONS</p>
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-semibold leading-tight tracking-tight uppercase text-balance">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight uppercase text-balance">
             SELECTED COLLABORATIONS
           </h2>
 
-          <p className="text-sm md:text-base leading-relaxed text-foreground/70 text-balance max-w-md">
+          <p className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-foreground/75 text-balance max-w-xl">
             "A selection of brands, publications and creative partners we've had the pleasure of working with."
           </p>
         </motion.div>
