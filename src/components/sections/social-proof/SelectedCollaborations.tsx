@@ -7,7 +7,7 @@ type Brand = {
   renderLogo: (className?: string) => React.ReactNode;
 };
 
-const defaultLogoClass = "h-10 sm:h-14 md:h-16 lg:h-20 xl:h-24 w-auto max-w-none transition-all duration-300";
+const defaultLogoClass = "h-4 sm:h-6 md:h-8 lg:h-9 xl:h-10 w-auto max-w-none transition-all duration-300";
 
 const brands: Brand[] = [
   {
@@ -331,9 +331,9 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) 
   const duplicatedItems = [...items, ...items];
 
   return (
-    <div className="overflow-hidden w-full py-0.5 sm:py-1 md:py-1 flex select-none">
+    <div className="overflow-hidden w-full py-0 flex select-none">
       <motion.div
-        className="flex items-center gap-14 sm:gap-20 md:gap-28 lg:gap-36 xl:gap-44 shrink-0 will-change-transform"
+        className="flex items-center gap-6 sm:gap-9 md:gap-12 lg:gap-16 xl:gap-20 shrink-0 will-change-transform"
         animate={{
           x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
         }}
@@ -354,7 +354,7 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: MarqueeRowProps) 
               key={`${brand.id}-${idx}`}
               onMouseEnter={() => setHoveredBrandId(brand.id)}
               onMouseLeave={() => setHoveredBrandId(null)}
-              className="shrink-0 flex items-center justify-center px-4 sm:px-6 py-2 transition-all duration-300 ease-out cursor-pointer"
+              className="shrink-0 flex items-center justify-center px-2 sm:px-3 py-0.5 transition-all duration-300 ease-out cursor-pointer"
               style={{
                 color: isThisHovered ? "#000000" : "#27231f",
                 opacity: isThisHovered ? 1 : hoveredBrandId ? 0.35 : 0.85,
@@ -402,7 +402,7 @@ export default function SelectedCollaborations() {
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full relative py-2 sm:py-4 md:py-6 flex flex-col justify-center gap-1 sm:gap-2 md:gap-3 overflow-hidden"
+          className="w-full relative py-1 sm:py-2 md:py-3 flex flex-col justify-center gap-0.5 sm:gap-1 md:gap-1.5 overflow-hidden"
         >
           {/* Subtle gradient side edge masks for seamless entrance/exit */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 md:w-56 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />
