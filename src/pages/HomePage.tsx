@@ -2,7 +2,7 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 import SectionTransition from "@/components/showcase/SectionTransition";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
-import DotRepelText from "@/components/showcase/DotRepelText";
+import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import SelectedCollaborations from "@/components/sections/social-proof/SelectedCollaborations";
@@ -59,9 +59,13 @@ export default function HomePage() {
 
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
-      <div id="dot-repel" data-section="dot-repel">
-        <DotRepelText lines={["TEAM A PRODUCTIONS", "FROM PARIS / MILAN"]} />
-      </div>
+      <HeroWorkScrollStack
+        textAnimation="fade"
+        heroAnimationDelay={0}
+        title="TEAM A PRODUCTIONS"
+        slogan="A MEANS MORE THAN ONE MEANING."
+        location="FROM PARIS / MILAN"
+      />
 
       <SectionTransition id="carousel" data-section="carousel" pattern="pixels" rows={5} columns={14} className="bg-transparent">
         <LiquidGlassCarousel items={carouselItems} lensColor="#ffffff" className="bg-transparent" />

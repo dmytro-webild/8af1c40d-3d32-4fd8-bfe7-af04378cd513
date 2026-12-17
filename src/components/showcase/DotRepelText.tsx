@@ -162,10 +162,17 @@ const DotRepelText = ({
     };
 
     const toLocal = (e: PointerEvent) => {
+      if (!canvas) return;
       const r = canvas.getBoundingClientRect();
-      mx = e.clientX - r.left;
-      my = e.clientY - r.top;
-      wake();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      if (x >= -50 && x <= r.width + 50 && y >= -50 && y <= r.height + 50) {
+        mx = x;
+        my = y;
+        wake();
+      } else {
+        clear();
+      }
     };
     const clear = () => {
       mx = -9999;
@@ -198,11 +205,11 @@ const DotRepelText = ({
       ro.observe(section);
       io.observe(section);
       if (reduced) return;
-      section.addEventListener("pointermove", toLocal);
-      section.addEventListener("pointerdown", toLocal);
+      window.addEventListener("pointermove", toLocal, { passive: true });
+      window.addEventListener("pointerdown", toLocal, { passive: true });
+      window.addEventListener("pointerup", release, { passive: true });
       section.addEventListener("pointerleave", clear);
       section.addEventListener("pointercancel", clear);
-      section.addEventListener("pointerup", release);
     });
 
     return () => {
@@ -210,11 +217,11 @@ const DotRepelText = ({
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      section.removeEventListener("pointermove", toLocal);
-      section.removeEventListener("pointerdown", toLocal);
+      window.removeEventListener("pointermove", toLocal);
+      window.removeEventListener("pointerdown", toLocal);
+      window.removeEventListener("pointerup", release);
       section.removeEventListener("pointerleave", clear);
       section.removeEventListener("pointercancel", clear);
-      section.removeEventListener("pointerup", release);
     };
   }, [text, fontFamily]);
 
