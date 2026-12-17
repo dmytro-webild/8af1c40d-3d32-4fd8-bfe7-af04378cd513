@@ -104,26 +104,26 @@ export default function HomePage() {
           textAnimation="fade"
           tag="CAPABILITIES"
           title="CREATIVE PRODUCTION"
-          description="We bring ideas into focus through film, photography and image-making. Working across Paris, Milan and international locations, we produce campaigns and visual stories from the first brief to the final frame."
+          description="From the first creative conversation to the final frame, Team A Productions brings ideas to life through creative development, production and visual storytelling. Based in Paris and Milan, we collaborate with international brands, agencies, artists and creative teams to produce campaigns, films and imagery across different markets and cultures."
           features={[
             {
-              title: "01. COMMERCIAL CAMPAIGNS",
-              description: "Campaigns shaped around a clear creative vision, from the first brief to the final images.",
+              title: "01 — COMMERCIAL CAMPAIGNS",
+              description: "Creative and production-led campaigns for brands, from concept development and visual direction to photography and final delivery.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345177-sakmi4vn.mp4",
             },
             {
-              title: "02. FILM & MOVING IMAGE",
-              description: "Films that give brands a point of view — from commercials and brand films to moving-image stories.",
+              title: "02 — FILM & MOVING IMAGE",
+              description: "Commercials, brand films, fashion films and moving-image content, bringing stories and creative visions to life on screen.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4",
             },
             {
-              title: "03. FASHION & EDITORIAL",
-              description: "Distinctive imagery for fashion brands and publications, with a strong sense of style, character and atmosphere.",
+              title: "03 — FASHION & EDITORIAL",
+              description: "Fashion photography, editorial productions, lookbooks and visual stories created in collaboration with photographers, directors, stylists and creative teams.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345190-ixwls1i0.mp4",
             },
             {
-              title: "04. LUXURY & BRAND IMAGERY",
-              description: "A considered approach to image-making, where every material, detail and frame matters.",
+              title: "04 — LUXURY & BRAND CONTENT",
+              description: "High-end visual content and bespoke productions for luxury brands, translating brand identity into distinctive imagery and films.",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345196-umqei3tf.jpg",
             },
           ]}
