@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { motion, useScroll, useTransform, useSpring } from "motion/react";
+import DotRepelText from "@/components/showcase/DotRepelText";
 
 gsap.registerPlugin(Observer, ScrollTrigger);
 
@@ -118,21 +119,7 @@ const EndlessImageWall = ({
     restDelta: 0.001,
   });
 
-  // Line 1 animations
-  const line1Opacity = useTransform(smoothProgress, [0, 0.45], [0, 1]);
-  const line1Y = useTransform(smoothProgress, [0, 0.45], [50, 0]);
-  const line1BlurVal = useTransform(smoothProgress, [0, 0.45], [16, 0]);
-  const line1Blur = useTransform(line1BlurVal, (v) => `blur(${v}px)`);
-  const line1Scale = useTransform(smoothProgress, [0, 0.45], [0.91, 1]);
-
-  // Line 2 animations (staggered sequence)
-  const line2Opacity = useTransform(smoothProgress, [0.15, 0.65], [0, 1]);
-  const line2Y = useTransform(smoothProgress, [0.15, 0.65], [55, 0]);
-  const line2BlurVal = useTransform(smoothProgress, [0.15, 0.65], [16, 0]);
-  const line2Blur = useTransform(line2BlurVal, (v) => `blur(${v}px)`);
-  const line2Scale = useTransform(smoothProgress, [0.15, 0.65], [0.91, 1]);
-
-  // Subtext animation (staggered after headline lines)
+  // Subtext animation
   const subtextOpacity = useTransform(smoothProgress, [0.38, 0.85], [0, 1]);
   const subtextY = useTransform(smoothProgress, [0.38, 0.85], [30, 0]);
   const subtextBlurVal = useTransform(smoothProgress, [0.38, 0.85], [10, 0]);
@@ -459,123 +446,33 @@ const EndlessImageWall = ({
       {/* Main interactive photo grid backdrop */}
       {renderPhotoGrid(collectionRef)}
 
-      {/* Base headline text layer (Pure white text with text shadow) */}
-      {(line1Text || line2Text || centerSubtext) && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
-          <div
-            className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
-            style={{ perspective: 1200 }}
-          >
-            <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none">
-              {line1Text && (
-                <motion.span
-                  style={{
-                    opacity: line1Opacity,
-                    y: line1Y,
-                    filter: line1Blur,
-                    scale: line1Scale,
-                  }}
-                  className="block will-change-transform"
-                >
-                  {line1Text}
-                </motion.span>
-              )}
-              {line2Text && (
-                <motion.span
-                  style={{
-                    opacity: line2Opacity,
-                    y: line2Y,
-                    filter: line2Blur,
-                    scale: line2Scale,
-                  }}
-                  className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform"
-                >
-                  {line2Text}
-                </motion.span>
-              )}
-            </h2>
-
-            {centerSubtext && (
-              <motion.div
-                style={{
-                  opacity: subtextOpacity,
-                  y: subtextY,
-                  filter: subtextBlur,
-                  scale: subtextScale,
-                }}
-                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/90 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                <span>{centerSubtext}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-              </motion.div>
-            )}
-          </div>
+      {/* Interactive Dotted Particle Text Overlay ("Dotted Text That Parts") */}
+      {(line1Text || line2Text) && (
+        <div className="absolute inset-0 z-20 pointer-events-none flex flex-col items-center justify-center select-none">
+          <DotRepelText
+            lines={[line1Text, line2Text].filter((l): l is string => Boolean(l))}
+            containerRef={wrapperRef}
+            className="w-full h-full"
+          />
         </div>
       )}
 
-      {/* Dynamic image-based inverted typography compositing layer (Masked ONLY to moving photos) */}
-      {(line1Text || line2Text) && (
-        <div
-          className="absolute inset-0 z-30 pointer-events-none isolate overflow-hidden"
-          style={{
-            mask: "url(#photo-wall-mask)",
-            WebkitMask: "url(#photo-wall-mask)",
-          }}
-        >
-          {renderPhotoGrid(invertedCollectionRef, true)}
-
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
-            <div className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none">
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-bold tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] leading-[1.08] text-white uppercase max-w-5xl text-center select-none">
-                {line1Text && (
-                  <motion.span
-                    style={{
-                      opacity: line1Opacity,
-                      y: line1Y,
-                      filter: line1Blur,
-                      scale: line1Scale,
-                      mixBlendMode: "difference",
-                    }}
-                    className="block will-change-transform mix-blend-difference"
-                  >
-                    {line1Text}
-                  </motion.span>
-                )}
-                {line2Text && (
-                  <motion.span
-                    style={{
-                      opacity: line2Opacity,
-                      y: line2Y,
-                      filter: line2Blur,
-                      scale: line2Scale,
-                      mixBlendMode: "difference",
-                    }}
-                    className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform mix-blend-difference"
-                  >
-                    {line2Text}
-                  </motion.span>
-                )}
-              </h2>
-
-              {centerSubtext && (
-                <motion.div
-                  style={{
-                    opacity: subtextOpacity,
-                    y: subtextY,
-                    filter: subtextBlur,
-                    scale: subtextScale,
-                    mixBlendMode: "difference",
-                  }}
-                  className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-xs sm:text-sm md:text-base text-white font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform mix-blend-difference"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                  <span>{centerSubtext}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                </motion.div>
-              )}
-            </div>
-          </div>
+      {/* Subtext layer */}
+      {centerSubtext && (
+        <div className="absolute inset-x-0 bottom-12 sm:bottom-16 md:bottom-20 z-30 flex justify-center pointer-events-none px-6 text-center select-none">
+          <motion.div
+            style={{
+              opacity: subtextOpacity,
+              y: subtextY,
+              filter: subtextBlur,
+              scale: subtextScale,
+            }}
+            className="flex items-center gap-3 text-xs sm:text-sm md:text-base text-white/95 font-medium tracking-[0.25em] sm:tracking-[0.32em] uppercase will-change-transform drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            <span>{centerSubtext}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+          </motion.div>
         </div>
       )}
 
