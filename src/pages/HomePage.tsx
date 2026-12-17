@@ -72,7 +72,7 @@ export default function HomePage() {
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316580-1lb8o9hp.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316581-y6o15mvz.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316583-3smu3ku3.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316585-u0vtt0te.jpg", title: "people first. always.", subtitle: '"A" means more than one meaning.' },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316585-u0vtt0te.jpg", title: "people first. always.", subtitle: "people first. always." },
   ];
 
   return (
@@ -107,27 +107,27 @@ export default function HomePage() {
           description="From the first creative conversation to the final frame, Team A Productions brings ideas to life through creative development, production and visual storytelling. Based in Paris and Milan, we collaborate with international brands, agencies, artists and creative teams to produce campaigns, films and imagery across different markets and cultures."
           features={[
             {
-              title: "01 CAMPAIGNS",
+              title: "BRAND CAMPAIGNS & VISUAL CONTENT",
               description: "We bring brands to life through photography and film. From creative development to production, we work with talented people and teams to create visuals that connect with each brand's identity.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528719023-0pf1sfp3.mp4",
             },
             {
-              title: "02 FILM",
+              title: "FILM & COMMERCIAL PRODUCTION",
               description: "From TV commercials and brand films to short films, we produce moving images for brands and creative projects. Working across digital and film formats, we bring together the right directors, crew and production team for every project.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=1",
             },
             {
-              title: "02 tvc",
-              description: "We produce commercial television content, brand films and short form video. Working across digital and cinematic film formats, we assemble custom production crews for every project.",
+              title: "CINEMATOGRAPHY",
+              description: "We produce short films driven by strong stories and distinctive visual ideas. Working with directors and creative teams, we bring each project from script and development to filming and final edit, with a focus on cinematic storytelling and visual detail.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=2",
             },
             {
-              title: "02 fashion",
-              description: "Based in Paris and Milan, we produce fashion campaigns, editorials and lookbooks, working closely with local creative teams and talent in both cities.",
+              title: "fashion",
+              description: "Based in Paris and Milan, we produce fashion campaigns, cover stories, and editorials, working closely with local creative teams and talent in both cities.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345190-ixwls1i0.mp4",
             },
             {
-              title: "04 music video",
+              title: "music video",
               description: "Working with local directors, artists and creative talent, we produce music videos from concept to final edit. With our own production and post-production team, we collaborate closely with the French music scene to bring new visual projects to life.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797528788281-o6gabrlb.mp4",
             },
