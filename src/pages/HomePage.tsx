@@ -71,7 +71,7 @@ export default function HomePage() {
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316577-qrw05x9t.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316580-1lb8o9hp.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316581-y6o15mvz.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "working worldwide" },
-    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316583-3smu3ku3.jpg", title: "\"A\" MEANS MORE THAN ONE MEANING.", subtitle: "\"A\" means more than one meanning." },
+    { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316583-3smu3ku3.jpg", title: "people first. always.", subtitle: "people first. always." },
     { image: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797520316585-u0vtt0te.jpg", title: "people first. always.", subtitle: "people first. always." },
   ];
 
