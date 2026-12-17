@@ -117,7 +117,7 @@ export default function HomePage() {
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=1",
             },
             {
-              title: "CINEMATOGRAPHY",
+              title: "SHORT FILMS",
               description: "We produce short films built around stories and strong visual ideas. Working closely with directors and creative teams, we take projects from script development to filming and post-production.",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797440345184-cgd977kx.mp4#_wi=2",
             },
