@@ -109,7 +109,7 @@ const ContactSplitFormParallax = ({
     <section aria-label="Contact section" className="py-20">
       <div className="w-content-width mx-auto">
         <ScrollReveal variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="p-6 md:p-10 card rounded">
+          <div className="p-6 md:p-10 card rounded min-w-0">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               <div className="flex flex-col items-center gap-4 text-center">
                 <div className="px-3.5 py-1 text-xs font-mono font-semibold tracking-[0.14em] card rounded-full w-fit uppercase text-foreground/80">
@@ -137,7 +137,17 @@ const ContactSplitFormParallax = ({
                 {inputs.map((input) => (
                   <input
                     key={input.name}
+                    name={input.name}
                     type={input.type}
+                    autoComplete={
+                      input.name === "email"
+                        ? "email"
+                        : input.name === "name"
+                          ? "name"
+                          : input.name === "company"
+                            ? "organization"
+                            : undefined
+                    }
                     placeholder={input.placeholder}
                     value={formData[input.name] || ""}
                     onChange={(e) => {
@@ -152,6 +162,7 @@ const ContactSplitFormParallax = ({
 
                 {textarea && (
                   <textarea
+                    name={textarea.name}
                     placeholder={textarea.placeholder}
                     value={formData[textarea.name] || ""}
                     onChange={(e) => {
