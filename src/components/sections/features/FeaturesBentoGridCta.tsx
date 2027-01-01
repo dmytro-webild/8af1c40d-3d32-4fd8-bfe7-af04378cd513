@@ -8,24 +8,58 @@ import { cls } from "@/lib/utils";
 
 const FeatureVideo = ({ src, isMuted }: { src: string; isMuted: boolean }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const inViewRef = useRef(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = isMuted;
+  }, [isMuted]);
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
 
-    const observer = new IntersectionObserver(
+    const preloadObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          el.preload = "metadata";
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    const playObserver = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting && !document.hidden) {
           el.play().catch(() => undefined);
         } else {
           el.pause();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.15 }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    const onVisibility = () => {
+      if (document.hidden) {
+        el.pause();
+      } else if (inViewRef.current) {
+        el.play().catch(() => undefined);
+      }
+    };
+
+    preloadObserver.observe(el);
+    playObserver.observe(el);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      preloadObserver.disconnect();
+      playObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      el.pause();
+    };
   }, [src]);
 
   return (
@@ -35,7 +69,7 @@ const FeatureVideo = ({ src, isMuted }: { src: string; isMuted: boolean }) => {
       loop
       muted={isMuted}
       playsInline
-      preload="metadata"
+      preload="none"
       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/media:scale-[1.03]"
     />
   );
@@ -114,8 +148,10 @@ const FeaturesBentoGridCta = ({
 
   const visibleFeatures =
     activeTab === "all"
-      ? features
-      : features.filter((_, idx) => idx === activeTab);
+      ? features.map((feature, realIndex) => ({ feature, realIndex }))
+      : features[activeTab]
+        ? [{ feature: features[activeTab], realIndex: activeTab }]
+        : [];
 
   return (
     <section aria-label="Creative Production Services" className="py-20 bg-transparent relative">
@@ -174,7 +210,7 @@ const FeaturesBentoGridCta = ({
           <button
             onClick={() => setActiveTab("all")}
             className={cls(
-              "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer",
+              "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-[background-color,color,box-shadow] duration-300 cursor-pointer",
               activeTab === "all"
                 ? "bg-foreground text-background shadow-md"
                 : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
@@ -190,7 +226,7 @@ const FeaturesBentoGridCta = ({
                 key={feature.title}
                 onClick={() => setActiveTab(idx)}
                 className={cls(
-                  "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-1.5",
+                  "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-[background-color,color,box-shadow] duration-300 cursor-pointer flex items-center gap-1.5",
                   activeTab === idx
                     ? "bg-foreground text-background shadow-md"
                     : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
@@ -213,9 +249,7 @@ const FeaturesBentoGridCta = ({
             transition={{ duration: 0.5 }}
             className="flex flex-col gap-10 md:gap-16"
           >
-            {visibleFeatures.map((feature, idx) => {
-              const originalIndex = features.findIndex((f) => f.title === feature.title);
-              const realIndex = originalIndex >= 0 ? originalIndex : idx;
+            {visibleFeatures.map(({ feature, realIndex }) => {
               const isEven = realIndex % 2 === 0;
               const tags = getFeatureTags(feature);
               const IconComponent = getFeatureIcon(realIndex);
@@ -226,7 +260,7 @@ const FeaturesBentoGridCta = ({
               return (
                 <div
                   key={feature.title}
-                  className="group relative card rounded p-6 md:p-8 lg:p-10 transition-colors duration-500"
+                  className="group relative card rounded p-6 md:p-8 lg:p-10 transition-colors duration-500 [contain:layout_style]"
                 >
                   <div
                     className={cls(
@@ -237,7 +271,7 @@ const FeaturesBentoGridCta = ({
                     {/* Media Container (7 cols) */}
                     <div
                       className={cls(
-                        "lg:col-span-7 relative overflow-hidden card rounded aspect-[16/10] md:aspect-[16/9] group/media",
+                        "lg:col-span-7 relative overflow-hidden isolate [contain:layout_paint] card rounded aspect-[16/10] md:aspect-[16/9] group/media",
                         !isEven && "lg:col-start-6"
                       )}
                     >
@@ -247,7 +281,7 @@ const FeaturesBentoGridCta = ({
                           {/* Audio Control Pill */}
                           <button
                             onClick={() => toggleMute(realIndex)}
-                            className="absolute bottom-4 right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md border border-white/20 text-xs font-mono tracking-wider transition-all duration-300 cursor-pointer"
+                            className="absolute bottom-4 right-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md border border-white/20 text-xs font-mono tracking-wider transition-[background-color,color,opacity] duration-300 cursor-pointer"
                             aria-label={isMuted ? "Unmute video" : "Mute video"}
                           >
                             {isMuted ? (

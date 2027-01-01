@@ -7,7 +7,7 @@ type Brand = {
   renderLogo: (className?: string) => React.ReactNode;
 };
 
-const defaultLogoClass = "h-4 sm:h-6 md:h-8 lg:h-9 xl:h-10 w-auto max-w-none transition-all duration-300";
+const defaultLogoClass = "h-4 sm:h-6 md:h-8 lg:h-9 xl:h-10 w-auto max-w-none transition-colors duration-300";
 
 const brands: Brand[] = [
   {
@@ -327,47 +327,31 @@ interface MarqueeRowProps {
 }
 
 function MarqueeRow({ items, direction = "left", speed = 40, isViewable = true }: MarqueeRowProps) {
-  const [hoveredBrandId, setHoveredBrandId] = useState<string | null>(null);
-
   const duplicatedItems = [...items, ...items];
 
   return (
-    <div className="overflow-hidden w-full py-0 flex select-none">
-      <motion.div
-        className="flex items-center gap-6 sm:gap-9 md:gap-12 lg:gap-16 xl:gap-20 shrink-0 will-change-transform"
-        animate={isViewable ? {
-          x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
-        } : undefined}
-        transition={{
-          x: {
-            repeat: Infinity,
-            repeatType: "loop",
-            duration: speed,
-            ease: "linear",
-          },
+    <div className="overflow-hidden w-full py-0 flex select-none [contain:layout_style]">
+      <div
+        className="flex items-center gap-6 sm:gap-9 md:gap-12 lg:gap-16 xl:gap-20 shrink-0 will-change-transform [&:has([data-brand]:hover)_[data-brand]:not(:hover)]:opacity-35"
+        style={{
+          animationName: direction === "left" ? "marquee-horizontal" : "marquee-horizontal-reverse",
+          animationDuration: `${speed}s`,
+          animationTimingFunction: "linear",
+          animationIterationCount: "infinite",
+          animationPlayState: isViewable ? "running" : "paused",
         }}
       >
-        {duplicatedItems.map((brand, idx) => {
-          const isThisHovered = hoveredBrandId === brand.id;
-
-          return (
-            <div
-              key={`${brand.id}-${idx}`}
-              onMouseEnter={() => setHoveredBrandId(brand.id)}
-              onMouseLeave={() => setHoveredBrandId(null)}
-              className="shrink-0 flex items-center justify-center px-2 sm:px-3 py-0.5 transition-all duration-300 ease-out cursor-pointer"
-              style={{
-                color: isThisHovered ? "#000000" : "#27231f",
-                opacity: isThisHovered ? 1 : hoveredBrandId ? 0.35 : 0.85,
-                transform: isThisHovered ? "scale(1.15)" : "scale(1)",
-              }}
-              aria-label={brand.name}
-            >
-              {brand.renderLogo()}
-            </div>
-          );
-        })}
-      </motion.div>
+        {duplicatedItems.map((brand, idx) => (
+          <div
+            key={`${brand.id}-${idx}`}
+            data-brand=""
+            className="shrink-0 flex items-center justify-center px-2 sm:px-3 py-0.5 transition-[transform,opacity,color] duration-300 ease-out cursor-pointer text-[#27231f] opacity-85 hover:text-black hover:opacity-100 hover:scale-[1.15]"
+            aria-label={brand.name}
+          >
+            {brand.renderLogo()}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -392,12 +376,17 @@ export default function SelectedCollaborations() {
   }, []);
 
   return (
-    <section ref={sectionRef} aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground overflow-hidden w-full">
+    <section ref={sectionRef} aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground overflow-hidden w-full [contain:layout_style]">
       <div className="w-full flex flex-col items-center">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            transitionEnd: { filter: "none" },
+          }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center gap-3 text-center mb-10 md:mb-16 max-w-2xl px-4 mx-auto"
@@ -418,10 +407,15 @@ export default function SelectedCollaborations() {
         {/* Full-width 16:9 Widescreen Horizontal Logo Showcase */}
         <motion.div
           initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            transitionEnd: { filter: "none" },
+          }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full relative py-1 sm:py-2 md:py-3 flex flex-col justify-center gap-0.5 sm:gap-1 md:gap-1.5 overflow-hidden"
+          className="w-full relative py-1 sm:py-2 md:py-3 flex flex-col justify-center gap-0.5 sm:gap-1 md:gap-1.5 overflow-hidden [contain:layout_paint]"
         >
           {/* Subtle gradient side edge masks for seamless entrance/exit */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 md:w-56 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />

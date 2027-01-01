@@ -32,6 +32,7 @@ interface Block {
   y: number;
   color: string;
   alpha: number;
+  gen: number;
 }
 
 const InteractivePixelGrid = ({
@@ -52,6 +53,11 @@ const InteractivePixelGrid = ({
     const ctx = canvas?.getContext("2d");
     if (!el || !canvas || !ctx) return;
 
+    // Cache the static grid strokes so we never re-stroke hundreds of cells per frame.
+    const gridCanvas = document.createElement("canvas");
+    const gridCtx = gridCanvas.getContext("2d");
+    if (!gridCtx) return;
+
     const resolve = (color: string) => {
       if (color.startsWith("#") || color.startsWith("rgb")) return color;
       const probe = document.createElement("div");
@@ -65,57 +71,148 @@ const InteractivePixelGrid = ({
     const stroke = resolve(borderColor);
     const interactive = matchMedia("(prefers-reduced-motion: no-preference)").matches;
     let blocks: Block[] = [];
+    const active = new Set<Block>();
     let cols = 0;
     let square = 1;
+    let width = 0;
+    let height = 0;
+    let rectLeft = 0;
+    let rectTop = 0;
     let last = -1;
     let raf = 0;
     let visible = false;
+    let lastWidth = 0;
+    let lastHeight = 0;
 
-    const setup = () => {
-      canvas.width = el.offsetWidth || window.innerWidth;
-      canvas.height = el.offsetHeight || window.innerHeight;
-      cols = window.innerWidth < 768 ? sizeMobile : sizeDesktop;
-      square = canvas.width / cols;
-      const rows = Math.ceil(canvas.height / square);
-      gsap.killTweensOf(blocks);
-      blocks = [];
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) blocks.push({ x: x * square, y: y * square, color: palette[0], alpha: 0 });
-      last = -1;
-      draw();
+    const updateRect = () => {
+      if (position === "fixed") {
+        rectLeft = 0;
+        rectTop = 0;
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      rectLeft = rect.left;
+      rectTop = rect.top;
+    };
+
+    const drawGridCache = () => {
+      gridCanvas.width = width;
+      gridCanvas.height = height;
+      gridCtx.clearRect(0, 0, width, height);
+      gridCtx.strokeStyle = stroke;
+      gridCtx.lineWidth = borderSize;
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i];
+        gridCtx.strokeRect(b.x, b.y, square, square);
+      }
     };
 
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = borderSize;
-      blocks.forEach((b) => {
-        if (b.alpha > 0) {
-          ctx.fillStyle = b.color;
-          ctx.globalAlpha = b.alpha;
-          ctx.fillRect(b.x, b.y, square, square);
-          ctx.globalAlpha = 1;
-        }
-        ctx.strokeRect(b.x, b.y, square, square);
-      });
+      ctx.clearRect(0, 0, width, height);
+      if (active.size > 0) {
+        active.forEach((b) => {
+          if (b.alpha > 0.001) {
+            ctx.fillStyle = b.color;
+            ctx.globalAlpha = b.alpha;
+            ctx.fillRect(b.x, b.y, square, square);
+          }
+        });
+        ctx.globalAlpha = 1;
+      }
+      ctx.drawImage(gridCanvas, 0, 0);
+    };
+
+    const stopLoop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
     };
 
     const loop = () => {
+      raf = 0;
       draw();
-      raf = visible ? requestAnimationFrame(loop) : 0;
+      if (visible && !document.hidden && active.size > 0) {
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
+    const ensureLoop = () => {
+      if (visible && !document.hidden && active.size > 0 && !raf) {
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
+    const setup = () => {
+      const nextWidth = el.offsetWidth || window.innerWidth;
+      const nextHeight = el.offsetHeight || window.innerHeight;
+      if (nextWidth === lastWidth && nextHeight === lastHeight && blocks.length > 0) {
+        updateRect();
+        return;
+      }
+      lastWidth = nextWidth;
+      lastHeight = nextHeight;
+      width = nextWidth;
+      height = nextHeight;
+      canvas.width = width;
+      canvas.height = height;
+      cols = window.innerWidth < 768 ? sizeMobile : sizeDesktop;
+      square = width / cols;
+      const rows = Math.ceil(height / square);
+      blocks.forEach((b) => gsap.killTweensOf(b));
+      active.clear();
+      blocks = [];
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          blocks.push({ x: x * square, y: y * square, color: palette[0], alpha: 0, gen: 0 });
+        }
+      }
+      last = -1;
+      updateRect();
+      drawGridCache();
+      stopLoop();
+      draw();
     };
 
     const onMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
+      if (!visible || document.hidden) return;
+      const mx = e.clientX - rectLeft;
+      const my = e.clientY - rectTop;
+      if (mx < 0 || my < 0 || mx >= width || my >= height) return;
       const index = Math.floor(my / square) * cols + Math.floor(mx / square);
-      if (mx < 0 || my < 0 || mx >= rect.width || my >= rect.height || index < 0 || index >= blocks.length || index === last) return;
+      if (index < 0 || index >= blocks.length || index === last) return;
       const b = blocks[index];
       if (!b) return;
+      const gen = ++b.gen;
       b.color = palette[Math.floor(Math.random() * palette.length)];
-      gsap.to(b, { alpha: 1, duration: 0.1, overwrite: true });
-      gsap.to(b, { alpha: 0, duration: 2, delay: 0.5 });
+      active.add(b);
+      gsap.killTweensOf(b);
+      gsap.to(b, { alpha: 1, duration: 0.1 });
+      gsap.to(b, {
+        alpha: 0,
+        duration: 2,
+        delay: 0.5,
+        onComplete: () => {
+          if (b.gen === gen) {
+            b.alpha = 0;
+            active.delete(b);
+          }
+        },
+      });
       last = index;
+      ensureLoop();
+    };
+
+    const onScroll = () => {
+      if (position !== "fixed") updateRect();
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        ensureLoop();
+      }
     };
 
     let timeout = 0;
@@ -126,22 +223,31 @@ const InteractivePixelGrid = ({
 
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(loop);
+      if (visible) {
+        ensureLoop();
+      } else {
+        stopLoop();
+      }
     });
     const ro = new ResizeObserver(onResize);
     io.observe(el);
     ro.observe(el);
     const target = position === "fixed" ? window : (el.parentElement || el);
-    if (interactive) target.addEventListener("pointermove", onMove as EventListener);
+    if (interactive) target.addEventListener("pointermove", onMove as EventListener, { passive: true });
+    if (position !== "fixed") window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
     setup();
 
     return () => {
-      cancelAnimationFrame(raf);
+      stopLoop();
       window.clearTimeout(timeout);
       io.disconnect();
       ro.disconnect();
       target.removeEventListener("pointermove", onMove as EventListener);
-      gsap.killTweensOf(blocks);
+      if (position !== "fixed") window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibility);
+      blocks.forEach((b) => gsap.killTweensOf(b));
+      active.clear();
     };
   }, [sizeDesktop, sizeMobile, borderSize, borderColor, colors, position]);
 
@@ -150,7 +256,7 @@ const InteractivePixelGrid = ({
       ref={ref}
       aria-hidden="true"
       className={cn(
-        position === "fixed" ? "fixed inset-0 -z-10 bg-background pointer-events-none select-none" : "absolute inset-0 z-0 bg-background",
+        position === "fixed" ? "fixed inset-0 -z-10 bg-background pointer-events-none select-none contain-layout" : "absolute inset-0 z-0 bg-background",
         className
       )}
     >
