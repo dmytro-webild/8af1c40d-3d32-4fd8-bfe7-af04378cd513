@@ -1,7 +1,6 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import SectionTransition from "@/components/showcase/SectionTransition";
 import EndlessImageWall from "@/components/animation/EndlessImageWall";
-import DotRepelText from "@/components/showcase/DotRepelText";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import SelectedCollaborations from "@/components/sections/social-proof/SelectedCollaborations";
@@ -48,10 +47,6 @@ export default function HomePage() {
 
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
-      <div id="dot-repel" data-section="dot-repel">
-        <DotRepelText lines={["TEAM A PRODUCTIONS", "FROM", "PARIS / MILAN"]} />
-      </div>
-
       <SectionTransition id="photo-wall" data-section="photo-wall" pattern="pixels" rows={5} columns={14} className="w-full h-screen min-h-[600px] relative overflow-hidden bg-transparent">
         <EndlessImageWall
           items={photoWallItems}
