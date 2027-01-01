@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
@@ -211,30 +211,34 @@ function App() {
   useWebildSelectionBridge()
   useExternalLinksNewTab()
   useRenderProbe()
-  return (
-    <ReactLenis root>
-      <RenderErrorBoundary>
-        <Suspense
-          fallback={
-            <div className="flex items-center justify-center h-svh bg-background">
-              <div className="w-8 h-8 border-2 border-foreground border-t-transparent rounded-full animate-spin" />
-            </div>
-          }
-        >
-          <Routes>
-            <Route element={<Layout />}>
-              {routes.map((route) => {
-                const Page = getPageComponent(route.pageFile)
-                if (!Page) return null
-                return <Route key={route.path} path={route.path} element={<Page />} />
-              })}
-            </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </RenderErrorBoundary>
-    </ReactLenis>
+  const [isTouchDevice] = useState(
+    () => typeof window !== 'undefined' && (window.matchMedia?.('(pointer: coarse)').matches ?? false),
   )
+
+  const content = (
+    <RenderErrorBoundary>
+      <Suspense
+        fallback={
+          <div className="flex items-center justify-center h-svh bg-background">
+            <div className="w-8 h-8 border-2 border-foreground border-t-transparent rounded-full animate-spin" />
+          </div>
+        }
+      >
+        <Routes>
+          <Route element={<Layout />}>
+            {routes.map((route) => {
+              const Page = getPageComponent(route.pageFile)
+              if (!Page) return null
+              return <Route key={route.path} path={route.path} element={<Page />} />
+            })}
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </RenderErrorBoundary>
+  )
+
+  return isTouchDevice ? content : <ReactLenis root>{content}</ReactLenis>
 }
 
 export default App

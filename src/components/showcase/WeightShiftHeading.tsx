@@ -42,7 +42,11 @@ const WeightShiftHeading = ({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)) return;
+    const isMobile =
+      (window.matchMedia?.("(pointer: coarse)").matches ?? false) || window.innerWidth < 768;
+    const weightStep = isMobile ? 20 : WEIGHT_STEP;
+    const minFrameMs = isMobile ? 33 : 0;
     const letters = Array.from(el.querySelectorAll<HTMLElement>("[data-letter]"), (node) => ({ node, x: 0, y: 0, heat: 0, written: -1 }));
     const focus = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0, on: false };
@@ -64,7 +68,7 @@ const WeightShiftHeading = ({
     const measure = () => {
       width = el.offsetWidth;
       height = el.offsetHeight;
-      size = parseFloat(getComputedStyle(el).fontSize);
+      size = parseFloat(getComputedStyle(el).fontSize) || 16;
       updateBox();
       letters.forEach((letter) => {
         letter.x = letter.node.offsetLeft + letter.node.offsetWidth / 2;
@@ -78,7 +82,9 @@ const WeightShiftHeading = ({
         return;
       }
       frame = requestAnimationFrame(draw);
-      const delta = Math.min(0.05, (now - last) / 1000);
+      const elapsed = now - last;
+      if (minFrameMs && elapsed < minFrameMs) return;
+      const delta = Math.min(0.05, Math.max(0, elapsed / 1000));
       last = now;
       time += delta * speed;
       const goalX = pointer.on ? pointer.x : width * (0.5 - 0.5 * Math.cos(time * 1.1));
@@ -90,7 +96,7 @@ const WeightShiftHeading = ({
         const near = Math.max(0, 1 - Math.hypot(letter.x - focus.x, (letter.y - focus.y) * 1.3) / (reach * size));
         letter.heat += (near * near * (3 - 2 * near) - letter.heat) * (1 - Math.exp(-delta * 12));
         const raw = min + (max - min) * letter.heat;
-        const weight = Math.max(min, Math.min(max, Math.round(raw / WEIGHT_STEP) * WEIGHT_STEP));
+        const weight = Math.max(min, Math.min(max, Math.round(raw / weightStep) * weightStep));
         if (weight === letter.written) return;
         letter.written = weight;
         letter.node.style.fontVariationSettings = `"wght" ${weight}`;
@@ -139,7 +145,9 @@ const WeightShiftHeading = ({
     });
     view.observe(el);
     measure();
-    document.fonts.ready.then(measure).catch(() => {});
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(measure).catch(() => {});
+    }
     window.addEventListener("resize", measure, { passive: true });
     if (!isFixed) window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onMove, { passive: true });

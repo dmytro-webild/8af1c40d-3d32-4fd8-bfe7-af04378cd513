@@ -19,6 +19,13 @@ const PRELOAD_BATCH_SIZE = 4;
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
+const detectConstrainedDevice = () => {
+  if (typeof window === "undefined") return false;
+  const coarse = window.matchMedia?.("(pointer: coarse)").matches ?? false;
+  const narrow = window.innerWidth < 768;
+  return coarse || narrow;
+};
+
 export interface EndlessImageWallProps {
   items?: ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never })[];
   captureScroll?: boolean;
@@ -197,6 +204,10 @@ const EndlessImageWall = ({
   const scaleRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<WallLayout | null>(null);
+  const [isMobile] = useState<boolean>(() => detectConstrainedDevice());
+  const [canHover] = useState<boolean>(
+    () => typeof window !== "undefined" && (window.matchMedia?.("(hover: hover)").matches ?? false)
+  );
 
   const hasVideo = useMemo(() => items.some((item) => Boolean(item.videoSrc)), [items]);
 
@@ -224,6 +235,8 @@ const EndlessImageWall = ({
     if (!wrapper || !measure) return;
 
     let rafId = 0;
+    let lastWrapperW = 0;
+    const isTouch = window.matchMedia?.("(pointer: coarse)").matches ?? false;
     const update = () => {
       const rect = measure.getBoundingClientRect();
       const itemW = rect.width;
@@ -231,6 +244,12 @@ const EndlessImageWall = ({
       const wrapperW = wrapper.clientWidth;
       const wrapperH = wrapper.clientHeight;
       if (!itemW || !itemH || !wrapperW || !wrapperH) return;
+      // Ignore mobile height-only resizes (e.g. virtual keyboard or toolbar collapse)
+      // so the photo wall is not rebuilt mid-session.
+      if (isTouch && lastWrapperW > 0 && Math.abs(wrapperW - lastWrapperW) < 2) {
+        return;
+      }
+      lastWrapperW = wrapperW;
 
       const poolCols = Math.max(1, Math.ceil(wrapperW / itemW) + 1);
       const poolRows = Math.max(1, Math.ceil(wrapperH / itemH) + 1);
@@ -285,10 +304,11 @@ const EndlessImageWall = ({
     };
   }, [items.length]);
 
-  // Pre-decode all unique photos in small idle batches and pin references so wrapping edges
-  // hit already-decoded bitmaps instantly without mid-drag decoding stalls or flashes.
+  // Pre-decode all unique photos in small idle batches on desktop so wrapping edges hit
+  // already-decoded bitmaps instantly. Skip pinning full-res bitmaps on mobile/constrained
+  // devices so browsers can evict offscreen decoded images and stay under memory limits.
   useEffect(() => {
-    if (!layout || hasVideo || items.length === 0) return;
+    if (!layout || hasVideo || isMobile || items.length === 0) return;
 
     const decodedCache: HTMLImageElement[] = [];
     let cancelled = false;
@@ -358,7 +378,7 @@ const EndlessImageWall = ({
       if (timeoutId) window.clearTimeout(timeoutId);
       decodedCache.length = 0;
     };
-  }, [layout, hasVideo, items]);
+  }, [layout, hasVideo, isMobile, items]);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -413,17 +433,24 @@ const EndlessImageWall = ({
         if (worldCol !== slot.worldCol || worldRow !== slot.worldRow) {
           slot.worldCol = worldCol;
           slot.worldRow = worldRow;
-          slot.el.style.transform = `translate3d(${worldCol * itemW}px, ${worldRow * itemH}px, 0)`;
+          slot.el.style.transform = isMobile
+            ? `translate(${worldCol * itemW}px, ${worldRow * itemH}px)`
+            : `translate3d(${worldCol * itemW}px, ${worldRow * itemH}px, 0)`;
 
           const nextIdx = getItemIndex(worldCol, worldRow);
           if (nextIdx !== slot.itemIdx) {
             slot.itemIdx = nextIdx;
             const nextItem = items[nextIdx];
             if (nextItem.imageSrc && slot.img) {
-              slot.img.src = nextItem.imageSrc;
+              if (slot.img.getAttribute("src") !== nextItem.imageSrc) {
+                slot.img.decoding = "async";
+                slot.img.src = nextItem.imageSrc;
+              }
               slot.img.alt = `Team A Productions portfolio photo ${nextIdx + 1}`;
             } else if (nextItem.videoSrc && slot.video) {
-              slot.video.src = nextItem.videoSrc;
+              if (slot.video.getAttribute("src") !== nextItem.videoSrc) {
+                slot.video.src = nextItem.videoSrc;
+              }
             }
           }
         }
@@ -569,11 +596,13 @@ const EndlessImageWall = ({
     };
 
     const endDrag = (applyInertia: boolean) => {
-      if (activePointerId !== null && wrapper.hasPointerCapture(activePointerId)) {
+      if (activePointerId !== null) {
         try {
-          wrapper.releasePointerCapture(activePointerId);
+          if (typeof wrapper.hasPointerCapture === "function" && wrapper.hasPointerCapture(activePointerId)) {
+            wrapper.releasePointerCapture(activePointerId);
+          }
         } catch {
-          // ignore if capture already released
+          // ignore if capture already released or unsupported
         }
       }
       if (applyInertia && dragActiveUI) {
@@ -648,11 +677,13 @@ const EndlessImageWall = ({
 
       if (!dragActiveUI && Math.hypot(totalDx, totalDy) >= DRAG_THRESHOLD_PX) {
         setDragUI(true);
-        if (activePointerType === "mouse" && !wrapper.hasPointerCapture(e.pointerId)) {
+        if (activePointerType === "mouse") {
           try {
-            wrapper.setPointerCapture(e.pointerId);
+            if (typeof wrapper.hasPointerCapture !== "function" || !wrapper.hasPointerCapture(e.pointerId)) {
+              wrapper.setPointerCapture(e.pointerId);
+            }
           } catch {
-            // ignore synthetic events
+            // ignore synthetic events or unsupported capture
           }
         }
       }
@@ -724,6 +755,8 @@ const EndlessImageWall = ({
     wrapper.addEventListener("pointerup", onPointerUp, { passive: true });
     wrapper.addEventListener("pointercancel", onPointerCancel, { passive: true });
     wrapper.addEventListener("lostpointercapture", onPointerCancel, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerCancel, { passive: true });
     wrapper.addEventListener("wheel", onWheel, { passive: !captureScroll });
     document.addEventListener("visibilitychange", onVisibility);
 
@@ -735,7 +768,7 @@ const EndlessImageWall = ({
         if (introPlayed) return;
         introPlayed = true;
         const tiles = collection.querySelectorAll<HTMLElement>("[data-tile]");
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !tiles.length) return;
+        if ((window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false) || !tiles.length) return;
         const centerX = wrapper.clientWidth / 2;
         const centerY = wrapper.clientHeight / 2;
         const wrapperRect = wrapper.getBoundingClientRect();
@@ -752,20 +785,21 @@ const EndlessImageWall = ({
           .timeline()
           .fromTo(
             tiles,
-            { autoAlpha: 0, scale: 0.6 },
+            { autoAlpha: 0, scale: isMobile ? 0.85 : 0.6 },
             {
               autoAlpha: 1,
               scale: 1,
-              duration: 1.1,
+              duration: isMobile ? 0.8 : 1.1,
               ease: "expo.out",
-              stagger: (index) => (distances[index] / maxDistance) * 0.65,
+              force3D: !isMobile,
+              stagger: (index) => (distances[index] / maxDistance) * (isMobile ? 0.45 : 0.65),
               clearProps: "transform,opacity,visibility",
             }
           )
           .fromTo(
             scaleLayer,
-            { scale: 1.15 },
-            { scale: 1, duration: 1.8, ease: "expo.out", clearProps: "transform" },
+            { scale: isMobile ? 1.06 : 1.15 },
+            { scale: 1, duration: isMobile ? 1.1 : 1.8, ease: "expo.out", force3D: !isMobile, clearProps: "transform" },
             0
           );
       };
@@ -798,12 +832,14 @@ const EndlessImageWall = ({
       wrapper.removeEventListener("pointerup", onPointerUp);
       wrapper.removeEventListener("pointercancel", onPointerCancel);
       wrapper.removeEventListener("lostpointercapture", onPointerCancel);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerCancel);
       wrapper.removeEventListener("wheel", onWheel);
       document.removeEventListener("visibilitychange", onVisibility);
       ctx.revert();
       wrapper.setAttribute("data-status", "loading");
     };
-  }, [layout, captureScroll, drift, items]);
+  }, [layout, captureScroll, drift, isMobile, items]);
 
   const itemClassName = "flex items-center justify-center aspect-[3/4] w-[6.75em] sm:w-[7.5em] md:w-[18.75svh] p-1.5 md:p-2";
 
@@ -825,10 +861,10 @@ const EndlessImageWall = ({
         worldCol,
         worldRow,
         itemIdx,
-        isPriority: Math.abs(cy - centerRow) <= 1,
+        isPriority: isMobile ? cy === centerRow : Math.abs(cy - centerRow) <= 1,
       };
     });
-  }, [layout, items.length]);
+  }, [layout, isMobile, items.length]);
 
   return (
     <div
@@ -881,16 +917,21 @@ const EndlessImageWall = ({
                   <div
                     key={slot.key}
                     data-item-idx={slot.itemIdx}
-                    className={cn(itemClassName, "absolute top-0 left-0 [contain:layout_style_paint]")}
+                    className={cn(itemClassName, "absolute top-0 left-0", !isMobile && "[contain:layout_style_paint]")}
                     style={{
                       width: `${layout.itemW}px`,
                       height: `${layout.itemH}px`,
-                      transform: `translate3d(${slot.worldCol * layout.itemW}px, ${slot.worldRow * layout.itemH}px, 0)`,
+                      transform: isMobile
+                        ? `translate(${slot.worldCol * layout.itemW}px, ${slot.worldRow * layout.itemH}px)`
+                        : `translate3d(${slot.worldCol * layout.itemW}px, ${slot.worldRow * layout.itemH}px, 0)`,
                     }}
                   >
                     <div
                       data-tile
-                      className="group/tile relative select-none w-full h-full card rounded-[5px] overflow-hidden [contain:layout_paint]"
+                      className={cn(
+                        "group/tile relative select-none w-full h-full card rounded-[5px] overflow-hidden",
+                        !isMobile && "[contain:layout_paint]"
+                      )}
                     >
                       {item.videoSrc ? (
                         <video
@@ -907,10 +948,13 @@ const EndlessImageWall = ({
                           src={item.imageSrc}
                           alt={`Team A Productions portfolio photo ${slot.itemIdx + 1}`}
                           loading="eager"
-                          fetchPriority={slot.isPriority ? "high" : "auto"}
+                          fetchPriority={slot.isPriority ? "high" : isMobile ? "low" : "auto"}
                           decoding="async"
                           draggable={false}
-                          className="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover/tile:scale-[1.03] group-data-[dragging=true]/wall:transition-none"
+                          className={cn(
+                            "w-full h-full object-cover pointer-events-none",
+                            (!isMobile || canHover) && "transition-transform duration-500 ease-out group-hover/tile:scale-[1.03] group-data-[dragging=true]/wall:transition-none"
+                          )}
                         />
                       )}
                     </div>

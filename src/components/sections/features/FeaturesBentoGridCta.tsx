@@ -6,13 +6,22 @@ import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { cls } from "@/lib/utils";
 
+let activeMobileVideo: HTMLVideoElement | null = null;
+
+const isMobileDevice = () =>
+  typeof window !== "undefined" &&
+  ((window.matchMedia?.("(pointer: coarse)").matches ?? false) || window.innerWidth < 768);
+
 const FeatureVideo = ({ src, isMuted }: { src: string; isMuted: boolean }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const inViewRef = useRef(false);
+  const [mobileMode] = useState<boolean>(() => isMobileDevice());
+  const [shouldAttachSrc, setShouldAttachSrc] = useState<boolean>(() => !isMobileDevice());
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
+    el.defaultMuted = true;
     el.muted = isMuted;
   }, [isMuted]);
 
@@ -20,23 +29,53 @@ const FeatureVideo = ({ src, isMuted }: { src: string; isMuted: boolean }) => {
     const el = videoRef.current;
     if (!el) return;
 
+    el.setAttribute("webkit-playsinline", "true");
+    el.defaultMuted = true;
+
     const preloadObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          if (mobileMode) {
+            if (!el.getAttribute("src")) {
+              el.src = src;
+            }
+            setShouldAttachSrc(true);
+          }
           el.preload = "metadata";
           preloadObserver.disconnect();
         }
       },
-      { rootMargin: "300px 0px" }
+      { rootMargin: mobileMode ? "450px 0px" : "300px 0px" }
     );
+
+    const startPlayback = () => {
+      if (mobileMode && activeMobileVideo && activeMobileVideo !== el) {
+        activeMobileVideo.pause();
+      }
+      if (mobileMode) {
+        activeMobileVideo = el;
+      }
+      el.play().catch(() => undefined);
+    };
+
+    const stopPlayback = () => {
+      el.pause();
+      if (mobileMode && activeMobileVideo === el) {
+        activeMobileVideo = null;
+      }
+    };
 
     const playObserver = new IntersectionObserver(
       ([entry]) => {
         inViewRef.current = entry.isIntersecting;
         if (entry.isIntersecting && !document.hidden) {
-          el.play().catch(() => undefined);
+          if (mobileMode && !el.getAttribute("src")) {
+            el.src = src;
+            setShouldAttachSrc(true);
+          }
+          startPlayback();
         } else {
-          el.pause();
+          stopPlayback();
         }
       },
       { threshold: 0.15 }
@@ -44,9 +83,9 @@ const FeatureVideo = ({ src, isMuted }: { src: string; isMuted: boolean }) => {
 
     const onVisibility = () => {
       if (document.hidden) {
-        el.pause();
-      } else if (inViewRef.current) {
-        el.play().catch(() => undefined);
+        stopPlayback();
+      } else if (inViewRef.current && el.getAttribute("src")) {
+        startPlayback();
       }
     };
 
@@ -58,14 +97,33 @@ const FeatureVideo = ({ src, isMuted }: { src: string; isMuted: boolean }) => {
       preloadObserver.disconnect();
       playObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
-      el.pause();
+      stopPlayback();
+      if (mobileMode) {
+        el.removeAttribute("src");
+        el.load();
+      }
     };
-  }, [src]);
+  }, [src, mobileMode]);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !shouldAttachSrc || !inViewRef.current || document.hidden) return;
+    if (el.getAttribute("src") !== src) {
+      el.src = src;
+    }
+    if (mobileMode && activeMobileVideo && activeMobileVideo !== el) {
+      activeMobileVideo.pause();
+    }
+    if (mobileMode) {
+      activeMobileVideo = el;
+    }
+    el.play().catch(() => undefined);
+  }, [shouldAttachSrc, src, mobileMode]);
 
   return (
     <video
       ref={videoRef}
-      src={src}
+      src={shouldAttachSrc ? src : undefined}
       loop
       muted={isMuted}
       playsInline
@@ -130,6 +188,7 @@ const FeaturesBentoGridCta = ({
     1: true,
     2: true,
     3: true,
+    4: true,
   });
 
   const toggleMute = (index: number) => {

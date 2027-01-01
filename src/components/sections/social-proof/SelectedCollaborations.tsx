@@ -332,13 +332,14 @@ function MarqueeRow({ items, direction = "left", speed = 40, isViewable = true }
   return (
     <div className="overflow-hidden w-full py-0 flex select-none [contain:layout_style]">
       <div
-        className="flex items-center gap-6 sm:gap-9 md:gap-12 lg:gap-16 xl:gap-20 shrink-0 will-change-transform [&:has([data-brand]:hover)_[data-brand]:not(:hover)]:opacity-35"
+        className="flex items-center gap-6 sm:gap-9 md:gap-12 lg:gap-16 xl:gap-20 shrink-0 [@media(hover:hover)]:[&:has([data-brand]:hover)_[data-brand]:not(:hover)]:opacity-35"
         style={{
           animationName: direction === "left" ? "marquee-horizontal" : "marquee-horizontal-reverse",
           animationDuration: `${speed}s`,
           animationTimingFunction: "linear",
           animationIterationCount: "infinite",
           animationPlayState: isViewable ? "running" : "paused",
+          willChange: isViewable ? "transform" : "auto",
         }}
       >
         {duplicatedItems.map((brand, idx) => (
@@ -359,6 +360,11 @@ function MarqueeRow({ items, direction = "left", speed = 40, isViewable = true }
 export default function SelectedCollaborations() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isViewable, setIsViewable] = useState(false);
+  const [isMobile] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      ((window.matchMedia?.("(pointer: coarse)").matches ?? false) || window.innerWidth < 768)
+  );
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -380,13 +386,17 @@ export default function SelectedCollaborations() {
       <div className="w-full flex flex-col items-center">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-            filter: "blur(0px)",
-            transitionEnd: { filter: "none" },
-          }}
+          initial={isMobile ? { opacity: 0, y: 14 } : { opacity: 0, y: 14, filter: "blur(4px)" }}
+          whileInView={
+            isMobile
+              ? { opacity: 1, y: 0 }
+              : {
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                  transitionEnd: { filter: "none" },
+                }
+          }
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center gap-4 text-center mb-12 md:mb-16 max-w-4xl px-4 mx-auto"
@@ -406,13 +416,17 @@ export default function SelectedCollaborations() {
 
         {/* Full-width 16:9 Widescreen Horizontal Logo Showcase */}
         <motion.div
-          initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-            filter: "blur(0px)",
-            transitionEnd: { filter: "none" },
-          }}
+          initial={isMobile ? { opacity: 0, y: 16 } : { opacity: 0, y: 16, filter: "blur(6px)" }}
+          whileInView={
+            isMobile
+              ? { opacity: 1, y: 0 }
+              : {
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                  transitionEnd: { filter: "none" },
+                }
+          }
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="w-full relative py-1 sm:py-2 md:py-3 flex flex-col justify-center gap-0.5 sm:gap-1 md:gap-1.5 overflow-hidden [contain:layout_paint]"

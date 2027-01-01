@@ -69,7 +69,12 @@ const InteractivePixelGrid = ({
     };
     const palette = colors.map(resolve);
     const stroke = resolve(borderColor);
-    const interactive = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    const isTouchDevice =
+      typeof window !== "undefined" &&
+      (window.matchMedia?.("(pointer: coarse)").matches ?? false);
+    const interactive =
+      !isTouchDevice &&
+      (window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ?? true);
     let blocks: Block[] = [];
     const active = new Set<Block>();
     let cols = 0;
@@ -146,9 +151,16 @@ const InteractivePixelGrid = ({
     const setup = () => {
       const nextWidth = el.offsetWidth || window.innerWidth;
       const nextHeight = el.offsetHeight || window.innerHeight;
-      if (nextWidth === lastWidth && nextHeight === lastHeight && blocks.length > 0) {
-        updateRect();
-        return;
+      if (nextWidth === lastWidth && blocks.length > 0) {
+        if (nextHeight === lastHeight) {
+          updateRect();
+          return;
+        }
+        // Ignore mobile URL-bar / virtual keyboard height shifts when width is unchanged.
+        if (isTouchDevice && position === "fixed" && Math.abs(nextHeight - lastHeight) < 180) {
+          updateRect();
+          return;
+        }
       }
       lastWidth = nextWidth;
       lastHeight = nextHeight;
@@ -175,7 +187,7 @@ const InteractivePixelGrid = ({
     };
 
     const onMove = (e: PointerEvent) => {
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || e.pointerType === "touch") return;
       if (e.buttons > 0) return;
       const eventTarget = e.target as Element | null;
       if (eventTarget?.closest?.('[data-section="photo-wall"]')) return;
@@ -251,6 +263,10 @@ const InteractivePixelGrid = ({
       document.removeEventListener("visibilitychange", onVisibility);
       blocks.forEach((b) => gsap.killTweensOf(b));
       active.clear();
+      gridCanvas.width = 0;
+      gridCanvas.height = 0;
+      canvas.width = 0;
+      canvas.height = 0;
     };
   }, [sizeDesktop, sizeMobile, borderSize, borderColor, colors, position]);
 

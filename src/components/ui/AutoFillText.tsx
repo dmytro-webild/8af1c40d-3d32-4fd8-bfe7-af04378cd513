@@ -53,14 +53,28 @@ const AutoFillText = ({
 
     calculateSize();
 
+    let cancelled = false;
+    if (document.fonts?.ready) {
+      document.fonts.ready
+        .then(() => {
+          if (cancelled) return;
+          lastWidthRef.current = 0;
+          calculateSize();
+        })
+        .catch(() => undefined);
+    }
+
     const observer = new ResizeObserver(calculateSize);
     observer.observe(container);
 
-    return () => observer.disconnect();
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   }, [children]);
 
   return (
-    <div ref={containerRef} className={cls("w-full min-w-0 flex-1", !hasDescenders && paddingY)}>
+    <div ref={containerRef} className={cls("w-full min-w-0 flex-1 overflow-x-clip", !hasDescenders && paddingY)}>
       <h2
         ref={textRef}
         className={cls(

@@ -150,6 +150,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   position: relative;
   min-height: 100vh;
+  overflow-x: clip;
   overscroll-behavior: none;
   overscroll-behavior-y: none;
 }
