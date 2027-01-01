@@ -38,6 +38,7 @@ type ContactSplitFormParallaxProps = {
   buttonText: string;
   onSubmit?: (data: Record<string, string>) => void;
   ctaLinks?: CtaLink[];
+  imageOverlay?: React.ReactNode;
   textAnimation: "slide-up" | "fade-blur" | "fade";
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
@@ -68,6 +69,7 @@ const ContactSplitFormParallax = ({
   imageSrc,
   videoSrc,
   ctaLinks,
+  imageOverlay,
   textAnimation,
 }: ContactSplitFormParallaxProps) => {
   const [formData, setFormData] = useState<Record<string, string>>(() => {
@@ -201,6 +203,7 @@ const ContactSplitFormParallax = ({
               videoSrc={videoSrc}
               className="min-h-0 rounded md:absolute md:inset-0 size-full object-cover"
             />
+            {imageOverlay}
             {ctaLinks && ctaLinks.length > 0 && (
               <div className="absolute inset-0 z-10 flex flex-wrap items-end justify-center gap-3 p-6 xl:p-7 2xl:p-8">
                 {ctaLinks.map((link, index) => (
