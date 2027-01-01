@@ -67,37 +67,6 @@ const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
   { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797527377370-vl8e1egv.jpg?_wi=1" },
 ];
 
-const ROW_VISIBILITY_PATTERN: Record<number, number[]> = {
-  0: [1, 1, 0, 1, 1, 0, 1, 0],
-  1: [1, 0, 1, 0, 0, 1, 0, 1],
-  2: [0, 1, 1, 0, 1, 0, 1, 1],
-};
-
-const ROW_X_OFFSETS: Record<number, string> = {
-  0: "translate-x-3 sm:translate-x-5 md:translate-x-7",
-  1: "-translate-x-4 sm:-translate-x-6 md:-translate-x-8",
-  2: "translate-x-5 sm:translate-x-7 md:translate-x-9",
-};
-
-const TILE_MICRO_OFFSETS: Record<string, string> = {
-  "0-0": "-translate-y-2 translate-x-1",
-  "0-1": "translate-y-3 -translate-x-2",
-  "0-3": "-translate-y-3 translate-x-2",
-  "0-4": "translate-y-4",
-  "0-6": "-translate-y-2 -translate-x-3",
-
-  "1-0": "translate-y-2 -translate-x-3",
-  "1-2": "-translate-y-4 translate-x-3",
-  "1-5": "translate-y-3 -translate-x-2",
-  "1-7": "-translate-y-2 translate-x-3",
-
-  "2-1": "translate-y-3 -translate-x-2",
-  "2-2": "-translate-y-3 translate-x-2",
-  "2-4": "translate-y-2 -translate-x-4",
-  "2-6": "-translate-y-4 translate-x-3",
-  "2-7": "translate-y-2 -translate-x-1",
-};
-
 const OverlayHeadline = ({
   wrapperRef,
   line1Text,
@@ -240,12 +209,9 @@ const EndlessImageWall = ({
       const itemWidth = measure.offsetWidth;
       const itemHeight = measure.offsetHeight;
       if (!itemWidth || !itemHeight) return;
-      const rawColumns = Math.max(1, Math.ceil(wrapper.clientWidth / itemWidth) + 1);
-      const columns = Math.ceil(rawColumns / 8) * 8;
-      const minRows = Math.max(3, Math.ceil(wrapper.clientHeight / itemHeight) + 1);
-      const rowsForItems = Math.ceil(items.length / (columns * 0.58));
-      const totalRows = Math.ceil(Math.max(minRows, rowsForItems) / 3) * 3;
-      const count = totalRows * columns;
+      const columns = Math.max(1, Math.ceil(wrapper.clientWidth / itemWidth) + 1);
+      const rows = Math.max(1, Math.ceil(wrapper.clientHeight / itemHeight) + 1);
+      const count = Math.ceil(Math.max(columns * rows, items.length) / columns) * columns;
       setLayout((prev) => (prev && prev.columns === columns && prev.count === count ? prev : { columns, count }));
     };
 
@@ -412,64 +378,23 @@ const EndlessImageWall = ({
   const renderPhotoGrid = (ref: React.RefObject<HTMLDivElement | null>) => (
     <div ref={ref} className="absolute inset-0 will-change-transform">
       {layout &&
-        Array.from({ length: 4 }, (_, listIndex) => {
-          let visibleCount = 0;
-          for (let l = 0; l < listIndex; l++) {
-            for (let i = 0; i < layout.count; i++) {
-              const col = i % layout.columns;
-              const row = Math.floor(i / layout.columns) % 3;
-              const pattern = ROW_VISIBILITY_PATTERN[row] || ROW_VISIBILITY_PATTERN[0];
-              if (pattern[col % pattern.length] === 1) visibleCount++;
-            }
-          }
-
-          return (
-            <div
-              key={listIndex}
-              aria-hidden={listIndex > 0 || undefined}
-              className="absolute top-0 left-0 grid"
-              style={{ gridTemplateColumns: `repeat(${layout.columns}, auto)` }}
-            >
-              {Array.from({ length: layout.count }, (_, index) => {
-                const col = index % layout.columns;
-                const row = Math.floor(index / layout.columns) % 3;
-                const colPatternIndex = col % 8;
-                const pattern = ROW_VISIBILITY_PATTERN[row] || ROW_VISIBILITY_PATTERN[0];
-                const isVisible = pattern[colPatternIndex] === 1;
-
-                if (!isVisible) {
-                  return (
-                    <div
-                      key={index}
-                      aria-hidden="true"
-                      className={cn(itemClassName, "pointer-events-none opacity-0")}
-                    />
-                  );
-                }
-
-                const currentItemIndex = visibleCount % items.length;
-                visibleCount++;
-                const key = `${row}-${colPatternIndex}`;
-                const xOffset = ROW_X_OFFSETS[row] || "";
-                const microOffset = TILE_MICRO_OFFSETS[key] || "";
-
-                return (
-                  <div
-                    key={index}
-                    className={cn(
-                      itemClassName,
-                      "transition-transform duration-300",
-                      xOffset,
-                      microOffset
-                    )}
-                  >
-                    {renderItem(items[currentItemIndex], currentItemIndex)}
-                  </div>
-                );
-              })}
-            </div>
-          );
-        })}
+        Array.from({ length: 4 }, (_, listIndex) => (
+          <div
+            key={listIndex}
+            aria-hidden={listIndex > 0 || undefined}
+            className="absolute top-0 left-0 grid"
+            style={{ gridTemplateColumns: `repeat(${layout.columns}, auto)` }}
+          >
+            {Array.from({ length: layout.count }, (_, index) => {
+              const currentItemIndex = index % items.length;
+              return (
+                <div key={index} className={itemClassName}>
+                  {renderItem(items[currentItemIndex], currentItemIndex)}
+                </div>
+              );
+            })}
+          </div>
+        ))}
     </div>
   );
 
