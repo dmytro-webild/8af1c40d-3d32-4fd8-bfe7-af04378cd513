@@ -40,13 +40,13 @@ const FooterMinimal = ({
 }) => {
   return (
     <footer data-section="footer" aria-label="Site footer" className="relative w-full py-20">
-      <div className="flex flex-col w-content-width mx-auto px-10 pb-5 rounded-lg">
-        <AutoFillText className="font-bold uppercase tracking-tight" paddingY="py-5">{brand}</AutoFillText>
+      <div className="flex flex-col gap-6 w-content-width mx-auto pb-5 rounded-lg">
+        <AutoFillText className="font-bold uppercase tracking-[-0.025em]" paddingY="py-5">{brand}</AutoFillText>
 
-        <div className="flex flex-col gap-3 items-center justify-between md:flex-row">
-          <div className="text-base">{copyright}</div>
+        <div className="flex flex-col gap-4 items-center justify-between md:flex-row">
+          <div className="text-sm">{copyright}</div>
           {socialLinks && socialLinks.length > 0 && (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 shrink-0">
               {socialLinks.map((link, index) => (
                 <SocialLinkItem key={index} icon={link.icon} href={link.href} onClick={link.onClick} />
               ))}

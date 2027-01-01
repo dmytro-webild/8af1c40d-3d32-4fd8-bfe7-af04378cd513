@@ -16,8 +16,12 @@ export type WeightShiftHeadingProps = {
   inlineLetters?: boolean;
   applyFontWeight?: boolean;
   lockLetterWidth?: boolean;
+  isFixed?: boolean;
+  letterGap?: string;
   className?: string;
 };
+
+const WEIGHT_STEP = 10;
 
 const WeightShiftHeading = ({
   lines,
@@ -29,6 +33,8 @@ const WeightShiftHeading = ({
   inlineLetters = false,
   applyFontWeight = false,
   lockLetterWidth = false,
+  isFixed = false,
+  letterGap,
   className,
 }: WeightShiftHeadingProps) => {
   const ref = useRef<HTMLElement>(null);
@@ -40,17 +46,26 @@ const WeightShiftHeading = ({
     const letters = Array.from(el.querySelectorAll<HTMLElement>("[data-letter]"), (node) => ({ node, x: 0, y: 0, heat: 0, written: -1 }));
     const focus = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0, on: false };
+    let box = { left: 0, top: 0, width: 1, height: 1 };
     let width = 1;
     let height = 1;
     let size = 16;
     let time = 0;
     let last = 0;
     let frame = 0;
+    let scrollRaf = 0;
+    let visible = false;
+
+    const updateBox = () => {
+      const rect = el.getBoundingClientRect();
+      box = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+    };
 
     const measure = () => {
       width = el.offsetWidth;
       height = el.offsetHeight;
       size = parseFloat(getComputedStyle(el).fontSize);
+      updateBox();
       letters.forEach((letter) => {
         letter.x = letter.node.offsetLeft + letter.node.offsetWidth / 2;
         letter.y = letter.node.offsetTop + letter.node.offsetHeight / 2;
@@ -58,6 +73,10 @@ const WeightShiftHeading = ({
     };
 
     const draw = (now: number) => {
+      if (!visible || document.hidden) {
+        frame = 0;
+        return;
+      }
       frame = requestAnimationFrame(draw);
       const delta = Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -70,7 +89,8 @@ const WeightShiftHeading = ({
       letters.forEach((letter) => {
         const near = Math.max(0, 1 - Math.hypot(letter.x - focus.x, (letter.y - focus.y) * 1.3) / (reach * size));
         letter.heat += (near * near * (3 - 2 * near) - letter.heat) * (1 - Math.exp(-delta * 12));
-        const weight = Math.round(min + (max - min) * letter.heat);
+        const raw = min + (max - min) * letter.heat;
+        const weight = Math.max(min, Math.min(max, Math.round(raw / WEIGHT_STEP) * WEIGHT_STEP));
         if (weight === letter.written) return;
         letter.written = weight;
         letter.node.style.fontVariationSettings = `"wght" ${weight}`;
@@ -82,7 +102,6 @@ const WeightShiftHeading = ({
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
-      const box = el.getBoundingClientRect();
       pointer.x = event.clientX - box.left;
       pointer.y = event.clientY - box.top;
       pointer.on = pointer.x > -size && pointer.y > -size && pointer.x < box.width + size && pointer.y < box.height + size;
@@ -91,27 +110,54 @@ const WeightShiftHeading = ({
       pointer.on = false;
     };
 
-    const view = new IntersectionObserver(([entry]) => {
+    const onScroll = () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        updateBox();
+      });
+    };
+
+    const onVisibility = () => {
       cancelAnimationFrame(frame);
-      last = performance.now();
-      if (entry.isIntersecting) frame = requestAnimationFrame(draw);
+      frame = 0;
+      if (visible && !document.hidden) {
+        last = performance.now();
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    const view = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (visible && !document.hidden) {
+        updateBox();
+        last = performance.now();
+        frame = requestAnimationFrame(draw);
+      }
     });
     view.observe(el);
     measure();
     document.fonts.ready.then(measure).catch(() => {});
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", measure, { passive: true });
+    if (!isFixed) window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       cancelAnimationFrame(frame);
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
       view.disconnect();
       window.removeEventListener("resize", measure);
+      if (!isFixed) window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
       letters.forEach(({ node }) => node.removeAttribute("style"));
     };
-  }, [text, min, max, reach, speed, applyFontWeight]);
+  }, [text, min, max, reach, speed, applyFontWeight, isFixed]);
 
   return (
     <Tag
@@ -119,7 +165,11 @@ const WeightShiftHeading = ({
         ref.current = node;
       }}
       aria-label={lines.join(" ")}
-      className={cn("relative leading-none tracking-tight whitespace-nowrap max-w-full overflow-visible", className)}
+      className={cn(
+        "relative leading-none whitespace-nowrap max-w-full overflow-visible",
+        lockLetterWidth && letterGap ? "tracking-normal" : "tracking-tight",
+        className,
+      )}
     >
       {lines.map((line, i) => (
         <em
@@ -128,13 +178,18 @@ const WeightShiftHeading = ({
           className={cn(
             "not-italic whitespace-nowrap",
             lockLetterWidth ? "flex leading-[inherit]" : "block",
+            lockLetterWidth && letterGap && "tracking-normal",
           )}
         >
           {Array.from(line, (letter, k) => {
             const char = letter === " " ? "\u00A0" : letter;
             if (lockLetterWidth) {
               return (
-                <span key={`${line}-${i}-${letter}-${k}`} className="grid shrink-0">
+                <span
+                  key={`${line}-${i}-${letter}-${k}`}
+                  className="grid shrink-0"
+                  style={letterGap && k > 0 ? { marginLeft: letterGap } : undefined}
+                >
                   <span
                     aria-hidden="true"
                     className="invisible col-start-1 row-start-1 select-none"

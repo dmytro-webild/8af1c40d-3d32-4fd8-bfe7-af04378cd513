@@ -176,6 +176,9 @@ const InteractivePixelGrid = ({
 
     const onMove = (e: PointerEvent) => {
       if (!visible || document.hidden) return;
+      if (e.buttons > 0) return;
+      const eventTarget = e.target as Element | null;
+      if (eventTarget?.closest?.('[data-section="photo-wall"]')) return;
       const mx = e.clientX - rectLeft;
       const my = e.clientY - rectTop;
       if (mx < 0 || my < 0 || mx >= width || my >= height) return;

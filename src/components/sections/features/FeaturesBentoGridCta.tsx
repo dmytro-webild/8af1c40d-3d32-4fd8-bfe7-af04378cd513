@@ -102,7 +102,7 @@ const defaultTagsMap: Record<string, string[]> = {
   "COMMERCIAL": ["TV COMMERCIALS", "BRAND FILMS", "FILM & DIGITAL FORMATS", "SHOOTING ON FILM"],
   "TVC": ["TV COMMERCIALS", "BRAND FILMS", "SHORT FILMS", "SHOOTING ON FILM"],
   "FILM": ["SHORT FILM PRODUCTION", "DIRECTOR COLLABORATION", "SHORT FILMS", "SCRIPT DEVELOPMENT"],
-  "FASHION": ["COVER STORIES", "EDITORIAL PHOTOGRAPHY", "model casting", "PARIS & MILAN PRODUCTION"],
+  "FASHION": ["COVER STORIES", "EDITORIAL PHOTOGRAPHY", "MODEL CASTING", "PARIS & MILAN PRODUCTION"],
   "LUXURY": ["MUSIC VIDEOS", "LOCAL DIRECTORS", "VISUAL DEVELOPMENT", "IN-HOUSE POST-PRODUCTION"],
   "MUSIC": ["MUSIC VIDEOS", "LOCAL DIRECTORS", "VISUAL DEVELOPMENT", "IN-HOUSE POST-PRODUCTION"],
 };
@@ -154,7 +154,7 @@ const FeaturesBentoGridCta = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="px-3.5 py-1 text-xs font-mono font-semibold tracking-widest card rounded-full w-fit uppercase text-foreground/80"
+            className="px-3.5 py-1 text-xs font-mono font-semibold tracking-[0.14em] card rounded-full w-fit uppercase text-foreground/80"
           >
             <p>{tag}</p>
           </motion.div>
@@ -165,7 +165,7 @@ const FeaturesBentoGridCta = ({
             variant={textAnimation}
             gradientText={true}
             tag="h2"
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[1.08] pb-[0.1em] -mb-[0.1em]"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-[-0.025em] leading-[1.05] text-balance pb-[0.1em] -mb-[0.1em]"
           />
 
           {/* Intro Paragraph */}
@@ -174,7 +174,7 @@ const FeaturesBentoGridCta = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-base sm:text-lg md:text-xl font-normal text-foreground/75 leading-relaxed max-w-3xl text-balance"
+            className="text-base sm:text-lg font-normal text-foreground/75 leading-relaxed max-w-2xl text-balance"
           >
             {description}
           </motion.p>
@@ -185,7 +185,7 @@ const FeaturesBentoGridCta = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-mono tracking-wider text-foreground/60 uppercase"
+            className="flex flex-wrap items-center justify-center gap-3 pt-1 text-xs font-mono font-medium tracking-[0.14em] text-foreground/60 uppercase"
           >
             <span>PARIS</span>
             <span className="text-foreground/30">•</span>
@@ -196,11 +196,11 @@ const FeaturesBentoGridCta = ({
         </div>
 
         {/* Apple Editorial Domain Filter Pills */}
-        <div className="flex flex-wrap justify-center items-center gap-2 md:gap-3 p-1.5 card rounded max-w-fit mx-auto">
+        <div className="flex flex-wrap justify-center items-center gap-2 md:gap-2.5 p-1.5 card rounded max-w-fit mx-auto">
           <button
             onClick={() => setActiveTab("all")}
             className={cls(
-              "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-[background-color,color,box-shadow] duration-300 cursor-pointer",
+              "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.08em] transition-[background-color,color,box-shadow] duration-300 cursor-pointer",
               activeTab === "all"
                 ? "bg-foreground text-background shadow-md"
                 : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
@@ -216,7 +216,7 @@ const FeaturesBentoGridCta = ({
                 key={feature.title}
                 onClick={() => setActiveTab(idx)}
                 className={cls(
-                  "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-[background-color,color,box-shadow] duration-300 cursor-pointer flex items-center gap-1.5",
+                  "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.08em] transition-[background-color,color,box-shadow] duration-300 cursor-pointer flex items-center gap-1.5",
                   activeTab === idx
                     ? "bg-foreground text-background shadow-md"
                     : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
@@ -298,7 +298,7 @@ const FeaturesBentoGridCta = ({
                       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
 
                       {/* Bottom Corner Tag */}
-                      <div className="absolute bottom-4 left-4 z-10 hidden sm:flex items-center gap-2 text-white/80 text-xs font-mono tracking-widest uppercase">
+                      <div className="absolute bottom-4 left-4 z-10 hidden sm:flex items-center gap-2 text-white/80 text-xs font-mono font-medium tracking-[0.14em] uppercase">
                         <span>PARIS & MILAN STUDIO</span>
                       </div>
                     </div>
@@ -312,7 +312,7 @@ const FeaturesBentoGridCta = ({
                     >
                       {/* Number Identifier */}
                       <div className="flex items-center justify-between">
-                        <span className="text-4xl md:text-6xl font-light font-mono text-foreground/30 group-hover:text-foreground/60 transition-colors duration-500">
+                        <span className="text-4xl md:text-5xl font-light font-mono tracking-tight text-foreground/30 group-hover:text-foreground/60 transition-colors duration-500">
                           {numStr}
                         </span>
                         <div className="p-2 card rounded-full text-foreground/60">
@@ -322,24 +322,24 @@ const FeaturesBentoGridCta = ({
 
                       {/* Title & Description */}
                       <div className="flex flex-col gap-3">
-                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight uppercase leading-snug">
+                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.02em] uppercase leading-[1.15]">
                           {feature.title}
                         </h3>
-                        <p className="text-base sm:text-lg font-normal text-foreground/75 leading-relaxed">
+                        <p className="text-base font-normal text-foreground/75 leading-relaxed">
                           {feature.description}
                         </p>
                       </div>
 
                       {/* Capability Tags */}
-                      <div className="flex flex-col gap-2 pt-2 border-t border-foreground/10">
-                        <span className="text-[11px] font-mono uppercase tracking-widest text-foreground/50">
+                      <div className="flex flex-col gap-2.5 pt-4 border-t border-foreground/10">
+                        <span className="text-xs font-mono font-medium uppercase tracking-[0.14em] text-foreground/55">
                           PRODUCTION SCOPE
                         </span>
                         <div className="flex flex-wrap gap-2">
                           {tags.map((t) => (
                             <span
                               key={t}
-                              className="px-3 py-1 card rounded-full text-xs font-mono uppercase text-foreground/80"
+                              className="px-3 py-1 card rounded-full text-xs font-mono tracking-[0.06em] uppercase text-foreground/80"
                             >
                               {t}
                             </span>
