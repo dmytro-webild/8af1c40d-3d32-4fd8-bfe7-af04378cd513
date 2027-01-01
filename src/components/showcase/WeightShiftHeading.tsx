@@ -8,16 +8,30 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 export type WeightShiftHeadingProps = {
   lines: string[];
-  as?: "h1" | "h2" | "h3" | "p";
+  as?: "h1" | "h2" | "h3" | "p" | "span";
   min?: number;
   max?: number;
   reach?: number;
   speed?: number;
+  inlineLetters?: boolean;
+  applyFontWeight?: boolean;
+  lockLetterWidth?: boolean;
   className?: string;
 };
 
-const WeightShiftHeading = ({ lines, as: Tag = "h1", min = 200, max = 900, reach = 2.2, speed = 1, className }: WeightShiftHeadingProps) => {
-  const ref = useRef<HTMLHeadingElement>(null);
+const WeightShiftHeading = ({
+  lines,
+  as: Tag = "h1",
+  min = 200,
+  max = 900,
+  reach = 2.2,
+  speed = 1,
+  inlineLetters = false,
+  applyFontWeight = false,
+  lockLetterWidth = false,
+  className,
+}: WeightShiftHeadingProps) => {
+  const ref = useRef<HTMLElement>(null);
   const text = lines.join("\n");
 
   useEffect(() => {
@@ -60,6 +74,9 @@ const WeightShiftHeading = ({ lines, as: Tag = "h1", min = 200, max = 900, reach
         if (weight === letter.written) return;
         letter.written = weight;
         letter.node.style.fontVariationSettings = `"wght" ${weight}`;
+        if (applyFontWeight) {
+          letter.node.style.fontWeight = String(weight);
+        }
       });
     };
 
@@ -94,15 +111,59 @@ const WeightShiftHeading = ({ lines, as: Tag = "h1", min = 200, max = 900, reach
       document.documentElement.removeEventListener("pointerleave", onLeave);
       letters.forEach(({ node }) => node.removeAttribute("style"));
     };
-  }, [text, min, max, reach, speed]);
+  }, [text, min, max, reach, speed, applyFontWeight]);
 
   return (
-    <Tag ref={ref} aria-label={lines.join(" ")} className={cn("relative leading-none tracking-tight whitespace-nowrap max-w-full overflow-visible", className)}>
+    <Tag
+      ref={(node: HTMLElement | null) => {
+        ref.current = node;
+      }}
+      aria-label={lines.join(" ")}
+      className={cn("relative leading-none tracking-tight whitespace-nowrap max-w-full overflow-visible", className)}
+    >
       {lines.map((line, i) => (
-        <em key={i} aria-hidden="true" className="block not-italic whitespace-nowrap">
-          {Array.from(line, (letter, k) => (
-            <em key={k} data-letter className="not-italic inline-block min-w-[0.2em]">{letter === " " ? "\u00A0" : letter}</em>
-          ))}
+        <em
+          key={`${line}-${i}`}
+          aria-hidden="true"
+          className={cn(
+            "not-italic whitespace-nowrap",
+            lockLetterWidth ? "flex leading-[inherit]" : "block",
+          )}
+        >
+          {Array.from(line, (letter, k) => {
+            const char = letter === " " ? "\u00A0" : letter;
+            if (lockLetterWidth) {
+              return (
+                <span key={`${line}-${i}-${letter}-${k}`} className="grid shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className="invisible col-start-1 row-start-1 select-none"
+                    style={{
+                      fontWeight: max,
+                      fontVariationSettings: `"wght" ${max}`,
+                    }}
+                  >
+                    {char}
+                  </span>
+                  <em
+                    data-letter
+                    className="not-italic col-start-1 row-start-1 text-center"
+                  >
+                    {char}
+                  </em>
+                </span>
+              );
+            }
+            return (
+              <em
+                key={`${line}-${i}-${letter}-${k}`}
+                data-letter
+                className={inlineLetters ? "not-italic" : "not-italic inline-block min-w-[0.2em]"}
+              >
+                {char}
+              </em>
+            );
+          })}
         </em>
       ))}
     </Tag>
