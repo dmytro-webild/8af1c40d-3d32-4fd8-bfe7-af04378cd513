@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
-import { Observer } from "gsap/Observer";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { motion, useScroll, useTransform, useSpring } from "motion/react";
 
-gsap.registerPlugin(Observer, ScrollTrigger);
-
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const WHEEL_SPEED = 0.75;
-const DRAG_SPEED = 1.25;
+const WHEEL_SPEED = 0.8;
+const DRAG_SPEED = 1.15;
+const INERTIA_MS = 140;
+const DRAG_THRESHOLD_PX = 3;
+const TOUCH_LOCK_PX = 6;
+const MAX_VELOCITY = 2.4;
+
+const mod = (n: number, m: number) => ((n % m) + m) % m;
 
 export interface EndlessImageWallProps {
   items?: ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never })[];
@@ -66,6 +68,17 @@ const DEFAULT_ITEMS: NonNullable<EndlessImageWallProps["items"]> = [
   { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797527377369-kyrwnw45.jpg?_wi=1" },
   { imageSrc: "https://storage.googleapis.com/webild/users/user_3NYIFiJ2O89RvTUHWn3q9ujUnym/uploaded-1797527377370-vl8e1egv.jpg?_wi=1" },
 ];
+
+interface WallLayout {
+  poolCols: number;
+  poolRows: number;
+  periodCols: number;
+  periodRows: number;
+  itemW: number;
+  itemH: number;
+  initialX: number;
+  initialY: number;
+}
 
 const OverlayHeadline = ({
   wrapperRef,
@@ -181,7 +194,9 @@ const EndlessImageWall = ({
   const collectionRef = useRef<HTMLDivElement>(null);
   const scaleRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
-  const [layout, setLayout] = useState<{ columns: number; count: number } | null>(null);
+  const [layout, setLayout] = useState<WallLayout | null>(null);
+
+  const hasVideo = useMemo(() => items.some((item) => Boolean(item.videoSrc)), [items]);
 
   let line1Text = centerHeadlineLine1;
   let line2Text = centerHeadlineLine2;
@@ -208,18 +223,47 @@ const EndlessImageWall = ({
 
     let rafId = 0;
     const update = () => {
-      const itemWidth = measure.offsetWidth;
-      const itemHeight = measure.offsetHeight;
-      if (!itemWidth || !itemHeight) return;
-      const columns = Math.max(1, Math.ceil(wrapper.clientWidth / itemWidth) + 1);
-      const rows = Math.max(
+      const rect = measure.getBoundingClientRect();
+      const itemW = rect.width;
+      const itemH = rect.height;
+      const wrapperW = wrapper.clientWidth;
+      const wrapperH = wrapper.clientHeight;
+      if (!itemW || !itemH || !wrapperW || !wrapperH) return;
+
+      const poolCols = Math.max(1, Math.ceil(wrapperW / itemW) + 1);
+      const poolRows = Math.max(1, Math.ceil(wrapperH / itemH) + 1);
+      const periodCols = poolCols;
+      const minPeriodRows = Math.max(
         1,
-        itemHeight * 4 >= wrapper.clientHeight - 1
-          ? 4
-          : Math.ceil(wrapper.clientHeight / itemHeight) + 1
+        itemH * 4 >= wrapperH - 1 ? 4 : Math.ceil(wrapperH / itemH) + 1
       );
-      const count = Math.ceil(Math.max(columns * rows, items.length) / columns) * columns;
-      setLayout((prev) => (prev && prev.columns === columns && prev.count === count ? prev : { columns, count }));
+      const periodRows = Math.ceil(Math.max(periodCols * minPeriodRows, items.length) / periodCols);
+
+      const tileW = periodCols * itemW;
+      const visibleRows = Math.max(1, Math.round(wrapperH / itemH));
+      const rawTargetY =
+        visibleRows % 2 === 0
+          ? (wrapperH - visibleRows * itemH) * 0.5
+          : (wrapperH - itemH) * 0.5;
+      const initialX = (wrapperW - tileW) * 0.5;
+      const initialY = rawTargetY >= 0 && rawTargetY < 1 ? -0.1 : rawTargetY;
+
+      setLayout((prev) => {
+        if (
+          prev &&
+          prev.poolCols === poolCols &&
+          prev.poolRows === poolRows &&
+          prev.periodCols === periodCols &&
+          prev.periodRows === periodRows &&
+          Math.abs(prev.itemW - itemW) < 0.5 &&
+          Math.abs(prev.itemH - itemH) < 0.5 &&
+          Math.abs(prev.initialX - initialX) < 0.5 &&
+          Math.abs(prev.initialY - initialY) < 0.5
+        ) {
+          return prev;
+        }
+        return { poolCols, poolRows, periodCols, periodRows, itemW, itemH, initialX, initialY };
+      });
     };
 
     const scheduleUpdate = () => {
@@ -239,283 +283,493 @@ const EndlessImageWall = ({
     };
   }, [items.length]);
 
+  // Preload any off-viewport unique photos during idle time so wrapping edges never flash or stall.
+  useEffect(() => {
+    if (!layout || hasVideo || items.length === 0) return;
+
+    const preloadHandles: HTMLImageElement[] = [];
+    let cancelled = false;
+    let idleId = 0;
+    let timeoutId = 0;
+
+    const runPreload = () => {
+      if (cancelled) return;
+      const visibleCount = layout.poolCols * layout.poolRows;
+      if (visibleCount >= items.length) return;
+      for (let i = 0; i < items.length; i++) {
+        const src = items[i].imageSrc;
+        if (!src) continue;
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+        preloadHandles.push(img);
+      }
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(runPreload, { timeout: 1200 });
+    } else {
+      timeoutId = setTimeout(runPreload, 300);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+      if (timeoutId) clearTimeout(timeoutId);
+      preloadHandles.length = 0;
+    };
+  }, [layout, hasVideo, items]);
+
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const collection = collectionRef.current;
     const scaleLayer = scaleRef.current;
-    if (!layout || !wrapper || !collection || !scaleLayer) return;
+    if (!layout || !wrapper || !collection || !scaleLayer || items.length === 0) return;
 
-    const lists = Array.from(scaleLayer.children) as HTMLElement[];
-    const firstItem = lists[0]?.firstElementChild as HTMLElement | null;
-    if (lists.length < 4 || !firstItem) return;
+    const { poolCols, poolRows, periodCols, periodRows, itemW, itemH, initialX, initialY } = layout;
+    const tileW = periodCols * itemW;
+    const tileH = periodRows * itemH;
+    const maxOffsetX = tileW * 3;
+    const maxOffsetY = tileH * 3;
 
-    let currentStatus = "loading";
-    const setStatus = (status: string) => {
-      if (currentStatus === status) return;
-      currentStatus = status;
-      wrapper.setAttribute("data-status", status);
+    const slotNodes = Array.from(collection.children) as HTMLElement[];
+    if (slotNodes.length !== poolCols * poolRows) return;
+
+    const slots = slotNodes.map((el, i) => ({
+      el,
+      cx: i % poolCols,
+      cy: Math.floor(i / poolCols),
+      img: el.querySelector("img"),
+      video: el.querySelector("video"),
+      worldCol: Number.NaN,
+      worldRow: Number.NaN,
+      itemIdx: Number.parseInt(el.dataset.itemIdx || "-1", 10),
+    }));
+
+    let targetX = initialX;
+    let targetY = initialY;
+    let displayX = initialX;
+    let displayY = initialY;
+    let lastMinCol = Number.NaN;
+    let lastMinRow = Number.NaN;
+
+    const getItemIndex = (worldCol: number, worldRow: number) =>
+      (mod(worldRow, periodRows) * periodCols + mod(worldCol, periodCols)) % items.length;
+
+    const updateSlotsForOffset = (x: number, y: number) => {
+      const minCol = Math.floor(-x / itemW);
+      const minRow = Math.floor(-y / itemH);
+      if (minCol === lastMinCol && minRow === lastMinRow) return;
+      lastMinCol = minCol;
+      lastMinRow = minRow;
+
+      for (let i = 0; i < slots.length; i++) {
+        const slot = slots[i];
+        const colOffset = mod(slot.cx - minCol, poolCols);
+        const rowOffset = mod(slot.cy - minRow, poolRows);
+        const worldCol = minCol + colOffset;
+        const worldRow = minRow + rowOffset;
+
+        if (worldCol !== slot.worldCol || worldRow !== slot.worldRow) {
+          slot.worldCol = worldCol;
+          slot.worldRow = worldRow;
+          slot.el.style.transform = `translate3d(${worldCol * itemW}px, ${worldRow * itemH}px, 0)`;
+
+          const nextIdx = getItemIndex(worldCol, worldRow);
+          if (nextIdx !== slot.itemIdx) {
+            slot.itemIdx = nextIdx;
+            const nextItem = items[nextIdx];
+            if (nextItem.imageSrc && slot.img) {
+              slot.img.src = nextItem.imageSrc;
+              slot.img.alt = `Team A Productions portfolio photo ${nextIdx + 1}`;
+            } else if (nextItem.videoSrc && slot.video) {
+              slot.video.src = nextItem.videoSrc;
+            }
+          }
+        }
+      }
     };
 
-    let observer: Observer | undefined;
-    let frame = 0;
-    let stopLoop: (() => void) | undefined;
+    const rebaseIfNeeded = () => {
+      let shifted = false;
+      if (Math.abs(displayX) > maxOffsetX) {
+        const shiftX = Math.trunc(displayX / tileW) * tileW;
+        displayX -= shiftX;
+        targetX -= shiftX;
+        shifted = true;
+      }
+      if (Math.abs(displayY) > maxOffsetY) {
+        const shiftY = Math.trunc(displayY / tileH) * tileH;
+        displayY -= shiftY;
+        targetY -= shiftY;
+        shifted = true;
+      }
+      if (shifted) {
+        lastMinCol = Number.NaN;
+        lastMinRow = Number.NaN;
+      }
+    };
 
-    const ctx = gsap.context(() => {
-      const tileWidth = lists[0].offsetWidth;
-      const tileHeight = lists[0].offsetHeight;
+    const applyTransform = () => {
+      rebaseIfNeeded();
+      updateSlotsForOffset(displayX, displayY);
+      collection.style.transform = `translate3d(${displayX}px, ${displayY}px, 0)`;
+    };
 
-      gsap.set(lists[1], { xPercent: 100 });
-      gsap.set(lists[2], { yPercent: 100 });
-      gsap.set(lists[3], { xPercent: 100, yPercent: 100 });
+    applyTransform();
 
-      const wrapX = gsap.utils.wrap(-tileWidth, 0);
-      const wrapY = gsap.utils.wrap(-tileHeight, 0);
+    // Pointer / drag state (zero React re-renders)
+    let activePointerId: number | null = null;
+    let activePointerType = "mouse";
+    let gestureLock: "pending" | "horizontal" | "vertical" | "both" = "pending";
+    let isDragging = false;
+    let dragActiveUI = false;
+    let startX = 0;
+    let startY = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let lastMoveTime = 0;
+    let velocityX = 0;
+    let velocityY = 0;
 
-      const visibleRows = Math.max(1, Math.round(wrapper.clientHeight / firstItem.offsetHeight));
-      const rawTargetY =
-        visibleRows % 2 === 0
-          ? (wrapper.clientHeight - visibleRows * firstItem.offsetHeight) * 0.5
-          : (wrapper.clientHeight - firstItem.offsetHeight) * 0.5;
-      let targetX = (wrapper.clientWidth - tileWidth) * 0.5;
-      let targetY = rawTargetY >= 0 && rawTargetY < 1 ? -0.1 : rawTargetY;
-      let displayX = targetX;
-      let displayY = targetY;
+    let visible = true;
+    let rafId = 0;
+    let lastFrameTime = 0;
 
-      const applyTransform = () => {
-        collection.style.transform = `translate3d(${wrapX(displayX)}px, ${wrapY(displayY)}px, 0)`;
-      };
-      applyTransform();
+    const setDragUI = (active: boolean) => {
+      if (dragActiveUI === active) return;
+      dragActiveUI = active;
+      wrapper.style.cursor = active ? "grabbing" : "";
+      collection.style.pointerEvents = active ? "none" : "";
+    };
 
-      let visible = false;
-      let isDragging = false;
-      let tickerActive = false;
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastFrameTime = 0;
+    };
 
-      const step = (_time: number, delta: number) => {
-        if (!visible || document.hidden) {
-          stopTicker();
-          return;
-        }
-        const dt = Math.min(delta, 64);
-        if (drift && !isDragging) {
-          const distance = (drift * dt) / 1000;
-          targetX -= distance;
-          targetY -= distance * 0.6;
-        }
+    const tick = (now: number) => {
+      rafId = 0;
+      if (!visible || document.hidden) {
+        lastFrameTime = 0;
+        return;
+      }
 
-        const k = 1 - Math.exp(-dt * 0.006);
-        const dx = targetX - displayX;
-        const dy = targetY - displayY;
-        displayX += dx * k;
-        displayY += dy * k;
+      const dt = lastFrameTime ? Math.min(now - lastFrameTime, 64) : 16.67;
+      lastFrameTime = now;
 
-        if (!drift && !isDragging && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
-          displayX = targetX;
-          displayY = targetY;
-          applyTransform();
-          stopTicker();
-          return;
-        }
-
+      if (isDragging) {
+        // Lock grid directly to pointer while dragging for instant, zero-lag response.
+        displayX = targetX;
+        displayY = targetY;
         applyTransform();
-      };
+        return;
+      }
 
-      const startTicker = () => {
-        if (tickerActive || !visible || document.hidden) return;
-        tickerActive = true;
-        gsap.ticker.add(step);
-      };
+      if (drift) {
+        const distance = (drift * dt) / 1000;
+        targetX -= distance;
+        targetY -= distance * 0.6;
+      }
 
-      const stopTicker = () => {
-        if (!tickerActive) return;
-        tickerActive = false;
-        gsap.ticker.remove(step);
-      };
+      const k = 1 - Math.exp(-dt * 0.011);
+      const dx = targetX - displayX;
+      const dy = targetY - displayY;
+      displayX += dx * k;
+      displayY += dy * k;
 
-      const handleMovement = (self: Observer, axis: "x" | "y") => {
-        const isWheel = self.event.type === "wheel";
-        const isTouch = self.event.type.startsWith("touch") || (self.event as PointerEvent).pointerType === "touch";
+      const settled = !drift && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05;
+      if (settled) {
+        displayX = targetX;
+        displayY = targetY;
+        applyTransform();
+        lastFrameTime = 0;
+        return;
+      }
 
-        // Prevent scroll interference during vertical swiping/scrolling if not capturing scroll
-        if (!captureScroll && (isTouch || isWheel)) {
-          const absX = Math.abs(self.deltaX);
-          const absY = Math.abs(self.deltaY);
-          if (absY > absX && axis === "x") return;
-          if (axis === "y") return;
+      applyTransform();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const ensureLoop = () => {
+      if (rafId || !visible || document.hidden) return;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const endDrag = (applyInertia: boolean) => {
+      if (activePointerId !== null && wrapper.hasPointerCapture(activePointerId)) {
+        try {
+          wrapper.releasePointerCapture(activePointerId);
+        } catch {
+          // ignore if capture already released
         }
-
-        const delta = gsap.utils.clamp(-60, 60, (axis === "x" ? self.deltaX : self.deltaY) * (isWheel ? WHEEL_SPEED : DRAG_SPEED));
-        if (axis === "x") {
-          targetX += isWheel ? -delta : delta;
-        } else {
-          targetY += isWheel ? -delta : delta;
+      }
+      if (applyInertia && dragActiveUI) {
+        const allowX = gestureLock === "both" || gestureLock === "horizontal";
+        const allowY = gestureLock === "both" || gestureLock === "vertical" || captureScroll;
+        const stale = performance.now() - lastMoveTime > 90;
+        if (!stale) {
+          if (allowX) targetX += velocityX * INERTIA_MS;
+          if (allowY) targetY += velocityY * INERTIA_MS;
         }
-        startTicker();
+      }
+      activePointerId = null;
+      gestureLock = "pending";
+      isDragging = false;
+      velocityX = 0;
+      velocityY = 0;
+      setDragUI(false);
+      ensureLoop();
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      activePointerId = e.pointerId;
+      activePointerType = e.pointerType;
+      startX = e.clientX;
+      startY = e.clientY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastMoveTime = performance.now();
+      velocityX = 0;
+      velocityY = 0;
+
+      if (e.pointerType === "touch") {
+        gestureLock = captureScroll ? "both" : "pending";
+        isDragging = captureScroll;
+      } else {
+        gestureLock = "both";
+        isDragging = true;
+        // Stop any residual coast cleanly when grabbing the wall.
+        targetX = displayX;
+        targetY = displayY;
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (activePointerId === null || e.pointerId !== activePointerId) return;
+
+      const totalDx = e.clientX - startX;
+      const totalDy = e.clientY - startY;
+
+      if (gestureLock === "pending") {
+        if (Math.abs(totalDx) < TOUCH_LOCK_PX && Math.abs(totalDy) < TOUCH_LOCK_PX) return;
+        if (Math.abs(totalDy) > Math.abs(totalDx)) {
+          // Yield completely to native vertical page scroll.
+          gestureLock = "vertical";
+          isDragging = false;
+          activePointerId = null;
+          return;
+        }
+        gestureLock = "horizontal";
+        isDragging = true;
+        targetX = displayX;
+        targetY = displayY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        lastMoveTime = performance.now();
+      }
+
+      if (!dragActiveUI && Math.hypot(totalDx, totalDy) >= DRAG_THRESHOLD_PX) {
+        setDragUI(true);
+        if (activePointerType === "mouse" && !wrapper.hasPointerCapture(e.pointerId)) {
+          try {
+            wrapper.setPointerCapture(e.pointerId);
+          } catch {
+            // ignore synthetic events
+          }
+        }
+      }
+
+      // Avoid waking the background pixel-grid canvas listener while dragging opaque photos.
+      if (dragActiveUI) {
+        e.stopPropagation();
+      }
+
+      const now = performance.now();
+      const dt = Math.max(1, now - lastMoveTime);
+      const dx = (e.clientX - lastX) * DRAG_SPEED;
+      const dy = (e.clientY - lastY) * DRAG_SPEED;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastMoveTime = now;
+
+      if (gestureLock === "both" || gestureLock === "horizontal") {
+        targetX += dx;
+        const instVx = Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, dx / dt));
+        velocityX = velocityX * 0.45 + instVx * 0.55;
+      }
+      if (gestureLock === "both" || captureScroll) {
+        targetY += dy;
+        const instVy = Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, dy / dt));
+        velocityY = velocityY * 0.45 + instVy * 0.55;
+      }
+
+      ensureLoop();
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (activePointerId !== e.pointerId) return;
+      endDrag(true);
+    };
+
+    const onPointerCancel = (e: PointerEvent) => {
+      if (activePointerId !== e.pointerId) return;
+      endDrag(false);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (captureScroll) {
+        e.preventDefault();
+        targetX -= e.deltaX * WHEEL_SPEED;
+        targetY -= e.deltaY * WHEEL_SPEED;
+        ensureLoop();
+        return;
+      }
+      // Passive listener: only pan horizontally for horizontal trackpad swipes; vertical scroll stays untouched.
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 0) {
+        targetX -= e.deltaX * WHEEL_SPEED;
+        ensureLoop();
+      }
+    };
+
+    const viewObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && (drift || Math.abs(targetX - displayX) >= 0.05 || Math.abs(targetY - displayY) >= 0.05)) {
+        ensureLoop();
+      } else if (!visible) {
+        stopLoop();
+      }
+    });
+    viewObserver.observe(wrapper);
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (visible && (drift || Math.abs(targetX - displayX) >= 0.05 || Math.abs(targetY - displayY) >= 0.05)) {
+        ensureLoop();
+      }
+    };
+
+    wrapper.addEventListener("pointerdown", onPointerDown, { passive: true });
+    wrapper.addEventListener("pointermove", onPointerMove, { passive: true });
+    wrapper.addEventListener("pointerup", onPointerUp, { passive: true });
+    wrapper.addEventListener("pointercancel", onPointerCancel, { passive: true });
+    wrapper.addEventListener("lostpointercapture", onPointerCancel, { passive: true });
+    wrapper.addEventListener("wheel", onWheel, { passive: !captureScroll });
+    document.addEventListener("visibilitychange", onVisibility);
+
+    // One-time radial entrance reveal (uses lightweight IntersectionObserver instead of ScrollTrigger).
+    let introPlayed = false;
+    let introObserver: IntersectionObserver | undefined;
+    const ctx = gsap.context(() => {
+      const playIntro = () => {
+        if (introPlayed) return;
+        introPlayed = true;
+        const tiles = collection.querySelectorAll<HTMLElement>("[data-tile]");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !tiles.length) return;
+        const centerX = wrapper.clientWidth / 2;
+        const centerY = wrapper.clientHeight / 2;
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const distances = Array.from(tiles, (tile) => {
+          const rect = tile.getBoundingClientRect();
+          return Math.hypot(
+            rect.left - wrapperRect.left + rect.width / 2 - centerX,
+            rect.top - wrapperRect.top + rect.height / 2 - centerY
+          );
+        });
+        const maxDistance = Math.max(...distances, 1);
+
+        gsap
+          .timeline()
+          .fromTo(
+            tiles,
+            { autoAlpha: 0, scale: 0.6 },
+            {
+              autoAlpha: 1,
+              scale: 1,
+              duration: 1.1,
+              ease: "expo.out",
+              stagger: (index) => (distances[index] / maxDistance) * 0.65,
+              clearProps: "transform,opacity,visibility",
+            }
+          )
+          .fromTo(
+            scaleLayer,
+            { scale: 1.15 },
+            { scale: 1, duration: 1.8, ease: "expo.out", clearProps: "transform" },
+            0
+          );
       };
 
-      observer = Observer.create({
-        target: wrapper,
-        type: "wheel,touch,pointer",
-        preventDefault: captureScroll,
-        dragMinimum: 3,
-        onPress: (self) => {
-          isDragging = true;
-          const isTouch = self.event.type.startsWith("touch") || (self.event as PointerEvent).pointerType === "touch";
-          if (!isTouch) setStatus("dragging");
-        },
-        onDragStart: (self) => {
-          isDragging = true;
-          const isTouch = self.event.type.startsWith("touch") || (self.event as PointerEvent).pointerType === "touch";
-          if (!isTouch || Math.abs(self.deltaX) >= Math.abs(self.deltaY)) {
-            setStatus("dragging");
+      introObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            playIntro();
+            introObserver?.disconnect();
           }
         },
-        onRelease: () => {
-          isDragging = false;
-          setStatus("idle");
-          startTicker();
-        },
-        onStop: () => {
-          isDragging = false;
-          setStatus("idle");
-        },
-        onChangeX: (self) => handleMovement(self, "x"),
-        onChangeY: (self) => handleMovement(self, "y"),
-      });
-
-      const view = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible && (drift || Math.abs(targetX - displayX) >= 0.05 || Math.abs(targetY - displayY) >= 0.05)) {
-          startTicker();
-        } else if (!visible) {
-          stopTicker();
-        }
-      });
-      view.observe(wrapper);
-
-      const onVisibility = () => {
-        if (document.hidden) {
-          stopTicker();
-        } else if (visible && (drift || Math.abs(targetX - displayX) >= 0.05 || Math.abs(targetY - displayY) >= 0.05)) {
-          startTicker();
-        }
-      };
-      document.addEventListener("visibilitychange", onVisibility);
-
-      stopLoop = () => {
-        stopTicker();
-        view.disconnect();
-        document.removeEventListener("visibilitychange", onVisibility);
-      };
-
-      const tiles = scaleLayer.querySelectorAll<HTMLElement>("[data-tile]");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !tiles.length) return;
-      const centerX = wrapper.clientWidth / 2;
-      const centerY = wrapper.clientHeight / 2;
-      const wrapperRect = wrapper.getBoundingClientRect();
-      const distances = Array.from(tiles, (tile) => {
-        const rect = tile.getBoundingClientRect();
-        return Math.hypot(rect.left - wrapperRect.left + rect.width / 2 - centerX, rect.top - wrapperRect.top + rect.height / 2 - centerY);
-      });
-      const maxDistance = Math.max(...distances, 1);
-
-      gsap
-        .timeline({ scrollTrigger: { trigger: wrapper, start: "top 80%", once: true } })
-        .fromTo(
-          tiles,
-          { autoAlpha: 0, scale: 0.6 },
-          {
-            autoAlpha: 1,
-            scale: 1,
-            duration: 1.2,
-            ease: "expo.out",
-            stagger: (index) => (distances[index] / maxDistance) * 0.8,
-            clearProps: "transform,opacity,visibility",
-          }
-        )
-        .fromTo(
-          scaleLayer,
-          { scale: 1.15 },
-          { scale: 1, duration: 2, ease: "expo.out", clearProps: "transform" },
-          0
-        );
+        { threshold: 0.05 }
+      );
+      introObserver.observe(wrapper);
     }, wrapper);
 
-    const onMouseLeave = () => {
-      setStatus("idle");
-      observer?.disable();
-      observer?.enable();
-    };
-
-    document.documentElement.addEventListener("mouseleave", onMouseLeave);
-    frame = requestAnimationFrame(() => setStatus("idle"));
+    const readyFrame = requestAnimationFrame(() => {
+      wrapper.setAttribute("data-status", "idle");
+      if (drift) ensureLoop();
+    });
 
     return () => {
-      cancelAnimationFrame(frame);
-      document.documentElement.removeEventListener("mouseleave", onMouseLeave);
-      stopLoop?.();
-      observer?.kill();
+      cancelAnimationFrame(readyFrame);
+      stopLoop();
+      setDragUI(false);
+      viewObserver.disconnect();
+      introObserver?.disconnect();
+      wrapper.removeEventListener("pointerdown", onPointerDown);
+      wrapper.removeEventListener("pointermove", onPointerMove);
+      wrapper.removeEventListener("pointerup", onPointerUp);
+      wrapper.removeEventListener("pointercancel", onPointerCancel);
+      wrapper.removeEventListener("lostpointercapture", onPointerCancel);
+      wrapper.removeEventListener("wheel", onWheel);
+      document.removeEventListener("visibilitychange", onVisibility);
       ctx.revert();
-      setStatus("loading");
+      wrapper.setAttribute("data-status", "loading");
     };
-  }, [layout, captureScroll, drift]);
-
-  const renderItem = (item: (typeof DEFAULT_ITEMS)[number], index: number, listIndex: number) => (
-    <div
-      data-tile
-      className="group/tile relative select-none w-full h-full card rounded-[var(--radius)] overflow-hidden [contain:layout_style_paint]"
-    >
-      {item.videoSrc ? (
-        <video src={item.videoSrc} className="w-full h-full object-cover pointer-events-none" autoPlay loop muted playsInline preload="metadata" />
-      ) : (
-        <img
-          src={item.imageSrc}
-          alt={`Team A Productions portfolio photo ${index + 1}`}
-          loading={listIndex === 0 ? "eager" : "lazy"}
-          fetchPriority={listIndex === 0 && index < 10 ? "high" : listIndex === 0 ? "auto" : "low"}
-          decoding="async"
-          draggable={false}
-          className="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover/tile:scale-[1.03]"
-        />
-      )}
-    </div>
-  );
+  }, [layout, captureScroll, drift, items]);
 
   const itemClassName = "flex items-center justify-center aspect-[3/4] w-[6.75em] sm:w-[7.5em] md:w-[18.75svh] p-1.5 md:p-2";
 
-  const renderPhotoGrid = (ref: React.RefObject<HTMLDivElement | null>) => (
-    <div
-      ref={ref}
-      className="absolute inset-0 will-change-transform group-data-[status=dragging]/wall:pointer-events-none"
-    >
-      <div ref={scaleRef} className="absolute inset-0">
-        {layout &&
-          Array.from({ length: 4 }, (_, listIndex) => (
-            <div
-              key={listIndex}
-              aria-hidden={listIndex > 0 || undefined}
-              className="absolute top-0 left-0 grid"
-              style={{ gridTemplateColumns: `repeat(${layout.columns}, auto)` }}
-            >
-              {Array.from({ length: layout.count }, (_, index) => {
-                const currentItemIndex = index % items.length;
-                return (
-                  <div key={index} className={itemClassName}>
-                    {renderItem(items[currentItemIndex], currentItemIndex, listIndex)}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-      </div>
-    </div>
-  );
+  const initialSlots = useMemo(() => {
+    if (!layout || items.length === 0) return [];
+    const { poolCols, poolRows, periodCols, periodRows, itemW, itemH, initialX, initialY } = layout;
+    const minCol = Math.floor(-initialX / itemW);
+    const minRow = Math.floor(-initialY / itemH);
+    const total = poolCols * poolRows;
+    return Array.from({ length: total }, (_, i) => {
+      const cx = i % poolCols;
+      const cy = Math.floor(i / poolCols);
+      const worldCol = minCol + mod(cx - minCol, poolCols);
+      const worldRow = minRow + mod(cy - minRow, poolRows);
+      const itemIdx = (mod(worldRow, periodRows) * periodCols + mod(worldCol, periodCols)) % items.length;
+      return {
+        key: `${cx}-${cy}`,
+        worldCol,
+        worldRow,
+        itemIdx,
+        isPriority: i < 10,
+      };
+    });
+  }, [layout, items.length]);
 
   return (
     <div
       ref={wrapperRef}
       data-status="loading"
       className={cn(
-        "group/wall relative w-full h-full min-h-[500px] overflow-clip isolate [contain:layout_style_paint] mask-[linear-gradient(to_bottom,transparent,black_8%,black_88%,transparent)] cursor-grab text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
+        "relative w-full h-full min-h-[500px] overflow-clip isolate [contain:layout_style_paint] mask-[linear-gradient(to_bottom,transparent,black_8%,black_88%,transparent)] cursor-grab select-none text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0",
         captureScroll ? "touch-none" : "touch-pan-y",
         className
       )}
@@ -545,7 +799,53 @@ const EndlessImageWall = ({
       )}
 
       {/* Main interactive photo grid backdrop */}
-      {renderPhotoGrid(collectionRef)}
+      <div ref={scaleRef} className="absolute inset-0">
+        <div ref={collectionRef} className="absolute inset-0 will-change-transform">
+          {layout &&
+            initialSlots.map((slot) => {
+              const item = items[slot.itemIdx];
+              return (
+                <div
+                  key={slot.key}
+                  data-item-idx={slot.itemIdx}
+                  className={cn(itemClassName, "absolute top-0 left-0")}
+                  style={{
+                    width: `${layout.itemW}px`,
+                    height: `${layout.itemH}px`,
+                    transform: `translate3d(${slot.worldCol * layout.itemW}px, ${slot.worldRow * layout.itemH}px, 0)`,
+                  }}
+                >
+                  <div
+                    data-tile
+                    className="group/tile relative select-none w-full h-full card rounded-[calc(var(--radius)*0.5)] overflow-hidden"
+                  >
+                    {item.videoSrc ? (
+                      <video
+                        src={item.videoSrc}
+                        className="w-full h-full object-cover pointer-events-none"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      <img
+                        src={item.imageSrc}
+                        alt={`Team A Productions portfolio photo ${slot.itemIdx + 1}`}
+                        loading="eager"
+                        fetchPriority={slot.isPriority ? "high" : "auto"}
+                        decoding="async"
+                        draggable={false}
+                        className="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover/tile:scale-[1.03]"
+                      />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+        </div>
+      </div>
 
       {/* Optional headline text layer (only rendered when explicitly supplied) */}
       {(line1Text || line2Text || centerSubtext) && (
