@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight, Loader2 } from "lucide-react";
-import ParticleImageAssembly from "@/components/ui/ParticleImageAssembly";
+import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { sendContactEmail } from "@/lib/api/email";
@@ -190,19 +190,18 @@ const ContactSplitFormParallax = ({
           </div>
 
           <div className="relative h-100 md:h-auto card rounded overflow-hidden">
-            <ParticleImageAssembly
+            <ImageOrVideo
               imageSrc={imageSrc}
               videoSrc={videoSrc}
               className="min-h-0 rounded md:absolute md:inset-0 size-full object-cover"
-            >
-              {ctaLinks && ctaLinks.length > 0 && (
-                <div className="absolute inset-0 flex flex-wrap items-end justify-center gap-3 p-6 xl:p-7 2xl:p-8">
-                  {ctaLinks.map((link, index) => (
-                    <CtaLinkButton key={index} {...link} />
-                  ))}
-                </div>
-              )}
-            </ParticleImageAssembly>
+            />
+            {ctaLinks && ctaLinks.length > 0 && (
+              <div className="absolute inset-0 z-10 flex flex-wrap items-end justify-center gap-3 p-6 xl:p-7 2xl:p-8">
+                {ctaLinks.map((link, index) => (
+                  <CtaLinkButton key={index} {...link} />
+                ))}
+              </div>
+            )}
           </div>
         </ScrollReveal>
       </div>
