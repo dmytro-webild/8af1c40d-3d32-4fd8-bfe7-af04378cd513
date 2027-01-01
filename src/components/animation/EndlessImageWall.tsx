@@ -817,7 +817,7 @@ const EndlessImageWall = ({
                 >
                   <div
                     data-tile
-                    className="group/tile relative select-none w-full h-full card rounded-[calc(var(--radius)*0.5)] overflow-hidden"
+                    className="group/tile relative select-none w-full h-full card rounded-[5px] overflow-hidden"
                   >
                     {item.videoSrc ? (
                       <video
