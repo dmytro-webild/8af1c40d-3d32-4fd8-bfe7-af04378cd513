@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Volume2, VolumeX, ArrowUpRight, Sparkles, Film, Camera, Crown, Layers } from "lucide-react";
+import { Volume2, VolumeX, ArrowUpRight } from "lucide-react";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -114,16 +114,6 @@ const getFeatureTags = (feature: FeatureItem): string[] => {
     if (upperTitle.includes(key)) return tags;
   }
   return ["Production", "Creative Direction", "Post Production", "Delivery"];
-};
-
-const getFeatureIcon = (index: number) => {
-  switch (index) {
-    case 0: return Sparkles;
-    case 1: return Film;
-    case 2: return Camera;
-    case 3: return Crown;
-    default: return Layers;
-  }
 };
 
 const FeaturesBentoGridCta = ({
@@ -252,7 +242,6 @@ const FeaturesBentoGridCta = ({
             {visibleFeatures.map(({ feature, realIndex }) => {
               const isEven = realIndex % 2 === 0;
               const tags = getFeatureTags(feature);
-              const IconComponent = getFeatureIcon(realIndex);
               const isMuted = mutedStates[realIndex] ?? true;
 
               const numStr = (realIndex + 1).toString().padStart(2, "0");
@@ -307,14 +296,6 @@ const FeaturesBentoGridCta = ({
 
                       {/* Scrim Overlay */}
                       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
-
-                      {/* Top Corner Index Badge */}
-                      <div className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white">
-                        <IconComponent className="w-3.5 h-3.5 text-accent" />
-                        <span className="text-xs font-mono font-semibold">
-                          {numStr} // CAPABILITY
-                        </span>
-                      </div>
 
                       {/* Bottom Corner Tag */}
                       <div className="absolute bottom-4 left-4 z-10 hidden sm:flex items-center gap-2 text-white/80 text-xs font-mono tracking-widest uppercase">
