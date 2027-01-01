@@ -19,10 +19,16 @@ function FloatingBrandButton() {
     <button
       type="button"
       onClick={handleScrollToTop}
-      aria-label="TEAM A PRODUCTIONS — scroll to top"
-      className="fixed top-4 left-4 md:top-5 md:left-5 z-[99999] inline-flex items-center justify-center w-auto h-[46px] md:h-[48px] px-[16px] md:px-[18px] bg-[#ffffff] text-[#000000] rounded-[2px] font-sans text-[13px] sm:text-[14px] md:text-[14.5px] font-semibold uppercase tracking-[0.05em] leading-none whitespace-nowrap cursor-pointer select-none shadow-[0_2px_10px_rgba(0,0,0,0.08)] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#000000]"
+      aria-label="TEAM A PRODUCTIONS PARIS — scroll to top"
+      className="fixed top-4 left-4 md:top-5 md:left-5 z-[99999] inline-flex flex-col items-start justify-center w-auto min-w-[205px] px-[16px] py-[12px] bg-[#ffffff] text-[#000000] rounded-[1px] text-left text-[23px] font-semibold uppercase tracking-[-0.025em] leading-[0.9] whitespace-nowrap cursor-pointer select-none shadow-[0_2px_10px_rgba(0,0,0,0.08)] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#000000]"
+      style={{
+        fontFamily:
+          '"Helvetica Neue", "Neue Haas Grotesk Display Pro", "Inter", Helvetica, Arial, sans-serif',
+      }}
     >
-      TEAM A PRODUCTIONS
+      <span className="block">TEAM A</span>
+      <span className="block">PRODUCTIONS</span>
+      <span className="block">PARIS</span>
     </button>
   );
 }
