@@ -1,4 +1,5 @@
 import { StyleProvider } from "@/components/ui/StyleProvider";
+import EndlessImageWall from "@/components/animation/EndlessImageWall";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
 import SelectedCollaborations from "@/components/sections/social-proof/SelectedCollaborations";
@@ -7,6 +8,15 @@ import FooterMinimal from "@/components/sections/footer/FooterMinimal";
 export default function HomePage() {
   return (
     <StyleProvider siteBackground="mosaicGrid" heroBackground="none" buttonVariant="stagger">
+      <section
+        id="photo-wall"
+        data-section="photo-wall"
+        aria-label="Interactive draggable photo wall"
+        className="w-full h-svh min-h-[600px] relative overflow-hidden bg-transparent"
+      >
+        <EndlessImageWall drift={10} className="h-full" />
+      </section>
+
       <div id="collaborations" data-section="collaborations" className="bg-transparent">
         <SelectedCollaborations />
       </div>

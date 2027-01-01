@@ -98,24 +98,17 @@ const TILE_MICRO_OFFSETS: Record<string, string> = {
   "2-7": "translate-y-2 -translate-x-1",
 };
 
-const EndlessImageWall = ({
-  items = DEFAULT_ITEMS,
-  captureScroll = false,
-  drift = 10,
-  className = "",
-  tag,
-  title,
-  description,
-  centerHeadline,
-  centerHeadlineLine1,
-  centerHeadlineLine2,
-  centerSubtext = "Hold and drag to explore.",
-}: EndlessImageWallProps) => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const collectionRef = useRef<HTMLDivElement>(null);
-  const measureRef = useRef<HTMLDivElement>(null);
-  const [layout, setLayout] = useState<{ columns: number; count: number } | null>(null);
-
+const OverlayHeadline = ({
+  wrapperRef,
+  line1Text,
+  line2Text,
+  centerSubtext,
+}: {
+  wrapperRef: React.RefObject<HTMLDivElement | null>;
+  line1Text?: string;
+  line2Text?: string;
+  centerSubtext?: string;
+}) => {
   const { scrollYProgress } = useScroll({
     target: wrapperRef,
     offset: ["start 90%", "center 45%"],
@@ -145,26 +138,96 @@ const EndlessImageWall = ({
   const subtextBlur = useTransform(subtextBlurVal, (v) => `blur(${v}px)`);
   const subtextScale = useTransform(smoothProgress, [0.38, 0.85], [0.95, 1]);
 
+  return (
+    <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
+      <div
+        className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
+        style={{ perspective: 1200 }}
+      >
+        {(line1Text || line2Text) && (
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none mix-blend-difference">
+            {line1Text && (
+              <motion.span
+                style={{
+                  opacity: line1Opacity,
+                  y: line1Y,
+                  filter: line1Blur,
+                  scale: line1Scale,
+                }}
+                className="block will-change-transform"
+              >
+                {line1Text}
+              </motion.span>
+            )}
+            {line2Text && (
+              <motion.span
+                style={{
+                  opacity: line2Opacity,
+                  y: line2Y,
+                  filter: line2Blur,
+                  scale: line2Scale,
+                }}
+                className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform"
+              >
+                {line2Text}
+              </motion.span>
+            )}
+          </h2>
+        )}
+
+        {centerSubtext && (
+          <motion.div
+            style={{
+              opacity: subtextOpacity,
+              y: subtextY,
+              filter: subtextBlur,
+              scale: subtextScale,
+            }}
+            className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-base sm:text-lg md:text-xl text-white/80 font-normal leading-relaxed tracking-normal will-change-transform mix-blend-difference"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            <span>{centerSubtext}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const EndlessImageWall = ({
+  items = DEFAULT_ITEMS,
+  captureScroll = false,
+  drift = 10,
+  className = "",
+  tag,
+  title,
+  description,
+  centerHeadline,
+  centerHeadlineLine1,
+  centerHeadlineLine2,
+  centerSubtext,
+}: EndlessImageWallProps) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const collectionRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const [layout, setLayout] = useState<{ columns: number; count: number } | null>(null);
+
   let line1Text = centerHeadlineLine1;
   let line2Text = centerHeadlineLine2;
 
-  if (!line1Text && !line2Text) {
-    if (centerHeadline) {
-      if (centerHeadline.includes("\n")) {
-        const parts = centerHeadline.split("\n");
-        line1Text = parts[0].trim();
-        line2Text = parts[1]?.trim() || "";
-      } else if (centerHeadline.includes(",")) {
-        const parts = centerHeadline.split(",");
-        line1Text = parts[0].trim();
-        line2Text = parts.slice(1).join(",").trim();
-      } else {
-        line1Text = centerHeadline;
-        line2Text = "";
-      }
+  if (!line1Text && !line2Text && centerHeadline) {
+    if (centerHeadline.includes("\n")) {
+      const parts = centerHeadline.split("\n");
+      line1Text = parts[0].trim();
+      line2Text = parts[1]?.trim() || "";
+    } else if (centerHeadline.includes(",")) {
+      const parts = centerHeadline.split(",");
+      line1Text = parts[0].trim();
+      line2Text = parts.slice(1).join(",").trim();
     } else {
-      line1Text = "WHAT WE DO";
-      line2Text = "WE DO WORLDWIDE";
+      line1Text = centerHeadline;
+      line2Text = "";
     }
   }
 
@@ -177,9 +240,12 @@ const EndlessImageWall = ({
       const itemWidth = measure.offsetWidth;
       const itemHeight = measure.offsetHeight;
       if (!itemWidth || !itemHeight) return;
-      const columns = Math.max(1, Math.ceil(wrapper.clientWidth / itemWidth) + 1);
-      const rows = Math.max(1, Math.ceil(wrapper.clientHeight / itemHeight) + 1);
-      const count = Math.ceil(Math.max(columns * rows, items.length) / columns) * columns;
+      const rawColumns = Math.max(1, Math.ceil(wrapper.clientWidth / itemWidth) + 1);
+      const columns = Math.ceil(rawColumns / 8) * 8;
+      const minRows = Math.max(3, Math.ceil(wrapper.clientHeight / itemHeight) + 1);
+      const rowsForItems = Math.ceil(items.length / (columns * 0.58));
+      const totalRows = Math.ceil(Math.max(minRows, rowsForItems) / 3) * 3;
+      const count = totalRows * columns;
       setLayout((prev) => (prev && prev.columns === columns && prev.count === count ? prev : { columns, count }));
     };
 
@@ -324,12 +390,19 @@ const EndlessImageWall = ({
   const renderItem = (item: (typeof DEFAULT_ITEMS)[number], index: number) => (
     <div
       data-tile
-      className="relative select-none w-full h-full rounded-lg md:rounded-xl overflow-hidden transition-transform duration-300 hover:scale-[1.03]"
+      className="group/tile relative select-none w-full h-full card rounded-[var(--radius)] overflow-hidden"
     >
       {item.videoSrc ? (
         <video src={item.videoSrc} className="w-full h-full object-cover pointer-events-none" autoPlay loop muted playsInline preload="metadata" />
       ) : (
-        <img src={item.imageSrc} alt={`Portfolio asset ${index + 1}`} loading="lazy" decoding="async" draggable={false} className="w-full h-full object-cover pointer-events-none" />
+        <img
+          src={item.imageSrc}
+          alt={`Team A Productions portfolio photo ${index + 1}`}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover/tile:scale-[1.03]"
+        />
       )}
     </div>
   );
@@ -405,7 +478,7 @@ const EndlessImageWall = ({
       ref={wrapperRef}
       data-status="loading"
       className={cn(
-        "relative w-full h-full min-h-[500px] overflow-clip cursor-grab text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
+        "relative w-full h-full min-h-[500px] overflow-clip mask-[linear-gradient(to_bottom,transparent,black_8%,black_88%,transparent)] cursor-grab text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
         captureScroll ? "touch-none" : "touch-pan-y",
         className
       )}
@@ -414,14 +487,14 @@ const EndlessImageWall = ({
 
       {(tag || title || description) && (
         <div className="absolute inset-x-0 top-8 md:top-12 z-20 flex justify-center pointer-events-none px-4">
-          <div className="card backdrop-blur-md bg-transparent border border-border/50 shadow-xl rounded-2xl p-5 md:p-6 max-w-md text-center pointer-events-auto flex flex-col items-center gap-2 transition-all duration-300">
+          <div className="card backdrop-blur-md bg-transparent rounded-[var(--radius)] p-5 md:p-6 max-w-md text-center pointer-events-auto flex flex-col items-center gap-2 transition-all duration-300">
             {tag && (
-              <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground/80 bg-foreground/10 rounded-full">
+              <span className="px-3.5 py-1 text-xs font-mono font-semibold uppercase tracking-widest text-foreground/80 card rounded-full">
                 {tag}
               </span>
             )}
             {title && (
-              <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-foreground uppercase">
+              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-foreground uppercase">
                 {title}
               </h3>
             )}
@@ -437,63 +510,15 @@ const EndlessImageWall = ({
       {/* Main interactive photo grid backdrop */}
       {renderPhotoGrid(collectionRef)}
 
-      {/* Headline text layer with mix-blend-mode difference for image inversion */}
+      {/* Optional headline text layer (only rendered when explicitly supplied) */}
       {(line1Text || line2Text || centerSubtext) && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-6 text-center select-none">
-          <div
-            className="relative flex flex-col items-center justify-center max-w-5xl mx-auto pointer-events-none"
-            style={{ perspective: 1200 }}
-          >
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none mix-blend-difference">
-              {line1Text && (
-                <motion.span
-                  style={{
-                    opacity: line1Opacity,
-                    y: line1Y,
-                    filter: line1Blur,
-                    scale: line1Scale,
-                  }}
-                  className="block will-change-transform"
-                >
-                  {line1Text}
-                </motion.span>
-              )}
-              {line2Text && (
-                <motion.span
-                  style={{
-                    opacity: line2Opacity,
-                    y: line2Y,
-                    filter: line2Blur,
-                    scale: line2Scale,
-                  }}
-                  className="block mt-1 sm:mt-2 md:mt-3.5 will-change-transform"
-                >
-                  {line2Text}
-                </motion.span>
-              )}
-            </h2>
-
-            {centerSubtext && (
-              <motion.div
-                style={{
-                  opacity: subtextOpacity,
-                  y: subtextY,
-                  filter: subtextBlur,
-                  scale: subtextScale,
-                }}
-                className="mt-6 sm:mt-8 md:mt-10 flex items-center gap-3 text-base sm:text-lg md:text-xl text-white/80 font-normal leading-relaxed tracking-normal will-change-transform mix-blend-difference"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                <span>{centerSubtext}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-              </motion.div>
-            )}
-          </div>
-        </div>
+        <OverlayHeadline
+          wrapperRef={wrapperRef}
+          line1Text={line1Text}
+          line2Text={line2Text}
+          centerSubtext={centerSubtext}
+        />
       )}
-
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-8 md:h-12 pointer-events-none bg-gradient-to-b from-background/30 to-transparent z-40" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-8 md:h-12 pointer-events-none bg-gradient-to-t from-background/30 to-transparent z-40" />
     </div>
   );
 };
