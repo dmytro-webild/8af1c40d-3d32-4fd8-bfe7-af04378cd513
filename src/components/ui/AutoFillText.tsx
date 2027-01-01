@@ -1,6 +1,14 @@
 import { useRef, useEffect, useState } from "react";
 import { cls } from "@/lib/utils";
 
+let sharedCtx: CanvasRenderingContext2D | null = null;
+const getMeasureCtx = () => {
+  if (!sharedCtx && typeof document !== "undefined") {
+    sharedCtx = document.createElement("canvas").getContext("2d");
+  }
+  return sharedCtx;
+};
+
 const AutoFillText = ({
   children,
   className = "",
@@ -12,6 +20,7 @@ const AutoFillText = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLHeadingElement>(null);
+  const lastWidthRef = useRef(0);
   const [fontSize, setFontSize] = useState<number | null>(null);
 
   const hasDescenders = /[gjpqy]/.test(children);
@@ -22,12 +31,14 @@ const AutoFillText = ({
     const text = textRef.current;
     if (!container || !text) return;
 
+    lastWidthRef.current = 0;
+
     const calculateSize = () => {
       const containerWidth = container.offsetWidth;
-      if (containerWidth === 0) return;
+      if (containerWidth === 0 || containerWidth === lastWidthRef.current) return;
+      lastWidthRef.current = containerWidth;
 
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
+      const ctx = getMeasureCtx();
       if (!ctx) return;
 
       const styles = getComputedStyle(text);
@@ -35,7 +46,8 @@ const AutoFillText = ({
       const textWidth = ctx.measureText(children).width;
 
       if (textWidth > 0) {
-        setFontSize((containerWidth / textWidth) * 100);
+        const nextSize = (containerWidth / textWidth) * 100;
+        setFontSize((prev) => (prev !== null && Math.abs(prev - nextSize) < 0.25 ? prev : nextSize));
       }
     };
 

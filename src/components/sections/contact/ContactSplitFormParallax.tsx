@@ -49,7 +49,7 @@ const CtaLinkButton = ({ icon, label, href, onClick }: CtaLink) => {
     <a
       href={href}
       onClick={handleClick}
-      className="flex items-center justify-center gap-2 h-9 px-3 text-sm rounded-full cursor-pointer backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20 text-primary-cta-text font-semibold hover:bg-primary-cta-text/25 transition-all duration-300 ease-out"
+      className="flex items-center justify-center gap-2 h-9 px-3 text-sm rounded-full cursor-pointer backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20 text-primary-cta-text font-semibold hover:bg-primary-cta-text/25 transition-[background-color,border-color,opacity] duration-300 ease-out"
     >
       <Icon className="size-4" strokeWidth={1.5} />
       <span>{label}</span>
@@ -140,7 +140,10 @@ const ContactSplitFormParallax = ({
                     type={input.type}
                     placeholder={input.placeholder}
                     value={formData[input.name] || ""}
-                    onChange={(e) => setFormData({ ...formData, [input.name]: e.target.value })}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setFormData((prev) => ({ ...prev, [input.name]: value }));
+                    }}
                     required={input.required}
                     aria-label={input.placeholder}
                     className="w-full px-5 py-3 text-base bg-transparent placeholder:opacity-75 focus:outline-none card rounded"
@@ -151,7 +154,10 @@ const ContactSplitFormParallax = ({
                   <textarea
                     placeholder={textarea.placeholder}
                     value={formData[textarea.name] || ""}
-                    onChange={(e) => setFormData({ ...formData, [textarea.name]: e.target.value })}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setFormData((prev) => ({ ...prev, [textarea.name]: value }));
+                    }}
                     required={textarea.required}
                     rows={textarea.rows || 5}
                     aria-label={textarea.placeholder}
@@ -162,7 +168,7 @@ const ContactSplitFormParallax = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="group relative overflow-hidden flex items-center justify-center gap-3 w-full h-12 px-8 text-xs md:text-sm font-semibold tracking-[0.14em] uppercase rounded-full primary-button text-primary-cta-text cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.015] active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="group relative overflow-hidden flex items-center justify-center gap-3 w-full h-12 px-8 text-xs md:text-sm font-semibold tracking-[0.14em] uppercase rounded-full primary-button text-primary-cta-text cursor-pointer shadow-sm hover:shadow-xl transition-[transform,box-shadow,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.015] active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
                   <span className="relative z-10 flex items-center gap-2.5">

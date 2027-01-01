@@ -5,12 +5,17 @@ import { routes } from './routes'
 import Layout from './components/Layout'
 
 const pages = import.meta.glob('./pages/*.tsx')
+const lazyPageCache = new Map<string, React.LazyExoticComponent<React.ComponentType>>()
 
 function getPageComponent(pageFile: string) {
+  const cached = lazyPageCache.get(pageFile)
+  if (cached) return cached
   const key = `./pages/${pageFile}.tsx`
   const loader = pages[key]
   if (!loader) return null
-  return lazy(loader as () => Promise<{ default: React.ComponentType }>)
+  const component = lazy(loader as () => Promise<{ default: React.ComponentType }>)
+  lazyPageCache.set(pageFile, component)
+  return component
 }
 
 // ─── Render-state probe ────────────────────────────────────────────────────

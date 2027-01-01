@@ -179,6 +179,7 @@ const EndlessImageWall = ({
 }: EndlessImageWallProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const collectionRef = useRef<HTMLDivElement>(null);
+  const scaleRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<{ columns: number; count: number } | null>(null);
 
@@ -205,6 +206,7 @@ const EndlessImageWall = ({
     const measure = measureRef.current;
     if (!wrapper || !measure) return;
 
+    let rafId = 0;
     const update = () => {
       const itemWidth = measure.offsetWidth;
       const itemHeight = measure.offsetHeight;
@@ -215,25 +217,43 @@ const EndlessImageWall = ({
       setLayout((prev) => (prev && prev.columns === columns && prev.count === count ? prev : { columns, count }));
     };
 
-    const observer = new ResizeObserver(update);
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        update();
+      });
+    };
+
+    update();
+    const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(wrapper);
-    return () => observer.disconnect();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, [items.length]);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const collection = collectionRef.current;
-    if (!layout || !wrapper || !collection) return;
+    const scaleLayer = scaleRef.current;
+    if (!layout || !wrapper || !collection || !scaleLayer) return;
 
-    const lists = Array.from(collection.children) as HTMLElement[];
+    const lists = Array.from(scaleLayer.children) as HTMLElement[];
     const firstItem = lists[0]?.firstElementChild as HTMLElement | null;
     if (lists.length < 4 || !firstItem) return;
 
-    const setStatus = (status: string) => wrapper.setAttribute("data-status", status);
+    let currentStatus = "loading";
+    const setStatus = (status: string) => {
+      if (currentStatus === status) return;
+      currentStatus = status;
+      wrapper.setAttribute("data-status", status);
+    };
+
     let observer: Observer | undefined;
-    let scrollTimeout: ReturnType<typeof setTimeout>;
     let frame = 0;
-    let stopDrift: (() => void) | undefined;
+    let stopLoop: (() => void) | undefined;
 
     const ctx = gsap.context(() => {
       const tileWidth = lists[0].offsetWidth;
@@ -245,39 +265,81 @@ const EndlessImageWall = ({
 
       const wrapX = gsap.utils.wrap(-tileWidth, 0);
       const wrapY = gsap.utils.wrap(-tileHeight, 0);
-      let currentX = wrapX((wrapper.clientWidth - tileWidth) * 0.5);
-      let currentY = wrapY((wrapper.clientHeight - firstItem.offsetHeight) * 0.5);
 
-      const xTo = gsap.quickTo(collection, "x", { duration: 0.6, ease: "power2.out", modifiers: { x: gsap.utils.unitize(wrapX) } });
-      const yTo = gsap.quickTo(collection, "y", { duration: 0.6, ease: "power2.out", modifiers: { y: gsap.utils.unitize(wrapY) } });
-      gsap.set(collection, { x: currentX, y: currentY });
+      let targetX = (wrapper.clientWidth - tileWidth) * 0.5;
+      let targetY = (wrapper.clientHeight - firstItem.offsetHeight) * 0.5;
+      let displayX = targetX;
+      let displayY = targetY;
+
+      const applyTransform = () => {
+        collection.style.transform = `translate3d(${wrapX(displayX)}px, ${wrapY(displayY)}px, 0)`;
+      };
+      applyTransform();
+
+      let visible = false;
+      let isDragging = false;
+      let tickerActive = false;
+
+      const step = (_time: number, delta: number) => {
+        if (!visible || document.hidden) {
+          stopTicker();
+          return;
+        }
+        const dt = Math.min(delta, 64);
+        if (drift && !isDragging) {
+          const distance = (drift * dt) / 1000;
+          targetX -= distance;
+          targetY -= distance * 0.6;
+        }
+
+        const k = 1 - Math.exp(-dt * 0.006);
+        const dx = targetX - displayX;
+        const dy = targetY - displayY;
+        displayX += dx * k;
+        displayY += dy * k;
+
+        if (!drift && !isDragging && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
+          displayX = targetX;
+          displayY = targetY;
+          applyTransform();
+          stopTicker();
+          return;
+        }
+
+        applyTransform();
+      };
+
+      const startTicker = () => {
+        if (tickerActive || !visible || document.hidden) return;
+        tickerActive = true;
+        gsap.ticker.add(step);
+      };
+
+      const stopTicker = () => {
+        if (!tickerActive) return;
+        tickerActive = false;
+        gsap.ticker.remove(step);
+      };
 
       const handleMovement = (self: Observer, axis: "x" | "y") => {
         const isWheel = self.event.type === "wheel";
         const isTouch = self.event.type.startsWith("touch") || (self.event as PointerEvent).pointerType === "touch";
-        
-        // Prevent scroll interference during vertical swiping if not capturing scroll
+
+        // Prevent scroll interference during vertical swiping/scrolling if not capturing scroll
         if (!captureScroll && (isTouch || isWheel)) {
           const absX = Math.abs(self.deltaX);
           const absY = Math.abs(self.deltaY);
           if (absY > absX && axis === "x") return;
-          if (axis === "y" && !captureScroll) return;
-        }
-
-        if (isWheel) {
-          setStatus("scrolling");
-          clearTimeout(scrollTimeout);
-          scrollTimeout = setTimeout(() => setStatus("idle"), 200);
+          if (axis === "y") return;
         }
 
         const delta = gsap.utils.clamp(-60, 60, (axis === "x" ? self.deltaX : self.deltaY) * (isWheel ? WHEEL_SPEED : DRAG_SPEED));
         if (axis === "x") {
-          currentX += isWheel ? -delta : delta;
-          xTo(currentX);
+          targetX += isWheel ? -delta : delta;
         } else {
-          currentY += isWheel ? -delta : delta;
-          yTo(currentY);
+          targetY += isWheel ? -delta : delta;
         }
+        startTicker();
       };
 
       observer = Observer.create({
@@ -285,14 +347,57 @@ const EndlessImageWall = ({
         type: "wheel,touch,pointer",
         preventDefault: captureScroll,
         dragMinimum: 3,
-        onPress: () => setStatus("dragging"),
-        onRelease: () => setStatus("idle"),
-        onStop: () => setStatus("idle"),
+        onPress: (self) => {
+          isDragging = true;
+          const isTouch = self.event.type.startsWith("touch") || (self.event as PointerEvent).pointerType === "touch";
+          if (!isTouch) setStatus("dragging");
+        },
+        onDragStart: (self) => {
+          isDragging = true;
+          const isTouch = self.event.type.startsWith("touch") || (self.event as PointerEvent).pointerType === "touch";
+          if (!isTouch || Math.abs(self.deltaX) >= Math.abs(self.deltaY)) {
+            setStatus("dragging");
+          }
+        },
+        onRelease: () => {
+          isDragging = false;
+          setStatus("idle");
+          startTicker();
+        },
+        onStop: () => {
+          isDragging = false;
+          setStatus("idle");
+        },
         onChangeX: (self) => handleMovement(self, "x"),
         onChangeY: (self) => handleMovement(self, "y"),
       });
 
-      const tiles = wrapper.querySelectorAll<HTMLElement>("[data-tile]");
+      const view = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && (drift || Math.abs(targetX - displayX) >= 0.05 || Math.abs(targetY - displayY) >= 0.05)) {
+          startTicker();
+        } else if (!visible) {
+          stopTicker();
+        }
+      });
+      view.observe(wrapper);
+
+      const onVisibility = () => {
+        if (document.hidden) {
+          stopTicker();
+        } else if (visible && (drift || Math.abs(targetX - displayX) >= 0.05 || Math.abs(targetY - displayY) >= 0.05)) {
+          startTicker();
+        }
+      };
+      document.addEventListener("visibilitychange", onVisibility);
+
+      stopLoop = () => {
+        stopTicker();
+        view.disconnect();
+        document.removeEventListener("visibilitychange", onVisibility);
+      };
+
+      const tiles = scaleLayer.querySelectorAll<HTMLElement>("[data-tile]");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !tiles.length) return;
       const centerX = wrapper.clientWidth / 2;
       const centerY = wrapper.clientHeight / 2;
@@ -308,29 +413,21 @@ const EndlessImageWall = ({
         .fromTo(
           tiles,
           { autoAlpha: 0, scale: 0.6 },
-          { autoAlpha: 1, scale: 1, duration: 1.2, ease: "expo.out", stagger: (index) => (distances[index] / maxDistance) * 0.8 }
+          {
+            autoAlpha: 1,
+            scale: 1,
+            duration: 1.2,
+            ease: "expo.out",
+            stagger: (index) => (distances[index] / maxDistance) * 0.8,
+            clearProps: "transform,opacity,visibility",
+          }
         )
-        .fromTo(collection, { scale: 1.15 }, { scale: 1, duration: 2, ease: "expo.out" }, 0);
-
-      if (!drift) return;
-      let visible = false;
-      const view = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-      });
-      view.observe(wrapper);
-      const step = (_time: number, delta: number) => {
-        if (!visible || observer?.isPressed) return;
-        const distance = (drift * Math.min(delta, 64)) / 1000;
-        currentX -= distance;
-        currentY -= distance * 0.6;
-        xTo(currentX);
-        yTo(currentY);
-      };
-      gsap.ticker.add(step);
-      stopDrift = () => {
-        gsap.ticker.remove(step);
-        view.disconnect();
-      };
+        .fromTo(
+          scaleLayer,
+          { scale: 1.15 },
+          { scale: 1, duration: 2, ease: "expo.out", clearProps: "transform" },
+          0
+        );
     }, wrapper);
 
     const onMouseLeave = () => {
@@ -344,19 +441,18 @@ const EndlessImageWall = ({
 
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(scrollTimeout);
       document.documentElement.removeEventListener("mouseleave", onMouseLeave);
-      stopDrift?.();
+      stopLoop?.();
       observer?.kill();
       ctx.revert();
       setStatus("loading");
     };
   }, [layout, captureScroll, drift]);
 
-  const renderItem = (item: (typeof DEFAULT_ITEMS)[number], index: number) => (
+  const renderItem = (item: (typeof DEFAULT_ITEMS)[number], index: number, listIndex: number) => (
     <div
       data-tile
-      className="group/tile relative select-none w-full h-full card rounded-[var(--radius)] overflow-hidden"
+      className="group/tile relative select-none w-full h-full card rounded-[var(--radius)] overflow-hidden [contain:layout_style_paint]"
     >
       {item.videoSrc ? (
         <video src={item.videoSrc} className="w-full h-full object-cover pointer-events-none" autoPlay loop muted playsInline preload="metadata" />
@@ -364,7 +460,8 @@ const EndlessImageWall = ({
         <img
           src={item.imageSrc}
           alt={`Team A Productions portfolio photo ${index + 1}`}
-          loading="lazy"
+          loading={listIndex === 0 ? "eager" : "lazy"}
+          fetchPriority={listIndex === 0 && index < 10 ? "high" : listIndex === 0 ? "auto" : "low"}
           decoding="async"
           draggable={false}
           className="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover/tile:scale-[1.03]"
@@ -376,25 +473,30 @@ const EndlessImageWall = ({
   const itemClassName = "flex items-center justify-center aspect-[3/4] w-[8em] sm:w-[9.5em] md:w-[10.5em] lg:w-[11.5em] p-1.5 md:p-2";
 
   const renderPhotoGrid = (ref: React.RefObject<HTMLDivElement | null>) => (
-    <div ref={ref} className="absolute inset-0 will-change-transform">
-      {layout &&
-        Array.from({ length: 4 }, (_, listIndex) => (
-          <div
-            key={listIndex}
-            aria-hidden={listIndex > 0 || undefined}
-            className="absolute top-0 left-0 grid"
-            style={{ gridTemplateColumns: `repeat(${layout.columns}, auto)` }}
-          >
-            {Array.from({ length: layout.count }, (_, index) => {
-              const currentItemIndex = index % items.length;
-              return (
-                <div key={index} className={itemClassName}>
-                  {renderItem(items[currentItemIndex], currentItemIndex)}
-                </div>
-              );
-            })}
-          </div>
-        ))}
+    <div
+      ref={ref}
+      className="absolute inset-0 will-change-transform group-data-[status=dragging]/wall:pointer-events-none"
+    >
+      <div ref={scaleRef} className="absolute inset-0">
+        {layout &&
+          Array.from({ length: 4 }, (_, listIndex) => (
+            <div
+              key={listIndex}
+              aria-hidden={listIndex > 0 || undefined}
+              className="absolute top-0 left-0 grid"
+              style={{ gridTemplateColumns: `repeat(${layout.columns}, auto)` }}
+            >
+              {Array.from({ length: layout.count }, (_, index) => {
+                const currentItemIndex = index % items.length;
+                return (
+                  <div key={index} className={itemClassName}>
+                    {renderItem(items[currentItemIndex], currentItemIndex, listIndex)}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+      </div>
     </div>
   );
 
@@ -403,7 +505,7 @@ const EndlessImageWall = ({
       ref={wrapperRef}
       data-status="loading"
       className={cn(
-        "relative w-full h-full min-h-[500px] overflow-clip mask-[linear-gradient(to_bottom,transparent,black_8%,black_88%,transparent)] cursor-grab text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
+        "group/wall relative w-full h-full min-h-[500px] overflow-clip isolate [contain:layout_style_paint] mask-[linear-gradient(to_bottom,transparent,black_8%,black_88%,transparent)] cursor-grab text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0 data-[status=dragging]:cursor-grabbing",
         captureScroll ? "touch-none" : "touch-pan-y",
         className
       )}

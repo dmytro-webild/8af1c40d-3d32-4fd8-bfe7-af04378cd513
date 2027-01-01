@@ -67,7 +67,7 @@ const TextAnimation = ({ text, variant, gradientText, tag = "p", className = "" 
   return (
     <Tag
       className={cls(
-        "leading-[1.2] transition-all duration-700",
+        "leading-[1.2]",
         animationComplete && gradientClass,
         className
       )}
