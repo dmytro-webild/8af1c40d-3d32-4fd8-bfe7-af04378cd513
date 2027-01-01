@@ -12,8 +12,10 @@ const WHEEL_SPEED = 0.8;
 const DRAG_SPEED = 1.15;
 const INERTIA_MS = 140;
 const DRAG_THRESHOLD_PX = 3;
-const TOUCH_LOCK_PX = 6;
+const TOUCH_LOCK_PX = 8;
 const MAX_VELOCITY = 2.4;
+const VELOCITY_WINDOW_MS = 85;
+const PRELOAD_BATCH_SIZE = 4;
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
@@ -127,7 +129,7 @@ const OverlayHeadline = ({
         style={{ perspective: 1200 }}
       >
         {(line1Text || line2Text) && (
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none mix-blend-difference">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-[-0.025em] leading-[1.05] text-white uppercase drop-shadow-[0_8px_32px_rgba(0,0,0,0.85)] max-w-5xl text-center select-none mix-blend-difference">
             {line1Text && (
               <motion.span
                 style={{
@@ -283,40 +285,78 @@ const EndlessImageWall = ({
     };
   }, [items.length]);
 
-  // Preload any off-viewport unique photos during idle time so wrapping edges never flash or stall.
+  // Pre-decode all unique photos in small idle batches and pin references so wrapping edges
+  // hit already-decoded bitmaps instantly without mid-drag decoding stalls or flashes.
   useEffect(() => {
     if (!layout || hasVideo || items.length === 0) return;
 
-    const preloadHandles: HTMLImageElement[] = [];
+    const decodedCache: HTMLImageElement[] = [];
     let cancelled = false;
     let idleId = 0;
     let timeoutId = 0;
 
     const runPreload = () => {
       if (cancelled) return;
-      const visibleCount = layout.poolCols * layout.poolRows;
-      if (visibleCount >= items.length) return;
+      const collection = collectionRef.current;
+      const renderedUrls = new Set<string>();
+      const domImgs = collection ? Array.from(collection.querySelectorAll<HTMLImageElement>("img")) : [];
+
+      for (let i = 0; i < domImgs.length; i++) {
+        const img = domImgs[i];
+        const src = img.currentSrc || img.src;
+        if (src) renderedUrls.add(src);
+        if (typeof img.decode === "function") {
+          img.decode().catch(() => undefined);
+        }
+      }
+
+      const pendingUrls: string[] = [];
+      const seen = new Set<string>();
       for (let i = 0; i < items.length; i++) {
         const src = items[i].imageSrc;
-        if (!src) continue;
+        if (!src || seen.has(src) || renderedUrls.has(src)) continue;
+        seen.add(src);
+        pendingUrls.push(src);
+      }
+
+      if (pendingUrls.length === 0) return;
+
+      let cursor = 0;
+      const loadNext = () => {
+        if (cancelled || cursor >= pendingUrls.length) return;
+        const src = pendingUrls[cursor++];
         const img = new Image();
         img.decoding = "async";
         img.src = src;
-        preloadHandles.push(img);
-      }
+        decodedCache.push(img);
+
+        const done = () => {
+          if (!cancelled) loadNext();
+        };
+
+        if (typeof img.decode === "function") {
+          img.decode().then(done, done);
+        } else {
+          img.onload = done;
+          img.onerror = done;
+        }
+      };
+
+      const workers = Math.min(PRELOAD_BATCH_SIZE, pendingUrls.length);
+      for (let w = 0; w < workers; w++) loadNext();
     };
 
     if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(runPreload, { timeout: 1200 });
+      idleId = window.requestIdleCallback(runPreload, { timeout: 1000 });
     } else {
-      timeoutId = setTimeout(runPreload, 300);
+      timeoutId = window.setTimeout(runPreload, 250);
     }
 
     return () => {
       cancelled = true;
       if (idleId && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
-      if (timeoutId) clearTimeout(timeoutId);
-      preloadHandles.length = 0;
+      if (timeoutId) window.clearTimeout(timeoutId);
+      decodedCache.length = 0;
     };
   }, [layout, hasVideo, items]);
 
@@ -429,18 +469,47 @@ const EndlessImageWall = ({
     let lastX = 0;
     let lastY = 0;
     let lastMoveTime = 0;
-    let velocityX = 0;
-    let velocityY = 0;
+    let pointerSamples: { t: number; dx: number; dy: number }[] = [];
+    let introTimeline: gsap.core.Timeline | undefined;
 
     let visible = true;
     let rafId = 0;
     let lastFrameTime = 0;
 
+    const finishIntroImmediately = () => {
+      if (introTimeline && introTimeline.isActive()) {
+        introTimeline.progress(1);
+        introTimeline.kill();
+        introTimeline = undefined;
+      }
+    };
+
+    const computeReleaseVelocity = (now: number) => {
+      const cutoff = now - VELOCITY_WINDOW_MS;
+      let sumDx = 0;
+      let sumDy = 0;
+      let oldest = now;
+      for (let i = pointerSamples.length - 1; i >= 0; i--) {
+        const s = pointerSamples[i];
+        if (s.t < cutoff) break;
+        sumDx += s.dx;
+        sumDy += s.dy;
+        oldest = s.t;
+      }
+      const span = Math.max(8, now - oldest);
+      return {
+        vx: Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, sumDx / span)),
+        vy: Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, sumDy / span)),
+      };
+    };
+
     const setDragUI = (active: boolean) => {
       if (dragActiveUI === active) return;
       dragActiveUI = active;
       wrapper.style.cursor = active ? "grabbing" : "";
+      wrapper.dataset.dragging = active ? "true" : "false";
       collection.style.pointerEvents = active ? "none" : "";
+      if (active) finishIntroImmediately();
     };
 
     const stopLoop = () => {
@@ -510,17 +579,18 @@ const EndlessImageWall = ({
       if (applyInertia && dragActiveUI) {
         const allowX = gestureLock === "both" || gestureLock === "horizontal";
         const allowY = gestureLock === "both" || gestureLock === "vertical" || captureScroll;
-        const stale = performance.now() - lastMoveTime > 90;
+        const now = performance.now();
+        const stale = now - lastMoveTime > 90;
         if (!stale) {
-          if (allowX) targetX += velocityX * INERTIA_MS;
-          if (allowY) targetY += velocityY * INERTIA_MS;
+          const { vx, vy } = computeReleaseVelocity(now);
+          if (allowX) targetX += vx * INERTIA_MS;
+          if (allowY) targetY += vy * INERTIA_MS;
         }
       }
       activePointerId = null;
       gestureLock = "pending";
       isDragging = false;
-      velocityX = 0;
-      velocityY = 0;
+      pointerSamples = [];
       setDragUI(false);
       ensureLoop();
     };
@@ -534,8 +604,7 @@ const EndlessImageWall = ({
       lastX = e.clientX;
       lastY = e.clientY;
       lastMoveTime = performance.now();
-      velocityX = 0;
-      velocityY = 0;
+      pointerSamples = [];
 
       if (e.pointerType === "touch") {
         gestureLock = captureScroll ? "both" : "pending";
@@ -552,16 +621,20 @@ const EndlessImageWall = ({
     const onPointerMove = (e: PointerEvent) => {
       if (activePointerId === null || e.pointerId !== activePointerId) return;
 
+      // Never wake the background pixel-grid canvas listener while dragging inside the photo wall.
+      e.stopPropagation();
+
       const totalDx = e.clientX - startX;
       const totalDy = e.clientY - startY;
 
       if (gestureLock === "pending") {
         if (Math.abs(totalDx) < TOUCH_LOCK_PX && Math.abs(totalDy) < TOUCH_LOCK_PX) return;
-        if (Math.abs(totalDy) > Math.abs(totalDx)) {
+        if (Math.abs(totalDy) >= Math.abs(totalDx) * 0.85) {
           // Yield completely to native vertical page scroll.
           gestureLock = "vertical";
           isDragging = false;
           activePointerId = null;
+          pointerSamples = [];
           return;
         }
         gestureLock = "horizontal";
@@ -584,29 +657,21 @@ const EndlessImageWall = ({
         }
       }
 
-      // Avoid waking the background pixel-grid canvas listener while dragging opaque photos.
-      if (dragActiveUI) {
-        e.stopPropagation();
-      }
-
       const now = performance.now();
-      const dt = Math.max(1, now - lastMoveTime);
       const dx = (e.clientX - lastX) * DRAG_SPEED;
       const dy = (e.clientY - lastY) * DRAG_SPEED;
       lastX = e.clientX;
       lastY = e.clientY;
       lastMoveTime = now;
 
-      if (gestureLock === "both" || gestureLock === "horizontal") {
-        targetX += dx;
-        const instVx = Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, dx / dt));
-        velocityX = velocityX * 0.45 + instVx * 0.55;
-      }
-      if (gestureLock === "both" || captureScroll) {
-        targetY += dy;
-        const instVy = Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, dy / dt));
-        velocityY = velocityY * 0.45 + instVy * 0.55;
-      }
+      const moveDx = gestureLock === "both" || gestureLock === "horizontal" ? dx : 0;
+      const moveDy = gestureLock === "both" || captureScroll ? dy : 0;
+
+      if (moveDx) targetX += moveDx;
+      if (moveDy) targetY += moveDy;
+
+      pointerSamples.push({ t: now, dx: moveDx, dy: moveDy });
+      if (pointerSamples.length > 16) pointerSamples.shift();
 
       ensureLoop();
     };
@@ -683,7 +748,7 @@ const EndlessImageWall = ({
         });
         const maxDistance = Math.max(...distances, 1);
 
-        gsap
+        introTimeline = gsap
           .timeline()
           .fromTo(
             tiles,
@@ -748,6 +813,7 @@ const EndlessImageWall = ({
     const minCol = Math.floor(-initialX / itemW);
     const minRow = Math.floor(-initialY / itemH);
     const total = poolCols * poolRows;
+    const centerRow = Math.floor(poolRows / 2);
     return Array.from({ length: total }, (_, i) => {
       const cx = i % poolCols;
       const cy = Math.floor(i / poolCols);
@@ -759,7 +825,7 @@ const EndlessImageWall = ({
         worldCol,
         worldRow,
         itemIdx,
-        isPriority: i < 10,
+        isPriority: Math.abs(cy - centerRow) <= 1,
       };
     });
   }, [layout, items.length]);
@@ -768,8 +834,9 @@ const EndlessImageWall = ({
     <div
       ref={wrapperRef}
       data-status="loading"
+      data-dragging="false"
       className={cn(
-        "relative w-full h-full min-h-[500px] overflow-clip isolate [contain:layout_style_paint] mask-[linear-gradient(to_bottom,transparent,black_8%,black_88%,transparent)] cursor-grab select-none text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0",
+        "group/wall relative w-full h-full min-h-[500px] overflow-clip isolate [contain:layout_style_paint] cursor-grab select-none text-[clamp(1rem,1.4vw,2rem)] opacity-100 transition-opacity duration-500 data-[status=loading]:opacity-0",
         captureScroll ? "touch-none" : "touch-pan-y",
         className
       )}
@@ -780,17 +847,17 @@ const EndlessImageWall = ({
         <div className="absolute inset-x-0 top-8 md:top-12 z-20 flex justify-center pointer-events-none px-4">
           <div className="card backdrop-blur-md bg-transparent rounded-[var(--radius)] p-5 md:p-6 max-w-md text-center pointer-events-auto flex flex-col items-center gap-2 transition-all duration-300">
             {tag && (
-              <span className="px-3.5 py-1 text-xs font-mono font-semibold uppercase tracking-widest text-foreground/80 card rounded-full">
+              <span className="px-3.5 py-1 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-foreground/80 card rounded-full">
                 {tag}
               </span>
             )}
             {title && (
-              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-foreground uppercase">
+              <h3 className="text-xl md:text-2xl font-bold tracking-[-0.02em] text-foreground uppercase leading-[1.15]">
                 {title}
               </h3>
             )}
             {description && (
-              <p className="text-xs md:text-sm text-foreground/75 leading-relaxed">
+              <p className="text-sm text-foreground/75 leading-relaxed">
                 {description}
               </p>
             )}
@@ -798,52 +865,59 @@ const EndlessImageWall = ({
         </div>
       )}
 
-      {/* Main interactive photo grid backdrop */}
-      <div ref={scaleRef} className="absolute inset-0">
-        <div ref={collectionRef} className="absolute inset-0 will-change-transform">
-          {layout &&
-            initialSlots.map((slot) => {
-              const item = items[slot.itemIdx];
-              return (
-                <div
-                  key={slot.key}
-                  data-item-idx={slot.itemIdx}
-                  className={cn(itemClassName, "absolute top-0 left-0")}
-                  style={{
-                    width: `${layout.itemW}px`,
-                    height: `${layout.itemH}px`,
-                    transform: `translate3d(${slot.worldCol * layout.itemW}px, ${slot.worldRow * layout.itemH}px, 0)`,
-                  }}
-                >
+      {/* Main interactive photo grid backdrop with transparent edge fade so background grid stays visible */}
+      <div
+        className="absolute inset-0 mask-[linear-gradient(to_bottom,transparent,black_8%,black_88%,transparent)]"
+        style={{
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 8%, black 88%, transparent)",
+        }}
+      >
+        <div ref={scaleRef} className="absolute inset-0">
+          <div ref={collectionRef} className="absolute inset-0 will-change-transform">
+            {layout &&
+              initialSlots.map((slot) => {
+                const item = items[slot.itemIdx];
+                return (
                   <div
-                    data-tile
-                    className="group/tile relative select-none w-full h-full card rounded-[5px] overflow-hidden"
+                    key={slot.key}
+                    data-item-idx={slot.itemIdx}
+                    className={cn(itemClassName, "absolute top-0 left-0 [contain:layout_style_paint]")}
+                    style={{
+                      width: `${layout.itemW}px`,
+                      height: `${layout.itemH}px`,
+                      transform: `translate3d(${slot.worldCol * layout.itemW}px, ${slot.worldRow * layout.itemH}px, 0)`,
+                    }}
                   >
-                    {item.videoSrc ? (
-                      <video
-                        src={item.videoSrc}
-                        className="w-full h-full object-cover pointer-events-none"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="metadata"
-                      />
-                    ) : (
-                      <img
-                        src={item.imageSrc}
-                        alt={`Team A Productions portfolio photo ${slot.itemIdx + 1}`}
-                        loading="eager"
-                        fetchPriority={slot.isPriority ? "high" : "auto"}
-                        decoding="async"
-                        draggable={false}
-                        className="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover/tile:scale-[1.03]"
-                      />
-                    )}
+                    <div
+                      data-tile
+                      className="group/tile relative select-none w-full h-full card rounded-[5px] overflow-hidden [contain:layout_paint]"
+                    >
+                      {item.videoSrc ? (
+                        <video
+                          src={item.videoSrc}
+                          className="w-full h-full object-cover pointer-events-none"
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          preload="metadata"
+                        />
+                      ) : (
+                        <img
+                          src={item.imageSrc}
+                          alt={`Team A Productions portfolio photo ${slot.itemIdx + 1}`}
+                          loading="eager"
+                          fetchPriority={slot.isPriority ? "high" : "auto"}
+                          decoding="async"
+                          draggable={false}
+                          className="w-full h-full object-cover pointer-events-none transition-transform duration-500 ease-out group-hover/tile:scale-[1.03] group-data-[dragging=true]/wall:transition-none"
+                        />
+                      )}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+          </div>
         </div>
       </div>
 

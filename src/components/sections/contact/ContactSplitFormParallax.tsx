@@ -111,8 +111,8 @@ const ContactSplitFormParallax = ({
         <ScrollReveal variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="p-6 md:p-10 card rounded">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-              <div className="flex flex-col items-center gap-3 text-center">
-                <div className="px-3.5 py-1 mb-1 text-xs font-mono font-semibold tracking-widest card rounded-full w-fit uppercase text-foreground/80">
+              <div className="flex flex-col items-center gap-4 text-center">
+                <div className="px-3.5 py-1 text-xs font-mono font-semibold tracking-[0.14em] card rounded-full w-fit uppercase text-foreground/80">
                   <p>{tag}</p>
                 </div>
 
@@ -121,7 +121,7 @@ const ContactSplitFormParallax = ({
                   variant={textAnimation}
                   gradientText={true}
                   tag="h2"
-                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-balance uppercase"
+                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-[-0.025em] text-balance uppercase pb-[0.1em] -mb-[0.1em]"
                 />
 
                 <TextAnimation
@@ -129,7 +129,7 @@ const ContactSplitFormParallax = ({
                   variant={textAnimation}
                   gradientText={false}
                   tag="p"
-                  className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-foreground/75 text-balance"
+                  className="text-base sm:text-lg font-normal leading-relaxed text-foreground/75 text-balance max-w-xl"
                 />
               </div>
 
@@ -168,7 +168,7 @@ const ContactSplitFormParallax = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="group relative overflow-hidden flex items-center justify-center gap-3 w-full h-12 px-8 text-xs md:text-sm font-semibold tracking-[0.14em] uppercase rounded-full primary-button text-primary-cta-text cursor-pointer shadow-sm hover:shadow-xl transition-[transform,box-shadow,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.015] active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="group relative overflow-hidden flex items-center justify-center gap-3 w-full h-12 px-8 text-xs font-semibold tracking-[0.14em] uppercase rounded-full primary-button text-primary-cta-text cursor-pointer shadow-sm hover:shadow-xl transition-[transform,box-shadow,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.015] active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
                   <span className="relative z-10 flex items-center gap-2.5">

@@ -345,7 +345,7 @@ function MarqueeRow({ items, direction = "left", speed = 40, isViewable = true }
           <div
             key={`${brand.id}-${idx}`}
             data-brand=""
-            className="shrink-0 flex items-center justify-center px-2 sm:px-3 py-0.5 transition-[transform,opacity,color] duration-300 ease-out cursor-pointer text-[#27231f] opacity-85 hover:text-black hover:opacity-100 hover:scale-[1.15]"
+            className="shrink-0 flex items-center justify-center px-2 sm:px-3 py-0.5 transition-[transform,opacity,color] duration-300 ease-out cursor-pointer text-foreground/80 hover:text-foreground hover:opacity-100 hover:scale-[1.15]"
             aria-label={brand.name}
           >
             {brand.renderLogo()}
@@ -376,7 +376,7 @@ export default function SelectedCollaborations() {
   }, []);
 
   return (
-    <section ref={sectionRef} aria-label="Selected collaborations section" className="py-16 md:py-24 bg-transparent text-foreground overflow-hidden w-full [contain:layout_style]">
+    <section ref={sectionRef} aria-label="Selected collaborations section" className="py-20 bg-transparent text-foreground overflow-hidden w-full [contain:layout_style]">
       <div className="w-full flex flex-col items-center">
         {/* Header */}
         <motion.div
@@ -389,17 +389,17 @@ export default function SelectedCollaborations() {
           }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center gap-3 text-center mb-10 md:mb-16 max-w-2xl px-4 mx-auto"
+          className="flex flex-col items-center gap-4 text-center mb-12 md:mb-16 max-w-4xl px-4 mx-auto"
         >
-          <div className="px-3.5 py-1 text-xs font-mono font-semibold tracking-widest card rounded-full w-fit uppercase text-foreground/80">
+          <div className="px-3.5 py-1 text-xs font-mono font-semibold tracking-[0.14em] card rounded-full w-fit uppercase text-foreground/80">
             <p>team a</p>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight uppercase text-balance">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-[-0.025em] uppercase text-balance">
             SELECTED COLLABORATIONS
           </h2>
 
-          <p className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-foreground/75 text-balance max-w-xl">
+          <p className="text-base sm:text-lg font-normal leading-relaxed text-foreground/75 text-balance max-w-2xl">
             "A selection of brands, publications and creative partners we've had the pleasure of working with."
           </p>
         </motion.div>

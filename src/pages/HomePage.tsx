@@ -77,21 +77,20 @@ export default function HomePage() {
       <FooterMinimal
         brand="PARIS / MILAN"
         copyright={
-          <div className="flex flex-col gap-1 text-center md:text-left">
-            <p className="text-[#000000] font-normal text-sm md:text-base m-0">
+          <div className="flex flex-col gap-1.5 text-center md:text-left leading-relaxed">
+            <p className="text-foreground font-normal text-sm m-0">
               For projects, partnerships or just a conversation:{" "}
               <a
                 href="mailto:business@team-a-productions.fr"
-                className="text-[#000000] no-underline hover:no-underline"
-                style={{ textDecoration: "none" }}
+                className="text-foreground no-underline hover:underline underline-offset-4"
               >
                 business@team-a-productions.fr
               </a>
             </p>
-            <p className="text-[#666666] font-normal text-sm md:text-base m-0">
+            <p className="text-foreground/75 font-normal text-sm m-0">
               Behind every great project is a good collaboration. We look forward to what’s next.
             </p>
-            <p className="text-[#999999] text-sm md:text-base m-0">
+            <p className="text-foreground/55 font-normal text-sm m-0">
               © 2027 Team A Productions Paris & Milan. Operated by TAP INTERNATIONAL. All rights reserved.
             </p>
           </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { cls } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type Variant = "slide-up" | "fade-blur" | "fade";
 
@@ -56,7 +56,7 @@ const TextAnimation = ({ text, variant, gradientText, tag = "p", className = "" 
   if (reverted) {
     return (
       <Tag
-        className={cls("leading-[1.2]", gradientClass, className)}
+        className={cn("leading-[1.2]", gradientClass, className)}
         initial={false}
       >
         {text}
@@ -66,7 +66,7 @@ const TextAnimation = ({ text, variant, gradientText, tag = "p", className = "" 
 
   return (
     <Tag
-      className={cls(
+      className={cn(
         "leading-[1.2]",
         animationComplete && gradientClass,
         className
