@@ -212,7 +212,12 @@ const EndlessImageWall = ({
       const itemHeight = measure.offsetHeight;
       if (!itemWidth || !itemHeight) return;
       const columns = Math.max(1, Math.ceil(wrapper.clientWidth / itemWidth) + 1);
-      const rows = Math.max(1, Math.ceil(wrapper.clientHeight / itemHeight) + 1);
+      const rows = Math.max(
+        1,
+        itemHeight * 4 >= wrapper.clientHeight - 1
+          ? 4
+          : Math.ceil(wrapper.clientHeight / itemHeight) + 1
+      );
       const count = Math.ceil(Math.max(columns * rows, items.length) / columns) * columns;
       setLayout((prev) => (prev && prev.columns === columns && prev.count === count ? prev : { columns, count }));
     };
@@ -266,8 +271,13 @@ const EndlessImageWall = ({
       const wrapX = gsap.utils.wrap(-tileWidth, 0);
       const wrapY = gsap.utils.wrap(-tileHeight, 0);
 
+      const visibleRows = Math.max(1, Math.round(wrapper.clientHeight / firstItem.offsetHeight));
+      const rawTargetY =
+        visibleRows % 2 === 0
+          ? (wrapper.clientHeight - visibleRows * firstItem.offsetHeight) * 0.5
+          : (wrapper.clientHeight - firstItem.offsetHeight) * 0.5;
       let targetX = (wrapper.clientWidth - tileWidth) * 0.5;
-      let targetY = (wrapper.clientHeight - firstItem.offsetHeight) * 0.5;
+      let targetY = rawTargetY >= 0 && rawTargetY < 1 ? -0.1 : rawTargetY;
       let displayX = targetX;
       let displayY = targetY;
 
@@ -470,7 +480,7 @@ const EndlessImageWall = ({
     </div>
   );
 
-  const itemClassName = "flex items-center justify-center aspect-[3/4] w-[8em] sm:w-[9.5em] md:w-[10.5em] lg:w-[11.5em] p-1.5 md:p-2";
+  const itemClassName = "flex items-center justify-center aspect-[3/4] w-[6.75em] sm:w-[7.5em] md:w-[18.75svh] p-1.5 md:p-2";
 
   const renderPhotoGrid = (ref: React.RefObject<HTMLDivElement | null>) => (
     <div
